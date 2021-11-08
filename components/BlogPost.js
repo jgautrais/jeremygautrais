@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 const BlogPost = ({ title, summary, slug }) => {
   return (
-    <Link href={`/blog/${slug}`}>
+    <Link href={`/blog/${slug}`} locale='en'>
       <a className='w-full'>
         <div className='mb-8 w-full'>
           <div className='flex flex-col md:flex-row justify-between'>
