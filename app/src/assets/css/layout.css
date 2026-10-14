@@ -198,3 +198,45 @@
 .site-footer a:hover {
   color: var(--accent);
 }
+
+/* ---- Hero extras ---- */
+.hero__actions {
+  margin-top: 2rem;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.hero__actions + .hero__links {
+  margin-top: 1.5rem;
+}
+
+.hero__stack {
+  margin-top: 2rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---- Soft skills ---- */
+.skills {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.skill {
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.skill__title {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.skill p {
+  color: var(--muted);
+}

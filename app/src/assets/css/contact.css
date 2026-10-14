@@ -1,0 +1,64 @@
+/* Contact form (illustration page). */
+
+.contact {
+  max-width: 36rem;
+  padding-block: clamp(3rem, 8vw, 5rem);
+}
+
+.contact__title {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+}
+
+.contact__intro {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+
+.form {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.form__field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.form__field input,
+.form__field textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.form__field input:focus,
+.form__field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.form .btn {
+  justify-self: start;
+}
+
+.form__trap {
+  position: absolute;
+  left: -9999px;
+}
+
+.form__status {
+  min-height: 1.5em;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.form__status--error {
+  color: var(--accent);
+}

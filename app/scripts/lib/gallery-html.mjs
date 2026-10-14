@@ -53,7 +53,7 @@ export function teaserHtml(manifest) {
     .map((item) => {
       const alt = escapeHtml(`${item.title} — ${item.category} artwork`);
       return `
-        <a class="teaser__item" href="/gallery.html" aria-label="${escapeHtml(item.title)}">
+        <a class="teaser__item" href="/illustration.html" aria-label="${escapeHtml(item.title)}">
           <picture>
             <source type="image/avif" srcset="${item.thumb.avif}" />
             <source type="image/webp" srcset="${item.thumb.webp}" />

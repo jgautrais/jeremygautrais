@@ -206,3 +206,17 @@
 .no-js .lightbox {
   display: none;
 }
+
+.gallery-intro__cta {
+  margin-top: 0.75rem;
+}
+
+.gallery-intro__cta a {
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom: 2px solid transparent;
+}
+
+.gallery-intro__cta a:hover {
+  border-color: var(--accent);
+}

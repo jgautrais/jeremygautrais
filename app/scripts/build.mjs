@@ -21,7 +21,18 @@ const PROFILE = path.join(ROOT, "public/images/profile.jpg");
 
 const SITE_URL = "https://jeremygautrais.fr";
 
+// Header and footer are shared by every page: edit src/partials/ once.
+async function loadPartials() {
+  const read = (file) => readFile(path.join(SRC, "partials", file), "utf8");
+  return {
+    "    <!-- HEADER -->\n": await read("header.html"),
+    "<!-- CONTACT -->": await read("contact.html"),
+    "    <!-- FOOTER -->\n": (await read("footer.html")).replace("{{YEAR}}", new Date().getFullYear()),
+  };
+}
+
 async function injectTemplate(name, replacements) {
+  replacements = { ...(await loadPartials()), ...replacements };
   let html = await readFile(path.join(SRC, name), "utf8");
   for (const [marker, value] of Object.entries(replacements)) {
     html = html.replace(marker, value);
@@ -31,7 +42,7 @@ async function injectTemplate(name, replacements) {
 
 function sitemapXml() {
   const today = new Date().toISOString().slice(0, 10);
-  const urls = ["/", "/gallery.html"]
+  const urls = ["/", "/illustration.html"]
     .map(
       (loc) =>
         `  <url><loc>${SITE_URL}${loc}</loc><lastmod>${today}</lastmod></url>`,
@@ -59,8 +70,14 @@ async function build() {
   await writeManifest(manifest, path.join(DIST, "data/illustrations.json"));
 
   // 2. HTML templates
-  await injectTemplate("gallery.html", { "<!-- GALLERY -->": galleryHtml(manifest) });
-  await injectTemplate("index.html", { "<!-- TEASER -->": teaserHtml(manifest) });
+  await injectTemplate("illustration.html", {
+    "<!-- GALLERY -->": galleryHtml(manifest),
+    "{{CONTACT_INTRO}}": "An illustration idea? A question? Send me a message.",
+  });
+  await injectTemplate("index.html", {
+    "<!-- TEASER -->": teaserHtml(manifest),
+    "{{CONTACT_INTRO}}": "Hiring, or a question? Send me a message.",
+  });
 
   // 3. Static assets, standalone pages, favicon, profile picture
   await cp(path.join(SRC, "assets"), path.join(DIST, "assets"), { recursive: true });
@@ -68,6 +85,7 @@ async function build() {
   await cp(path.join(ROOT, "public/favicon.ico"), path.join(DIST, "favicon.ico"));
   await mkdir(path.join(DIST, "images"), { recursive: true });
   await cp(PROFILE, path.join(DIST, "images/profile.jpg"));
+  await cp(path.join(ROOT, "public/cv"), path.join(DIST, "cv"), { recursive: true });
 
   // 4. SEO + social card (profile picture on a branded background)
   await makeOgImage({

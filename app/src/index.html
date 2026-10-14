@@ -3,18 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Jérémy Gautrais — Web developer & design enthusiast</title>
+    <title>Jérémy Gautrais — Fullstack web developer</title>
     <meta
       name="description"
-      content="Jérémy Gautrais is a web developer and design enthusiast based in Lyon, France. Selected web projects and a gallery of voxel & vector illustrations."
+      content="Jérémy Gautrais, fullstack web developer in Lyon, France. Vue.js, Node.js, TypeScript. Projects, soft skills and CV."
     />
     <link rel="canonical" href="https://jeremygautrais.fr/" />
     <meta name="theme-color" content="#faf9f6" />
 
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Jérémy Gautrais — Web developer & design enthusiast" />
-    <meta property="og:description" content="Selected web projects and a gallery of voxel & vector illustrations." />
+    <meta property="og:title" content="Jérémy Gautrais — Fullstack web developer" />
+    <meta property="og:description" content="Fullstack web developer. Vue.js, Node.js, TypeScript. Projects, soft skills and CV." />
     <meta property="og:url" content="https://jeremygautrais.fr/" />
     <meta property="og:image" content="https://jeremygautrais.fr/assets/img/og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -23,13 +23,14 @@
     <link rel="preload" href="/assets/fonts/bricolage-800.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/layout.css" />
+    <link rel="stylesheet" href="/assets/css/contact.css" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Jérémy Gautrais",
-        "jobTitle": "Web developer & design enthusiast",
+        "jobTitle": "Fullstack web developer",
         "url": "https://jeremygautrais.fr/",
         "image": "https://jeremygautrais.fr/images/profile.jpg",
         "address": { "@type": "PostalAddress", "addressLocality": "Lyon", "addressCountry": "FR" },
@@ -42,24 +43,57 @@
   </head>
 
   <body>
-    <header class="site-header container">
-      <span class="site-header__name">Jérémy Gautrais</span>
-      <nav class="site-header__nav">
-        <a href="#projects">Projects</a>
-        <a href="/gallery.html">Gallery</a>
-      </nav>
-    </header>
+    <!-- HEADER -->
 
     <main>
       <section class="hero container">
-        <h1 class="hero__title">Web developer<br />&amp; <span class="accent">design</span> enthusiast.</h1>
+        <h1 class="hero__title">Fullstack<br />web <span class="accent">developer</span>.</h1>
         <p class="hero__tagline">
-          I build web apps for a living, and design things for fun: 3D scenes, illustrations, pixel art.
+          Vue.js, Node.js, TypeScript. I ship products end to end. Based in Lyon.
         </p>
+        <div class="hero__actions">
+          <a class="btn btn--accent" href="/cv/Jeremy_Gautrais_CV.pdf" download>Download my CV</a>
+          <a class="btn" href="#contact">Contact me</a>
+        </div>
         <div class="hero__links">
           <a href="https://www.linkedin.com/in/jgautrais/" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://github.com/jgautrais" target="_blank" rel="noopener">GitHub</a>
         </div>
+        <p class="hero__stack">
+          TypeScript · Vue.js · React · Node.js · PHP / Laravel · AWS · Docker · CI/CD · AI agents
+        </p>
+      </section>
+
+      <section id="skills" class="section container">
+        <div class="section__head">
+          <h2 class="section__title">How I work</h2>
+        </div>
+        <ul class="skills">
+          <li class="skill">
+            <h3 class="skill__title">I learn fast</h3>
+            <p>New tool or new field, I get up to speed fast. I like learning on the job.</p>
+          </li>
+          <li class="skill">
+            <h3 class="skill__title">I take ownership</h3>
+            <p>I know what is mine to decide. When it is not, I ask the right person.</p>
+          </li>
+          <li class="skill">
+            <h3 class="skill__title">I see the big picture</h3>
+            <p>I keep the whole product in mind, and I still care about the small details.</p>
+          </li>
+          <li class="skill">
+            <h3 class="skill__title">I push for change</h3>
+            <p>I do not wait to be asked. I suggest changes that make life easier for users and teams.</p>
+          </li>
+          <li class="skill">
+            <h3 class="skill__title">I solve hard problems</h3>
+            <p>When a topic gets complicated, I split it into small steps until it is clear.</p>
+          </li>
+          <li class="skill">
+            <h3 class="skill__title">I speak business</h3>
+            <p>I explain technical choices by what they bring to the business, not only to the code.</p>
+          </li>
+        </ul>
       </section>
 
       <section id="projects" class="section container">
@@ -86,27 +120,24 @@
         </ul>
       </section>
 
-      <section id="gallery" class="section container">
+      <section id="illustration" class="section container">
         <div class="section__head">
-          <h2 class="section__title">Voxel &amp; vector art</h2>
-          <a class="section__link" href="/gallery.html">See all work →</a>
+          <h2 class="section__title">Illustration</h2>
+          <a class="section__link" href="/illustration.html">Voxel &amp; vector work →</a>
         </div>
         <div class="teaser">
           <!-- TEASER -->
         </div>
       </section>
+
+      <div class="container">
+        <!-- CONTACT -->
+      </div>
     </main>
 
-    <footer class="site-footer container">
-      <span>© <span id="year">2026</span> Jérémy Gautrais</span>
-      <span>
-        <a href="https://github.com/jgautrais" target="_blank" rel="noopener">GitHub</a> ·
-        <a href="https://www.linkedin.com/in/jgautrais/" target="_blank" rel="noopener">LinkedIn</a>
-      </span>
-    </footer>
+    <!-- FOOTER -->
 
-    <script>
-      document.getElementById("year").textContent = new Date().getFullYear();
-    </script>
+    <script type="module" src="/assets/js/contact.js"></script>
+
   </body>
 </html>
