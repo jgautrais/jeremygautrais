@@ -6,6 +6,7 @@
 //
 // No runtime framework: the output is plain HTML/CSS/JS served as-is.
 
+import { createHash } from "node:crypto";
 import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -38,6 +39,21 @@ async function injectTemplate(name, replacements) {
     html = html.replace(marker, value);
   }
   await writeFile(path.join(DIST, name), html);
+}
+
+// Assets are cached for a year by nginx (immutable), so a changed CSS/JS file
+// needs a new URL. Append a content hash to every local /assets css/js link.
+async function versionAssets(pages) {
+  for (const page of pages) {
+    const file = path.join(DIST, page);
+    let html = await readFile(file, "utf8");
+    const links = [...html.matchAll(/(?:href|src)="(\/assets\/(?:css|js)\/[^"?]+)"/g)];
+    for (const [, url] of links) {
+      const hash = createHash("sha1").update(await readFile(path.join(DIST, url))).digest("hex").slice(0, 8);
+      html = html.replaceAll(`"${url}"`, `"${url}?v=${hash}"`);
+    }
+    await writeFile(file, html);
+  }
 }
 
 function sitemapXml() {
@@ -86,6 +102,8 @@ async function build() {
   await mkdir(path.join(DIST, "images"), { recursive: true });
   await cp(PROFILE, path.join(DIST, "images/profile.jpg"));
   await cp(path.join(ROOT, "public/cv"), path.join(DIST, "cv"), { recursive: true });
+
+  await versionAssets(["index.html", "illustration.html", "404.html"]);
 
   // 4. SEO + social card (profile picture on a branded background)
   await makeOgImage({
