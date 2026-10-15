@@ -31,6 +31,10 @@ CMD ["npm", "run", "dev"]
 # -------------------------------------------
 FROM install AS build
 
+# Contact service URL and this site's key in it (public values, set by CI).
+ARG CONTACT_SITE_KEY
+ARG CONTACT_URL
+
 COPY . .
 
 RUN npm run build

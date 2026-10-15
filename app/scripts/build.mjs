@@ -22,12 +22,21 @@ const PROFILE = path.join(ROOT, "public/images/profile.jpg");
 
 const SITE_URL = "https://jeremygautrais.fr";
 
+// Contact service: its base URL and this site's key in its registry. Public
+// values, kept out of the repo so forks and other deployments use their own.
+const { CONTACT_SITE_KEY, CONTACT_URL } = process.env;
+if (!CONTACT_SITE_KEY || !CONTACT_URL) {
+  console.error("CONTACT_SITE_KEY and CONTACT_URL are required (see .env.example).");
+  process.exit(1);
+}
+const CONTACT_BASE = CONTACT_URL.replace(/\/+$/, "");
+
 // Header and footer are shared by every page: edit src/partials/ once.
 async function loadPartials() {
   const read = (file) => readFile(path.join(SRC, "partials", file), "utf8");
   return {
     "    <!-- HEADER -->\n": await read("header.html"),
-    "<!-- CONTACT -->": await read("contact.html"),
+    "<!-- CONTACT -->": (await read("contact.html")).replace("{{CONTACT_SITE_KEY}}", CONTACT_SITE_KEY),
     "    <!-- FOOTER -->\n": (await read("footer.html")).replace("{{YEAR}}", new Date().getFullYear()),
   };
 }
@@ -38,6 +47,7 @@ async function injectTemplate(name, replacements) {
   for (const [marker, value] of Object.entries(replacements)) {
     html = html.replace(marker, value);
   }
+  html = html.replaceAll("{{CONTACT_URL}}", CONTACT_BASE);
   await writeFile(path.join(DIST, name), html);
 }
 

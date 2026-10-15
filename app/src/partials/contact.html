@@ -1,7 +1,7 @@
 <section id="contact" class="contact">
   <h2 class="contact__title">Get in touch</h2>
   <p class="contact__intro">{{CONTACT_INTRO}}</p>
-  <form class="form" action="/api/contact" method="post">
+  <form class="form" data-contact-form data-site-key="{{CONTACT_SITE_KEY}}">
     <label class="form__field">
       <span>Name</span>
       <input type="text" name="name" autocomplete="name" maxlength="100" required />
@@ -17,6 +17,6 @@
     <!-- Honeypot: bots fill it, humans never see it. -->
     <input class="form__trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <button class="btn btn--accent" type="submit">Send message</button>
-    <p class="form__status" role="status" aria-live="polite"></p>
+    <p class="form__status" data-contact-status role="status" aria-live="polite"></p>
   </form>
 </section>

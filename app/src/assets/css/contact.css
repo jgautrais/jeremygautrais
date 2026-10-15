@@ -59,6 +59,6 @@
   color: var(--muted);
 }
 
-.form__status--error {
+.form__status[data-error] {
   color: var(--accent);
 }

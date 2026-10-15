@@ -26,6 +26,9 @@ services:
       dockerfile: Dockerfile
       target: local
     container_name: portfolio_app
+    environment:
+      CONTACT_SITE_KEY: ${CONTACT_SITE_KEY:-portfolio}
+      CONTACT_URL: ${CONTACT_URL:-http://localhost:3000}
     restart: unless-stopped
     # Hot reload: source shadows the image content; node_modules stays baked in.
     volumes:
@@ -36,17 +39,3 @@ services:
       - traefik.http.routers.portfolio_app.rule=Host(`${DOMAIN:-jeremygautrais.localhost}`)
       - traefik.http.routers.portfolio_app.entrypoints=web
       - traefik.http.services.portfolio_app.loadbalancer.server.port=4321
-
-  # Contact form API. Without SMTP_* in .env it only logs messages (dry run).
-  contact_api:
-    build: ./contact-api
-    container_name: portfolio_contact_api
-    restart: unless-stopped
-    env_file:
-      - path: .env
-        required: false
-    labels:
-      - traefik.enable=true
-      - traefik.http.routers.contact_api.rule=Host(`${DOMAIN:-jeremygautrais.localhost}`) && Path(`/api/contact`)
-      - traefik.http.routers.contact_api.entrypoints=web
-      - traefik.http.services.contact_api.loadbalancer.server.port=3000
