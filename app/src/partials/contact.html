@@ -1,22 +1,27 @@
 <section id="contact" class="contact">
-  <h2 class="contact__title">Get in touch</h2>
+  <h2 class="contact__title">{{t:contact.title}}</h2>
   <p class="contact__intro">{{CONTACT_INTRO}}</p>
-  <form class="form" data-contact-form data-site-key="{{CONTACT_SITE_KEY}}">
+  <form class="form" data-contact-form data-site-key="{{CONTACT_SITE_KEY}}"
+        data-msg-sending="{{t:contact.status.sending}}"
+        data-msg-sent="{{t:contact.status.sent}}"
+        data-msg-invalid="{{t:contact.status.invalid}}"
+        data-msg-limited="{{t:contact.status.limited}}"
+        data-msg-error="{{t:contact.status.error}}">
     <label class="form__field">
-      <span>Name</span>
+      <span>{{t:contact.name}}</span>
       <input type="text" name="name" autocomplete="name" maxlength="100" required />
     </label>
     <label class="form__field">
-      <span>Email</span>
+      <span>{{t:contact.email}}</span>
       <input type="email" name="email" autocomplete="email" required />
     </label>
     <label class="form__field">
-      <span>Message</span>
+      <span>{{t:contact.message}}</span>
       <textarea name="message" rows="6" minlength="5" maxlength="5000" required></textarea>
     </label>
     <!-- Honeypot: bots fill it, humans never see it. -->
     <input class="form__trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
-    <button class="btn btn--accent" type="submit">Send message</button>
+    <button class="btn btn--accent" type="submit">{{t:contact.send}}</button>
     <p class="form__status" data-contact-status role="status" aria-live="polite"></p>
   </form>
 </section>

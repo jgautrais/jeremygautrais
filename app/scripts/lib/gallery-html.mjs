@@ -2,7 +2,7 @@
 // so the gallery is fully present in the served HTML (good for SEO and works
 // without JavaScript). JS only enhances: filtering and the lightbox.
 
-function escapeHtml(value) {
+export function escapeHtml(value) {
   return String(value)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -12,8 +12,9 @@ function escapeHtml(value) {
 
 // One gallery tile. The wrapping <a> points at the full jpg so the image is
 // reachable without JS; gallery.js intercepts the click to open the lightbox.
-function tileHtml(item) {
-  const alt = escapeHtml(`${item.title} — ${item.category} artwork by Jérémy Gautrais`);
+// `altText(item)` returns the image alt text in the page's language.
+function tileHtml(item, altText) {
+  const alt = escapeHtml(altText(item));
   const title = escapeHtml(item.title);
 
   return `
@@ -34,15 +35,15 @@ function tileHtml(item) {
       </figure>`;
 }
 
-export function galleryHtml(manifest) {
-  return manifest.map(tileHtml).join("\n");
+export function galleryHtml(manifest, { altText }) {
+  return manifest.map((item) => tileHtml(item, altText)).join("\n");
 }
 
 // Curated selection for the landing teaser: the most recent voxel (computed,
 // so it follows new uploads) followed by a fixed hand-picked set.
 const TEASER_FIXED = ["voxel-054", "voxel-052", "voxel-029", "vector-009", "vector-001"];
 
-export function teaserHtml(manifest) {
+export function teaserHtml(manifest, { altText, href }) {
   const byId = new Map(manifest.map((item) => [item.id, item]));
   // Manifest is sorted newest-first, so the first voxel is the latest one.
   const latestVoxel = manifest.find((item) => item.category === "voxel");
@@ -51,9 +52,9 @@ export function teaserHtml(manifest) {
 
   return picks
     .map((item) => {
-      const alt = escapeHtml(`${item.title} — ${item.category} artwork`);
+      const alt = escapeHtml(altText(item));
       return `
-        <a class="teaser__item" href="/illustration.html" aria-label="${escapeHtml(item.title)}">
+        <a class="teaser__item" href="${href}" aria-label="${escapeHtml(item.title)}">
           <picture>
             <source type="image/avif" srcset="${item.thumb.avif}" />
             <source type="image/webp" srcset="${item.thumb.webp}" />

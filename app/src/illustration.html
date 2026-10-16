@@ -1,20 +1,19 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="{{LANG}}" class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Illustration — Voxel & vector art by Jérémy Gautrais</title>
+    <title>{{t:illustration.meta.title}}</title>
     <meta
       name="description"
-      content="A gallery of voxel, vector and pixel illustrations by Jérémy Gautrais — little 3D worlds, low-poly scenes and flat-design pieces."
+      content="{{t:illustration.meta.description}}"
     />
-    <link rel="canonical" href="https://jeremygautrais.fr/illustration.html" />
+    <!-- I18N_HEAD -->
     <meta name="theme-color" content="#faf9f6" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Illustration — Voxel & vector art by Jérémy Gautrais" />
-    <meta property="og:description" content="Voxel, vector and pixel illustrations — little 3D worlds and flat-design scenes." />
-    <meta property="og:url" content="https://jeremygautrais.fr/illustration.html" />
+    <meta property="og:title" content="{{t:illustration.meta.title}}" />
+    <meta property="og:description" content="{{t:illustration.meta.ogDescription}}" />
     <meta property="og:image" content="https://jeremygautrais.fr/assets/img/og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
 
@@ -36,21 +35,22 @@
 
     <main class="container">
       <section class="gallery-intro">
-        <h1>Illustration</h1>
-        <p>
-          Voxel and vector art. Little worlds, low-poly scenes, flat design.
-          Click an image to view it full size.
+        <h1>{{t:illustration.title}}</h1>
+        <p>{{t:illustration.intro}}</p>
+        <p class="gallery-intro__cta">
+          {{t:illustration.cta}} <a href="#contact">{{t:illustration.ctaLink}}</a>
         </p>
         <p class="gallery-intro__cta">
-          Want something drawn for you? <a href="#contact">Tell me about your idea ↓</a>
+          {{t:illustration.instagram}}
+          <a href="https://www.instagram.com/jerehoh/" target="_blank" rel="noopener">@jerehoh ↗</a>
         </p>
       </section>
 
-      <nav class="filters" aria-label="Filter by category">
-        <button class="filter" data-filter="all" aria-pressed="true">All</button>
-        <button class="filter" data-filter="voxel" aria-pressed="false">Voxel</button>
-        <button class="filter" data-filter="vector" aria-pressed="false">Vector</button>
-        <button class="filter" data-filter="pixel" aria-pressed="false">Pixel</button>
+      <nav class="filters" aria-label="{{t:illustration.filters.label}}">
+        <button class="filter" data-filter="all" aria-pressed="true">{{t:illustration.filters.all}}</button>
+        <button class="filter" data-filter="voxel" aria-pressed="false">{{t:illustration.filters.voxel}}</button>
+        <button class="filter" data-filter="vector" aria-pressed="false">{{t:illustration.filters.vector}}</button>
+        <button class="filter" data-filter="pixel" aria-pressed="false">{{t:illustration.filters.pixel}}</button>
       </nav>
 
       <div class="grid">
@@ -62,10 +62,10 @@
 
     <!-- FOOTER -->
 
-    <dialog class="lightbox" aria-label="Image viewer">
-      <button class="lightbox__close" aria-label="Close">✕</button>
-      <button class="lightbox__btn lightbox__btn--prev" aria-label="Previous">‹</button>
-      <button class="lightbox__btn lightbox__btn--next" aria-label="Next">›</button>
+    <dialog class="lightbox" aria-label="{{t:illustration.lightbox.label}}">
+      <button class="lightbox__close" aria-label="{{t:illustration.lightbox.close}}">✕</button>
+      <button class="lightbox__btn lightbox__btn--prev" aria-label="{{t:illustration.lightbox.previous}}">‹</button>
+      <button class="lightbox__btn lightbox__btn--next" aria-label="{{t:illustration.lightbox.next}}">›</button>
       <div class="lightbox__stage">
         <picture>
           <source type="image/avif" srcset="" />

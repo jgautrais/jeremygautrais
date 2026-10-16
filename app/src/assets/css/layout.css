@@ -11,7 +11,7 @@
 .site-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 1.25rem;
   padding-block: 1.25rem;
 }
 
@@ -24,6 +24,7 @@
 .site-header__nav {
   display: flex;
   gap: 1.25rem;
+  margin-left: auto;
   font-size: 0.95rem;
 }
 
@@ -31,13 +32,89 @@
   color: var(--accent);
 }
 
+/* Language switcher, right end of the header. */
+.lang-switch {
+  display: flex;
+  gap: 0.25rem;
+  padding-left: 1rem;
+  border-left: 1px solid var(--line);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.lang-switch a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.4rem;
+  border-radius: 4px;
+  color: var(--muted);
+}
+
+.lang-switch a:hover,
+.lang-switch a[aria-current] {
+  color: var(--ink);
+}
+
+.lang-switch a:not([aria-current]) img {
+  opacity: 0.6;
+}
+
+.lang-switch a:hover img {
+  opacity: 1;
+}
+
+.lang-switch img {
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+/* Small screens: flags only, the code stays for screen readers. */
+@media (max-width: 30rem) {
+  .site-header,
+  .site-header__nav {
+    gap: 0.9rem;
+  }
+
+  .lang-switch {
+    padding-left: 0.5rem;
+  }
+
+  .lang-switch span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
 /* ---- Hero ---- */
 .hero {
   padding-block: clamp(3rem, 9vw, 6rem) clamp(2rem, 6vw, 4rem);
 }
 
+/* Job title with the profile photo on its left. */
+.hero__head {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 2.5rem);
+}
+
 .hero__title {
-  font-size: clamp(2.75rem, 9vw, 5.5rem);
+  font-size: clamp(2rem, 7.5vw, 4.5rem);
+}
+
+.hero__photo {
+  flex-shrink: 0;
+  width: clamp(4.5rem, 18vw, 8.5rem);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  box-shadow: 0 0 0 1px var(--line);
 }
 
 .hero__title .accent {

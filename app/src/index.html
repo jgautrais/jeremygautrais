@@ -1,21 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{LANG}}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Jérémy Gautrais — Fullstack web developer</title>
+    <title>{{t:index.meta.title}}</title>
     <meta
       name="description"
-      content="Jérémy Gautrais, fullstack web developer in Lyon, France. Vue.js, Node.js, TypeScript. Projects, soft skills and CV."
+      content="{{t:index.meta.description}}"
     />
-    <link rel="canonical" href="https://jeremygautrais.fr/" />
+    <!-- I18N_HEAD -->
     <meta name="theme-color" content="#faf9f6" />
 
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Jérémy Gautrais — Fullstack web developer" />
-    <meta property="og:description" content="Fullstack web developer. Vue.js, Node.js, TypeScript. Projects, soft skills and CV." />
-    <meta property="og:url" content="https://jeremygautrais.fr/" />
+    <meta property="og:title" content="{{t:index.meta.title}}" />
+    <meta property="og:description" content="{{t:index.meta.ogDescription}}" />
     <meta property="og:image" content="https://jeremygautrais.fr/assets/img/og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
 
@@ -30,7 +29,7 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Jérémy Gautrais",
-        "jobTitle": "Fullstack web developer",
+        "jobTitle": "{{t:person.jobTitle}}",
         "url": "https://jeremygautrais.fr/",
         "image": "https://jeremygautrais.fr/images/profile.jpg",
         "address": { "@type": "PostalAddress", "addressLocality": "Lyon", "addressCountry": "FR" },
@@ -47,83 +46,82 @@
 
     <main>
       <section class="hero container">
-        <h1 class="hero__title">Fullstack<br />web <span class="accent">developer</span>.</h1>
-        <p class="hero__tagline">
-          Vue.js, Node.js, TypeScript. I ship products end to end. Based in Lyon.
-        </p>
+        <div class="hero__head">
+          <img class="hero__photo" src="/images/profile.jpg" alt="{{t:index.hero.photoAlt}}" width="183" height="223" />
+          <h1 class="hero__title">{{html:index.hero.title}}</h1>
+        </div>
+        <p class="hero__tagline">{{t:index.hero.tagline}}</p>
         <div class="hero__actions">
-          <a class="btn btn--accent" href="/cv/Jeremy_Gautrais_CV.pdf" download>Download my CV</a>
-          <a class="btn" href="#contact">Contact me</a>
+          <a class="btn btn--accent" href="{{t:index.hero.cvFile}}" download>{{t:index.hero.cv}}</a>
+          <a class="btn" href="#contact">{{t:index.hero.contact}}</a>
         </div>
         <div class="hero__links">
           <a href="https://www.linkedin.com/in/jgautrais/" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://github.com/jgautrais" target="_blank" rel="noopener">GitHub</a>
         </div>
-        <p class="hero__stack">
-          TypeScript · Vue.js · React · Node.js · PHP / Laravel · AWS · Docker · CI/CD · AI agents
-        </p>
+        <p class="hero__stack">{{t:index.hero.stack}}</p>
       </section>
 
       <section id="skills" class="section container">
         <div class="section__head">
-          <h2 class="section__title">How I work</h2>
+          <h2 class="section__title">{{t:index.skills.title}}</h2>
         </div>
         <ul class="skills">
           <li class="skill">
-            <h3 class="skill__title">I learn fast</h3>
-            <p>New tool or new field, I get up to speed fast. I like learning on the job.</p>
+            <h3 class="skill__title">{{t:index.skills.learn.title}}</h3>
+            <p>{{t:index.skills.learn.text}}</p>
           </li>
           <li class="skill">
-            <h3 class="skill__title">I take ownership</h3>
-            <p>I know what is mine to decide. When it is not, I ask the right person.</p>
+            <h3 class="skill__title">{{t:index.skills.ownership.title}}</h3>
+            <p>{{t:index.skills.ownership.text}}</p>
           </li>
           <li class="skill">
-            <h3 class="skill__title">I see the big picture</h3>
-            <p>I keep the whole product in mind, and I still care about the small details.</p>
+            <h3 class="skill__title">{{t:index.skills.bigPicture.title}}</h3>
+            <p>{{t:index.skills.bigPicture.text}}</p>
           </li>
           <li class="skill">
-            <h3 class="skill__title">I push for change</h3>
-            <p>I do not wait to be asked. I suggest changes that make life easier for users and teams.</p>
+            <h3 class="skill__title">{{t:index.skills.change.title}}</h3>
+            <p>{{t:index.skills.change.text}}</p>
           </li>
           <li class="skill">
-            <h3 class="skill__title">I solve problems</h3>
-            <p>When a topic gets complicated, I split it into small steps until it is clear.</p>
+            <h3 class="skill__title">{{t:index.skills.problems.title}}</h3>
+            <p>{{t:index.skills.problems.text}}</p>
           </li>
           <li class="skill">
-            <h3 class="skill__title">I speak business</h3>
-            <p>I explain technical choices by what they bring to the business, not only to the code.</p>
+            <h3 class="skill__title">{{t:index.skills.business.title}}</h3>
+            <p>{{t:index.skills.business.text}}</p>
           </li>
         </ul>
       </section>
 
       <section id="projects" class="section container">
         <div class="section__head">
-          <h2 class="section__title">Web projects</h2>
+          <h2 class="section__title">{{t:index.projects.title}}</h2>
         </div>
         <ul class="projects">
           <li class="project">
             <a class="project__title" href="https://matchpoint.jeremygautrais.fr" target="_blank" rel="noopener">Match Point ↗</a>
-            <p class="project__desc">A web app that turns real tennis match-winning rallies into minimalist, customizable posters you can tune and export as images.</p>
+            <p class="project__desc">{{t:index.projects.matchpoint}}</p>
           </li>
           <li class="project">
             <a class="project__title" href="https://lesmots.jeremygautrais.fr/" target="_blank" rel="noopener">Les Mots ↗</a>
-            <p class="project__desc">A word game where you find every French word hidden in nine random letters.</p>
+            <p class="project__desc">{{t:index.projects.lesmots}}</p>
           </li>
           <li class="project">
             <a class="project__title" href="https://aest.jeremygautrais.fr/" target="_blank" rel="noopener">Aest ↗</a>
-            <p class="project__desc">A training tool to practice the visual assessment of plant crop diseases.</p>
+            <p class="project__desc">{{t:index.projects.aest}}</p>
           </li>
           <li class="project">
             <a class="project__title" href="https://github.com/jgautrais/toutcourt" target="_blank" rel="noopener">Tout court ↗</a>
-            <p class="project__desc">A simple tennis-court booking system built in three days as my training project.</p>
+            <p class="project__desc">{{t:index.projects.toutcourt}}</p>
           </li>
         </ul>
       </section>
 
       <section id="illustration" class="section container">
         <div class="section__head">
-          <h2 class="section__title">Illustration</h2>
-          <a class="section__link" href="/illustration.html">Voxel &amp; vector work →</a>
+          <h2 class="section__title">{{t:index.teaser.title}}</h2>
+          <a class="section__link" href="{{PREFIX}}/illustration.html">{{t:index.teaser.link}}</a>
         </div>
         <div class="teaser">
           <!-- TEASER -->

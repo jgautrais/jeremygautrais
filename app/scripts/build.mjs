@@ -1,6 +1,7 @@
 // Build the static site into `dist/`:
 //   1. optimize illustrations -> dist/images/gallery + manifest
-//   2. inject the gallery + landing teaser into the HTML templates
+//   2. inject the gallery + landing teaser into the HTML templates, once per
+//      locale (texts in src/i18n/, other locales under their prefix: /fr/)
 //   3. copy hand-written assets (css/js/fonts/img)
 //   4. emit SEO files (sitemap.xml, robots.txt) + social card
 //
@@ -12,7 +13,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { makeOgImage, processImages, writeManifest } from "./lib/images.mjs";
-import { galleryHtml, teaserHtml } from "./lib/gallery-html.mjs";
+import { escapeHtml, galleryHtml, teaserHtml } from "./lib/gallery-html.mjs";
+import { LOCALES } from "../src/i18n/index.ts";
 
 const ROOT = path.resolve(fileURLToPath(import.meta.url), "../..");
 const SRC = path.join(ROOT, "src");
@@ -21,6 +23,8 @@ const ILLUSTRATIONS = path.join(ROOT, "public/images/illustration");
 const PROFILE = path.join(ROOT, "public/images/profile.jpg");
 
 const SITE_URL = "https://jeremygautrais.fr";
+const PAGES = ["index.html", "illustration.html"];
+const [DEFAULT_LOCALE] = LOCALES;
 
 // Contact service: its base URL and this site's key in its registry. Public
 // values, kept out of the repo so forks and other deployments use their own.
@@ -41,14 +45,91 @@ async function loadPartials() {
   };
 }
 
-async function injectTemplate(name, replacements) {
-  replacements = { ...(await loadPartials()), ...replacements };
+// ---- i18n ----
+// Every locale must have exactly the reference (first) locale's keys.
+function checkKeys(reference, other, where) {
+  for (const key of new Set([...Object.keys(reference), ...Object.keys(other)])) {
+    const at = `${where}.${key}`;
+    if (!(key in other)) throw new Error(`missing i18n key ${at}`);
+    if (!(key in reference)) throw new Error(`unknown i18n key ${at}`);
+    if (typeof reference[key] === "object") checkKeys(reference[key], other[key], at);
+  }
+}
+
+function message(messages, key) {
+  const value = key.split(".").reduce((node, part) => node?.[part], messages);
+  if (typeof value !== "string") throw new Error(`no i18n text for "${key}"`);
+  return value;
+}
+
+// {{t:key}} is escaped, {{html:key}} is authored markup inserted as-is.
+function translate(html, messages) {
+  return html.replace(/\{\{(t|html):([\w.]+)\}\}/g, (_, mode, key) => {
+    const value = message(messages, key);
+    return mode === "t" ? escapeHtml(value) : value;
+  });
+}
+
+// "{title} — {category} artwork" -> filled from `values`.
+function format(template, values) {
+  return template.replace(/\{(\w+)\}/g, (_, key) => values[key]);
+}
+
+function pageUrl(locale, name) {
+  return `${locale.prefix}/${name === "index.html" ? "" : name}`;
+}
+
+// Canonical, language alternates and Open Graph locale/url of one page.
+function i18nHead(locale, name) {
+  const alternates = LOCALES.map(
+    (other) => `<link rel="alternate" hreflang="${other.code}" href="${SITE_URL}${pageUrl(other, name)}" />`,
+  );
+  return [
+    `<link rel="canonical" href="${SITE_URL}${pageUrl(locale, name)}" />`,
+    ...alternates,
+    `<link rel="alternate" hreflang="x-default" href="${SITE_URL}${pageUrl(DEFAULT_LOCALE, name)}" />`,
+    `<meta property="og:url" content="${SITE_URL}${pageUrl(locale, name)}" />`,
+    `<meta property="og:locale" content="${locale.ogLocale}" />`,
+    ...LOCALES.filter((other) => other !== locale).map(
+      (other) => `<meta property="og:locale:alternate" content="${other.ogLocale}" />`,
+    ),
+  ]
+    .map((line) => `    ${line}\n`)
+    .join("");
+}
+
+// Header switcher: links to the same page in every locale.
+function langSwitch(locale, name) {
+  const links = LOCALES.map((other) => {
+    const current = other === locale ? ' aria-current="true"' : "";
+    return `
+        <a href="${pageUrl(other, name)}" hreflang="${other.code}" lang="${other.code}" title="${other.name}"${current}>
+          <img src="/assets/img/flags/${other.flag}.svg" alt="" width="18" height="12" />
+          <span>${other.code.toUpperCase()}</span>
+        </a>`;
+  }).join("");
+  return `<nav class="lang-switch" aria-label="{{t:nav.language}}">${links}
+      </nav>`;
+}
+
+async function injectTemplate(name, locale, replacements) {
+  replacements = {
+    ...(await loadPartials()),
+    ...replacements,
+    "    <!-- I18N_HEAD -->\n": i18nHead(locale, name),
+    "<!-- LANG_SWITCH -->": langSwitch(locale, name),
+  };
   let html = await readFile(path.join(SRC, name), "utf8");
   for (const [marker, value] of Object.entries(replacements)) {
     html = html.replace(marker, value);
   }
-  html = html.replaceAll("{{CONTACT_URL}}", CONTACT_BASE);
-  await writeFile(path.join(DIST, name), html);
+  html = translate(html, locale.messages)
+    .replaceAll("{{LANG}}", locale.code)
+    .replaceAll("{{PREFIX}}", locale.prefix)
+    .replaceAll("{{CONTACT_URL}}", CONTACT_BASE);
+  const outDir = path.join(DIST, locale.prefix);
+  await mkdir(outDir, { recursive: true });
+  await writeFile(path.join(outDir, name), html);
 }
 
 // Assets are cached for a year by nginx (immutable), so a changed CSS/JS file
@@ -68,13 +149,17 @@ async function versionAssets(pages) {
 
 function sitemapXml() {
   const today = new Date().toISOString().slice(0, 10);
-  const urls = ["/", "/illustration.html"]
-    .map(
-      (loc) =>
-        `  <url><loc>${SITE_URL}${loc}</loc><lastmod>${today}</lastmod></url>`,
-    )
-    .join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+  const urls = PAGES.flatMap((name) => {
+    const alternates = LOCALES.map(
+      (other) =>
+        `    <xhtml:link rel="alternate" hreflang="${other.code}" href="${SITE_URL}${pageUrl(other, name)}" />`,
+    ).join("\n");
+    return LOCALES.map(
+      (locale) =>
+        `  <url>\n    <loc>${SITE_URL}${pageUrl(locale, name)}</loc>\n    <lastmod>${today}</lastmod>\n${alternates}\n  </url>`,
+    );
+  }).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`;
 }
 
 function robotsTxt() {
@@ -95,15 +180,26 @@ async function build() {
   });
   await writeManifest(manifest, path.join(DIST, "data/illustrations.json"));
 
-  // 2. HTML templates
-  await injectTemplate("illustration.html", {
-    "<!-- GALLERY -->": galleryHtml(manifest),
-    "{{CONTACT_INTRO}}": "An illustration idea? A question? Send me a message.",
-  });
-  await injectTemplate("index.html", {
-    "<!-- TEASER -->": teaserHtml(manifest),
-    "{{CONTACT_INTRO}}": "Hiring, or a question? Send me a message.",
-  });
+  // 2. HTML templates, one set per locale
+  for (const locale of LOCALES.slice(1)) {
+    checkKeys(DEFAULT_LOCALE.messages, locale.messages, locale.code);
+  }
+  for (const locale of LOCALES) {
+    const { illustration } = locale.messages;
+    const altText = (template) => (item) =>
+      format(template, { title: item.title, category: illustration.categories[item.category] });
+    await injectTemplate("illustration.html", locale, {
+      "<!-- GALLERY -->": galleryHtml(manifest, { altText: altText(illustration.alt) }),
+      "{{CONTACT_INTRO}}": "{{t:contact.introIllustration}}",
+    });
+    await injectTemplate("index.html", locale, {
+      "<!-- TEASER -->": teaserHtml(manifest, {
+        altText: altText(illustration.teaserAlt),
+        href: pageUrl(locale, "illustration.html"),
+      }),
+      "{{CONTACT_INTRO}}": "{{t:contact.introIndex}}",
+    });
+  }
 
   // 3. Static assets, standalone pages, favicon, profile picture
   await cp(path.join(SRC, "assets"), path.join(DIST, "assets"), { recursive: true });
@@ -113,7 +209,8 @@ async function build() {
   await cp(PROFILE, path.join(DIST, "images/profile.jpg"));
   await cp(path.join(ROOT, "public/cv"), path.join(DIST, "cv"), { recursive: true });
 
-  await versionAssets(["index.html", "illustration.html", "404.html"]);
+  const pages = LOCALES.flatMap((locale) => PAGES.map((name) => path.join(locale.prefix, name)));
+  await versionAssets([...pages, "404.html"]);
 
   // 4. SEO + social card (profile picture on a branded background)
   await makeOgImage({
