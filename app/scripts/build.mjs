@@ -23,7 +23,7 @@ const ILLUSTRATIONS = path.join(ROOT, "public/images/illustration");
 const PROFILE = path.join(ROOT, "public/images/profile.jpg");
 
 const SITE_URL = "https://jeremygautrais.fr";
-const PAGES = ["index.html", "illustration.html"];
+const PAGES = ["index.html", "illustration.html", "legal.html"];
 const [DEFAULT_LOCALE] = LOCALES;
 
 // Contact service: its base URL and this site's key in its registry. Public
@@ -192,6 +192,7 @@ async function build() {
       "<!-- GALLERY -->": galleryHtml(manifest, { altText: altText(illustration.alt) }),
       "{{CONTACT_INTRO}}": "{{t:contact.introIllustration}}",
     });
+    await injectTemplate("legal.html", locale, {});
     await injectTemplate("index.html", locale, {
       "<!-- TEASER -->": teaserHtml(manifest, {
         altText: altText(illustration.teaserAlt),
@@ -201,9 +202,11 @@ async function build() {
     });
   }
 
+  // The 404 page is served for any missing path, so it stays in the default locale.
+  await injectTemplate("404.html", DEFAULT_LOCALE, {});
+
   // 3. Static assets, standalone pages, favicon, profile picture
   await cp(path.join(SRC, "assets"), path.join(DIST, "assets"), { recursive: true });
-  await cp(path.join(SRC, "404.html"), path.join(DIST, "404.html"));
   await cp(path.join(ROOT, "public/favicon.ico"), path.join(DIST, "favicon.ico"));
   await mkdir(path.join(DIST, "images"), { recursive: true });
   await cp(PROFILE, path.join(DIST, "images/profile.jpg"));

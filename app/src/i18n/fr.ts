@@ -97,6 +97,35 @@ export const fr: Messages = {
       pixel: "pixel art",
     },
   },
+  footer: {
+    legal: "Mentions légales",
+  },
+  legal: {
+    meta: {
+      title: "Mentions légales — Jérémy Gautrais",
+      description: "Mentions légales de jeremygautrais.fr : éditeur, hébergeur, données personnelles et propriété intellectuelle.",
+      ogDescription: "Mentions légales de jeremygautrais.fr.",
+    },
+    title: "Mentions légales",
+    updated: "Dernière mise à jour : 8 décembre 2026",
+    note: "La version française fait foi ; la version anglaise en est une traduction.",
+    publisher: {
+      title: "Éditeur",
+      body: '<p>Ce site personnel, à caractère non professionnel, est édité par Jérémy Gautrais, également directeur de la publication.</p><p>Contact : via le <a href="{{PREFIX}}/#contact">formulaire de contact</a> du site.</p><p>Conformément à l\'article 1-1 de la loi n° 2004-575 du 21 juin 2004 (LCEN), aucune adresse postale ni aucun numéro de téléphone n\'est indiqué.</p>',
+    },
+    host: {
+      title: "Hébergeur",
+      body: "<address>OVH SAS<br />2 rue Kellermann<br />59100 Roubaix, France</address>",
+    },
+    data: {
+      title: "Données personnelles",
+      body: '<p><strong>Formulaire de contact.</strong> Les informations saisies (nom, e-mail, message) servent uniquement à vous répondre. Elles sont transmises par e-mail via un prestataire de messagerie (Infomaniak) et ne sont ni vendues ni partagées.</p><p><strong>Mesure d\'audience.</strong> Le site utilise un outil auto-hébergé, sans cookie, qui produit des statistiques anonymes de fréquentation. Aucune donnée n\'est transmise à des tiers et elles sont conservées 12 mois au maximum. Pour vous y opposer, activez la protection contre le pistage de votre navigateur ou bloquez les scripts.</p><p><strong>Cookies.</strong> Ce site ne dépose aucun cookie.</p><p><strong>Vos droits.</strong> Vous disposez d\'un droit d\'accès, de rectification, d\'effacement et d\'opposition. Pour l\'exercer, utilisez le <a href="{{PREFIX}}/#contact">formulaire de contact</a>. Vous pouvez aussi introduire une réclamation auprès de la <a href="https://www.cnil.fr" target="_blank" rel="noopener">CNIL</a>.</p>',
+    },
+    ip: {
+      title: "Propriété intellectuelle",
+      body: '<p>Les textes, illustrations, photo et CV de ce site sont © Jérémy Gautrais, tous droits réservés. Toute reproduction sans autorisation préalable est interdite.</p><p>Polices : Inter (Rasmus Andersson) et Bricolage Grotesque (Mathieu Triay), sous licence SIL Open Font License 1.1.</p>',
+    },
+  },
   contact: {
     title: "Écrivez-moi",
     introIndex: "Un recrutement, une question ? Envoyez-moi un message.",

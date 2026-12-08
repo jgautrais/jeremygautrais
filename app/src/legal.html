@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="{{LANG}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{t:legal.meta.title}}</title>
+    <meta name="description" content="{{t:legal.meta.description}}" />
+    <!-- I18N_HEAD -->
+    <meta name="theme-color" content="#faf9f6" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{t:legal.meta.title}}" />
+    <meta property="og:description" content="{{t:legal.meta.ogDescription}}" />
+    <meta property="og:image" content="https://jeremygautrais.fr/assets/img/og.jpg" />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="preload" href="/assets/fonts/bricolage-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/layout.css" />
+    <link rel="stylesheet" href="/assets/css/legal.css" />
+
+    <!-- Rybbit analytics, proxied first-party via Traefik (/a/* -> tracking backend) -->
+    <script src="/a/script.js?siteId=bc7016b2590e" defer></script>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+
+    <main class="container legal">
+      <h1>{{t:legal.title}}</h1>
+      <p class="legal__meta">{{t:legal.updated}}</p>
+      <p class="legal__meta">{{t:legal.note}}</p>
+
+      <section>
+        <h2>{{t:legal.publisher.title}}</h2>
+        {{html:legal.publisher.body}}
+      </section>
+
+      <section>
+        <h2>{{t:legal.host.title}}</h2>
+        {{html:legal.host.body}}
+      </section>
+
+      <section>
+        <h2>{{t:legal.data.title}}</h2>
+        {{html:legal.data.body}}
+      </section>
+
+      <section>
+        <h2>{{t:legal.ip.title}}</h2>
+        {{html:legal.ip.body}}
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+  </body>
+</html>
