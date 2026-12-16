@@ -27,6 +27,19 @@ EXPOSE 4321
 CMD ["npm", "run", "dev"]
 
 # -------------------------------------------
+# Image variants - the slow part of the build (avif/webp/jpg encoding).
+# Depends only on the illustrations and the image pipeline, so it stays cached
+# until one of those changes, whatever else is edited in the project.
+# -------------------------------------------
+FROM install AS images
+
+COPY scripts/build-images.mjs scripts/
+COPY scripts/lib/images.mjs scripts/lib/slug.mjs scripts/lib/
+COPY public/images/illustration public/images/illustration
+
+RUN node scripts/build-images.mjs
+
+# -------------------------------------------
 # Build stage - generate the static site into dist/
 # -------------------------------------------
 FROM install AS build
@@ -37,7 +50,11 @@ ARG CONTACT_URL
 
 COPY . .
 
-RUN npm run build
+# Drop the encoded variants in place: build.mjs skips those newer than their
+# source, and `cp` stamps them with the current time, so they always count as
+# fresh even when the sources were checked out after the images stage was cached.
+RUN --mount=type=bind,from=images,source=/app/dist/images/gallery,target=/prebuilt \
+    mkdir -p dist/images && cp -r /prebuilt dist/images/gallery && npm run build
 
 # -------------------------------------------
 # Production release target with nginx
