@@ -1,9 +1,12 @@
 // Build the static site into `dist/`:
 //   1. optimize illustrations -> dist/images/gallery + manifest
+//      (--skip-images: no encoding, manifest from the source list only)
 //   2. inject the gallery + landing teaser into the HTML templates, once per
 //      locale (texts in src/i18n/, other locales under their prefix: /fr/)
 //   3. copy hand-written assets (css/js/fonts/img)
 //   4. emit SEO files (sitemap.xml, robots.txt) + social card
+//
+// Options: --skip-images, --out <dir> (default: dist/).
 //
 // No runtime framework: the output is plain HTML/CSS/JS served as-is.
 
@@ -11,14 +14,20 @@ import { createHash } from "node:crypto";
 import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
 
 import { makeOgImage, processImages, writeManifest } from "./lib/images.mjs";
+import { manifestFromSources } from "./lib/sources.mjs";
 import { escapeHtml, galleryHtml, teaserHtml } from "./lib/gallery-html.mjs";
 import { LOCALES } from "../src/i18n/index.ts";
 
 const ROOT = path.resolve(fileURLToPath(import.meta.url), "../..");
 const SRC = path.join(ROOT, "src");
-const DIST = path.join(ROOT, "dist");
+
+const { values: options } = parseArgs({
+  options: { "skip-images": { type: "boolean", default: false }, out: { type: "string" } },
+});
+const DIST = options.out ? path.resolve(options.out) : path.join(ROOT, "dist");
 const ILLUSTRATIONS = path.join(ROOT, "public/images/illustration");
 const PROFILE = path.join(ROOT, "public/images/profile.jpg");
 
@@ -174,10 +183,9 @@ async function build() {
   await mkdir(DIST, { recursive: true });
 
   // 1. Images -> manifest
-  const manifest = await processImages({
-    sourceDir: ILLUSTRATIONS,
-    outDir: path.join(DIST, "images/gallery"),
-  });
+  const manifest = options["skip-images"]
+    ? await manifestFromSources({ sourceDir: ILLUSTRATIONS })
+    : await processImages({ sourceDir: ILLUSTRATIONS, outDir: path.join(DIST, "images/gallery") });
   await writeManifest(manifest, path.join(DIST, "data/illustrations.json"));
 
   // 2. HTML templates, one set per locale
@@ -223,10 +231,10 @@ async function build() {
   await writeFile(path.join(DIST, "sitemap.xml"), sitemapXml());
   await writeFile(path.join(DIST, "robots.txt"), robotsTxt());
 
-  console.log(`[build] done in ${((Date.now() - start) / 1000).toFixed(1)}s -> dist/`);
+  console.log(`[build] done in ${((Date.now() - start) / 1000).toFixed(1)}s -> ${path.relative(ROOT, DIST) || "."}/`);
 }
 
 build().catch((error) => {
-  console.error("[build] failed:", error);
+  console.error(`[build] failed: ${error.message}`);
   process.exit(1);
 });
