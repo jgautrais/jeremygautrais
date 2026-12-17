@@ -64,8 +64,9 @@
 }
 
 .theme-toggle {
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 2rem;
   height: 2rem;
   padding: 0;
@@ -73,8 +74,12 @@
   border: 1px solid var(--line);
   border-radius: var(--radius);
   color: var(--ink);
-  font-size: 1rem;
-  line-height: 1;
+}
+
+.theme-toggle svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
 }
 
 .theme-toggle:hover {
@@ -83,13 +88,18 @@
 }
 
 /* Show the icon of the theme the click switches to. */
+.theme-toggle__light,
+.theme-toggle__dark {
+  display: block;
+}
+
 .theme-toggle__dark,
 :root[data-theme="dark"] .theme-toggle__light {
   display: none;
 }
 
 :root[data-theme="dark"] .theme-toggle__dark {
-  display: inline;
+  display: block;
 }
 
 /* Small screens: the menu takes its own row under the name and tools. */

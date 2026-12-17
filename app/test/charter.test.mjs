@@ -49,6 +49,14 @@ describe("site charter", () => {
         }
       });
 
+      it("draws the theme toggle icons as SVG, not as text characters", async () => {
+        const page = await site.page(locale, name);
+        const [button] = page.find("button", { id: "theme-toggle" });
+        assert.equal((button.html.match(/<svg[\s>]/g) ?? []).length, 2, "sun and moon SVG");
+        assert.equal(button.text, "", "no text glyph in the button");
+        assert.doesNotMatch(button.html, /[\u2600-\u27bf\u{1f300}-\u{1faff}]/u);
+      });
+
       it("has a theme toggle and applies the saved theme before first paint", async () => {
         const page = await site.page(locale, name);
         assert.equal(page.find("button", { id: "theme-toggle" }).length, 1);
