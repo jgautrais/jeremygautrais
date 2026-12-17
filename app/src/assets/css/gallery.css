@@ -157,6 +157,9 @@
   left: 50%;
   bottom: 1.25rem;
   transform: translateX(-50%);
+  padding: 0.35rem 0.75rem;
+  background: rgba(20, 19, 15, 0.8);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3);
   color: #fff;
   font-family: var(--font-mono);
   font-size: 0.8rem;
@@ -167,7 +170,7 @@
 
 .lightbox__btn,
 .lightbox__close {
-  cursor: pointer;
+  z-index: 1; /* above the image stage, which is later in the DOM */
 }
 
 .lightbox__btn {
@@ -178,7 +181,8 @@
   height: 3rem;
   border-radius: var(--radius);
   border: none;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(20, 19, 15, 0.8);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3);
   color: #fff;
   font-size: 1.4rem;
   display: grid;
@@ -207,7 +211,8 @@
   height: 2.75rem;
   border-radius: var(--radius);
   border: none;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(20, 19, 15, 0.8);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3);
   color: #fff;
   font-size: 1.3rem;
   transition: background 0.2s;
