@@ -10,4 +10,11 @@ describe("nginx configuration", () => {
     const conf = await readFile(path.join(APP, "docker/nginx.conf"), "utf8");
     assert.match(conf, /^\s*absolute_redirect\s+off;/m);
   });
+
+  it("asks browsers to revalidate HTML, but keeps long caching for versioned assets", async () => {
+    const conf = await readFile(path.join(APP, "docker/nginx.conf"), "utf8");
+    assert.match(conf, /add_header\s+Cache-Control\s+\$html_cache_control\s+always;/);
+    assert.match(conf, /"~\^\(200\|304\|404\):text\/html"\s+"no-cache"/);
+    assert.match(conf, /Cache-Control\s+"public, immutable"/);
+  });
 });
