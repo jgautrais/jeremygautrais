@@ -58,6 +58,23 @@ describe("site charter", () => {
     });
   }
 
+  it("never refers to the www host", async () => {
+    for (const locale of ["en", "fr"]) {
+      for (const name of ["index.html", "illustration.html", "legal.html", "resume.html"]) {
+        assert.doesNotMatch((await site.page(locale, name)).html, /www\.jeremygautrais\.fr/, `${locale} ${name}`);
+      }
+    }
+    assert.doesNotMatch((await site.page("en", "404.html")).html, /www\.jeremygautrais\.fr/);
+  });
+
+  it("gives the 404 page the language switch (to the home pages) and no inline style", async () => {
+    const page = await site.page("en", "404.html");
+    const [header] = page.find("header");
+    assert.ok(header.html.includes('href="/" hreflang="en"'));
+    assert.ok(header.html.includes('href="/fr/" hreflang="fr"'));
+    assert.doesNotMatch(page.html, /\sstyle="/);
+  });
+
   it("loads no font from a third-party service", async () => {
     for (const [locale, name] of PAGES) {
       const page = await site.page(locale, name);
