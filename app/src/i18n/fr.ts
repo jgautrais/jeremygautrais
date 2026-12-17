@@ -75,13 +75,13 @@ export const fr: Messages = {
     meta: {
       title: "Illustration, voxel art et dessin vectoriel par Jérémy Gautrais",
       description:
-        "Une galerie d'illustrations voxel, vectorielles et pixel art par Jérémy Gautrais : petits mondes en 3D, scènes low-poly et flat design.",
-      ogDescription: "Illustrations voxel, vectorielles et pixel art : petits mondes en 3D et scènes en flat design.",
+        "Illustrations voxel, vectorielles et pixel art de Jérémy Gautrais.",
+      ogDescription: "Illustrations voxel, vectorielles et pixel art de Jérémy Gautrais.",
     },
     title: "Illustration",
-    intro: "Voxel art et dessin vectoriel. Mondes miniatures, scènes low-poly, flat design. Cliquez sur une image pour l'afficher en grand.",
-    cta: "Envie d'une illustration sur mesure ?",
-    ctaLink: "Parlez-moi de votre idée ↓",
+    intro: "Voxel art et dessin vectoriel. Cliquez sur une image pour l'afficher en grand.",
+    cta: "Je prends des commandes d'illustration.",
+    ctaLink: "Écrivez-moi ↓",
     instagram: "Suivez mes dernières créations sur Instagram :",
     filters: {
       label: "Filtrer par catégorie",
@@ -96,7 +96,7 @@ export const fr: Messages = {
       previous: "Précédente",
       next: "Suivante",
     },
-    alt: "{title} — illustration {category} par Jérémy Gautrais",
+    alt: "{title}, illustration {category} par Jérémy Gautrais",
     categories: {
       voxel: "voxel",
       vector: "vectorielle",
@@ -143,7 +143,7 @@ export const fr: Messages = {
     send: "Envoyer le message",
     status: {
       sending: "Envoi…",
-      sent: "Merci ! Votre message a bien été envoyé.",
+      sent: "Votre message a été envoyé. Merci.",
       invalid: "Vérifiez votre nom, votre e-mail et votre message (5 caractères minimum).",
       limited: "Trop de messages. Réessayez plus tard.",
       error: "Une erreur est survenue. Réessayez plus tard.",

@@ -77,13 +77,13 @@ export const en = {
     meta: {
       title: "Illustration, voxel & vector art by Jérémy Gautrais",
       description:
-        "A gallery of voxel, vector and pixel illustrations by Jérémy Gautrais — little 3D worlds, low-poly scenes and flat-design pieces.",
-      ogDescription: "Voxel, vector and pixel illustrations — little 3D worlds and flat-design scenes.",
+        "Voxel, vector and pixel art by Jérémy Gautrais.",
+      ogDescription: "Voxel, vector and pixel art by Jérémy Gautrais.",
     },
     title: "Illustration",
-    intro: "Voxel and vector art. Little worlds, low-poly scenes, flat design. Click an image to view it full size.",
-    cta: "Want something drawn for you?",
-    ctaLink: "Tell me about your idea ↓",
+    intro: "Voxel and vector art. Click an image to view it full size.",
+    cta: "I take illustration commissions.",
+    ctaLink: "Write to me ↓",
     instagram: "Follow my latest work on Instagram:",
     filters: {
       label: "Filter by category",
@@ -99,7 +99,7 @@ export const en = {
       next: "Next",
     },
     // Image alt texts; {title} and {category} are filled per image.
-    alt: "{title} — {category} artwork by Jérémy Gautrais",
+    alt: "{title}, {category} artwork by Jérémy Gautrais",
     categories: {
       voxel: "voxel",
       vector: "vector",
@@ -147,7 +147,7 @@ export const en = {
     // Status texts shown by the contact service client (data-msg-* overrides).
     status: {
       sending: "Sending…",
-      sent: "Thanks! Your message is sent.",
+      sent: "Your message has been sent. Thank you.",
       invalid: "Please check your name, email and message (5 characters minimum).",
       limited: "Too many messages. Please try again later.",
       error: "Something went wrong. Please try again later.",
