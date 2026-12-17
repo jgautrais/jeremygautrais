@@ -124,3 +124,18 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
+
+/* ---- 404 page ---- */
+.notfound {
+  min-height: 70vh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 1rem;
+}
+.notfound__code {
+  font-size: clamp(3rem, 12vw, 7rem);
+}
+.notfound__text {
+  color: var(--muted);
+}
