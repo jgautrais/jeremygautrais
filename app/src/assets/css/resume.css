@@ -37,6 +37,11 @@
   color: var(--accent-text);
 }
 
+.resume__print {
+  margin-top: 1.2rem;
+  cursor: pointer;
+}
+
 .resume__section {
   margin-top: clamp(2rem, 5vw, 3rem);
 }
@@ -121,4 +126,8 @@
   .rows > div {
     grid-template-columns: 1fr;
   }
+}
+
+.resume__print[hidden] {
+  display: none;
 }

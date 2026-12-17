@@ -1,0 +1,121 @@
+/* Résumé printed or saved as PDF: A4, light colours whatever the theme, no
+   menu, footer or buttons, two pages at most. Loaded with media="print". */
+
+@page {
+  size: A4;
+  margin: 14mm 15mm;
+}
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --ink: #16150f;
+  --muted: #55534a;
+  --line: #d6d3c8;
+  --accent: #ff4d2e;
+  --accent-text: #c93418;
+}
+
+.site-header,
+.site-footer,
+footer,
+.resume__print,
+.theme-toggle {
+  display: none !important;
+}
+
+html {
+  font-size: 9.5pt;
+}
+
+body {
+  background: #ffffff;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.container,
+.resume {
+  max-width: none;
+  padding: 0;
+}
+
+.resume__name {
+  font-size: 22pt;
+}
+
+.resume__section {
+  margin-top: 1rem;
+}
+
+.resume__section h2 {
+  font-size: 13pt;
+}
+
+.resume__facts {
+  margin-top: 0.5rem;
+  font-size: 8pt;
+}
+
+.resume__facts a[target="_blank"]::after,
+.rproject__link::after {
+  content: none;
+}
+
+.exps,
+.rows,
+.rprojects,
+.hobbies {
+  margin-top: 0.5rem;
+  max-width: none;
+}
+
+.exp {
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.6rem;
+  padding-block: 0.5rem;
+  break-inside: avoid;
+}
+
+.exp__title {
+  font-size: 10pt;
+}
+
+.exp__summary,
+.exp__place,
+.exp__bullets,
+.rows > div {
+  font-size: 9pt;
+}
+
+.exp__bullets {
+  margin-top: 0.25rem;
+}
+
+.exp__tech {
+  margin-top: 0.3rem;
+  font-size: 7.5pt;
+}
+
+.rows > div {
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  padding-block: 0.2rem;
+  break-inside: avoid;
+}
+
+.rproject {
+  padding-block: 0.4rem;
+  break-inside: avoid;
+}
+
+.resume__section h2,
+.resume__section .label {
+  break-after: avoid;
+}
+
+a {
+  text-decoration: none;
+}

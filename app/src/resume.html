@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="/assets/css/chrome.css" />
     <link rel="stylesheet" href="/assets/css/experience.css" />
     <link rel="stylesheet" href="/assets/css/resume.css" />
+    <link rel="stylesheet" href="/assets/css/print.css" media="print" />
     <script type="module" src="/assets/js/resume.js"></script>
 
     <!-- Rybbit analytics, proxied first-party via Traefik (/a/* -> tracking backend) -->
@@ -43,6 +44,7 @@
           <li><a href="https://www.jeremygautrais.fr/">jeremygautrais.fr</a></li>
           <li>{{t:resume.email}} : <span class="resume__email" {{EMAIL_PARTS}}>{{t:resume.emailNoScript}}</span></li>
         </ul>
+        <button class="btn resume__print" id="print-button" type="button" hidden>{{t:resume.print}}</button>
       </header>
 
       <section class="resume__section">

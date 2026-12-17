@@ -3,7 +3,7 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { before, describe, it } from "node:test";
 
-import { buildSite } from "./helpers.mjs";
+import { APP, buildSite } from "./helpers.mjs";
 
 const cardNames = (html) => [...html.matchAll(/<h3 class="project__title">([^<]*)</g)].map((m) => m[1]);
 const entries = (html) => [...html.matchAll(/<li class="exp">([\s\S]*?)<\/li>\s*(?=<li class="exp">|<\/ol>)/g)].map((m) => m[1]);
@@ -84,6 +84,14 @@ describe("résumé and experience", () => {
         assert.doesNotMatch(resume.html, /data-(age|birth)/);
       });
 
+      it("offers a print button, revealed by script, with a print stylesheet", () => {
+        const [button] = resume.find("button", { id: "print-button" });
+        assert.ok(button, "print button");
+        assert.match(button.text, locale === "fr" ? /Imprimer \/ Enregistrer en PDF/ : /Print \/ Save as PDF/);
+        assert.match(resume.html, /id="print-button"[^>]*\bhidden\b/);
+        assert.match(resume.html, /href="\/assets\/css\/print\.css(\?[^"]*)?" media="print"/);
+      });
+
       it("keeps the e-mail out of the HTML and rebuilds it in the browser", () => {
         assert.doesNotMatch(resume.html, /mailto:/);
         assert.doesNotMatch(resume.html, /contact@|@jeremygautrais/);
@@ -124,5 +132,19 @@ describe("résumé and experience", () => {
         assert.doesNotMatch(content, pattern, `${name} in ${path.relative(site.dir, file)}`);
       }
     }
+  });
+
+  it("no longer ships the static PDF résumés", async () => {
+    for (const file of await allFiles(site.dir)) {
+      const content = await readFile(file, "utf8");
+      assert.doesNotMatch(content, /\.pdf\b|\/cv\//i, path.relative(site.dir, file));
+    }
+    await assert.rejects(readFile(path.join(site.dir, "cv/Jeremy_Gautrais_CV.pdf")));
+  });
+
+  it("redirects the old PDF URLs to the résumé of their language", async () => {
+    const conf = await readFile(path.join(APP, "docker/nginx.conf"), "utf8");
+    assert.match(conf, /location = \/cv\/Jeremy_Gautrais_CV\.pdf \{\s*return 301 \/resume\.html;/);
+    assert.match(conf, /location = \/cv\/Jeremy_Gautrais_CV_FR\.pdf \{\s*return 301 \/fr\/resume\.html;/);
   });
 });

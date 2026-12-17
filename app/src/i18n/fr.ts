@@ -63,6 +63,7 @@ export const fr: Messages = {
     email: "E-mail",
     emailNoScript: "Activez JavaScript pour afficher l'adresse.",
     present: "auj.",
+    print: "Imprimer / Enregistrer en PDF",
     years: '<span data-years-since="{since}">{years}</span> ans d\'expérience, dont développeur depuis {devSince}',
     profile: { label: "PROFIL", title: "Profil" },
     experience: { label: "EXPÉRIENCE", title: "Expérience", tech: "Technologies" },

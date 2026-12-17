@@ -226,7 +226,6 @@ async function build() {
   await cp(path.join(ROOT, "public/favicon.ico"), path.join(DIST, "favicon.ico"));
   await mkdir(path.join(DIST, "images"), { recursive: true });
   await cp(PROFILE, path.join(DIST, "images/profile.jpg"));
-  await cp(path.join(ROOT, "public/cv"), path.join(DIST, "cv"), { recursive: true });
 
   const pages = LOCALES.flatMap((locale) => PAGES.map((name) => path.join(locale.prefix, name)));
   await versionAssets([...pages, "404.html"]);
