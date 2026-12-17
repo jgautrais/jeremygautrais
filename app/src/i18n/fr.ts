@@ -17,44 +17,23 @@ export const fr: Messages = {
     meta: {
       title: "Jérémy Gautrais — Développeur web fullstack",
       description:
-        "Jérémy Gautrais, développeur web fullstack à Lyon. Vue.js, Node.js, TypeScript. Projets, savoir-être et CV.",
-      ogDescription: "Développeur web fullstack. Vue.js, Node.js, TypeScript. Projets, compétences et CV.",
+        "Jérémy Gautrais, développeur web fullstack à Lyon. Vue.js, Node.js, TypeScript. Introduction, projets et CV.",
+      ogDescription: "Développeur web fullstack à Lyon. Vue.js, Node.js, TypeScript. Introduction, projets et CV.",
     },
     hero: {
+      label: "LYON",
       title: '<span class="accent">Développeur</span><br />web fullstack',
       photoAlt: "Portrait de Jérémy Gautrais",
-      tagline: "Vue.js, Node.js, TypeScript. Je construis des produits de bout en bout. Basé à Lyon.",
-      cv: "Télécharger mon CV",
-      cvFile: "/cv/Jeremy_Gautrais_CV_FR.pdf",
-      contact: "Me contacter",
-      stack: "TypeScript · Vue.js · React · Node.js · PHP / Laravel · AWS · Docker · CI/CD · Agents IA",
+      cv: "CV",
     },
-    skills: {
-      title: "Ma façon de travailler",
-      learn: {
-        title: "J'apprends vite",
-        text: "Nouvel outil ou nouveau domaine, je monte vite en compétence. J'aime apprendre sur le terrain.",
-      },
-      ownership: {
-        title: "Je suis autonome",
-        text: "Je sais ce qui relève de ma décision. Quand ce n'est pas le cas, je m'adresse à la bonne personne.",
-      },
-      bigPicture: {
-        title: "J'ai une vision d'ensemble",
-        text: "Je garde en tête le produit dans sa globalité, sans négliger les détails.",
-      },
-      change: {
-        title: "Je fais bouger les choses",
-        text: "Je n'attends pas qu'on me le demande. Je propose des changements qui améliorent la vie des utilisateurs et des équipes.",
-      },
-      problems: {
-        title: "Je résous les problèmes",
-        text: "Quand un sujet se complique, je le découpe en petites étapes jusqu'à ce qu'il soit clair.",
-      },
-      business: {
-        title: "Je parle le langage métier",
-        text: "J'explique mes choix techniques par ce qu'ils apportent à l'entreprise, pas seulement au code.",
-      },
+    introduction: {
+      label: "INTRODUCTION",
+      title: "Introduction",
+      p1: "J'ai découvert l'algorithmique pendant mes études d'ingénieur agronome. Ça m'a tout de suite plu, mais j'ai d'abord suivi la voie que j'avais choisie, et travaillé plusieurs années dans l'agronomie. En 2021, j'ai décidé d'en faire mon métier et je me suis reconverti dans le développement web.",
+      p2: "Ce qui me plaît, c'est de comprendre ce dont les gens ont vraiment besoin avant d'écrire une ligne de code. C'est aussi de remonter jusqu'à l'origine d'un bug, même quand il se cache bien, et d'automatiser ce qui se répète pour que personne n'ait à le refaire à la main. Mon passé dans l'agronomie m'y aide : j'ai l'habitude de parler avec les métiers, et j'explique mes choix techniques par ce qu'ils leur apportent.",
+      p3: "J'apprends vite et je sais avancer seul, en allant chercher la bonne personne quand une décision ne m'appartient pas. Je garde une vue d'ensemble du produit sans lâcher les détails. Quand un sujet se complique, je le découpe jusqu'à ce qu'il redevienne simple.",
+      p4: "À côté, je fais des illustrations en voxel : un peu comme des Lego, avec des possibilités infinies. J'y cherche la même chose que dans le code : une bonne composition, des couleurs justes et le plus de simplicité possible.",
+      p5: "Je suis aujourd'hui développeur fullstack chez Terascop.",
     },
     projects: {
       title: "Projets web",
@@ -63,10 +42,6 @@ export const fr: Messages = {
       lesmots: "Un jeu où il faut trouver tous les mots français cachés dans neuf lettres tirées au hasard.",
       aest: "Un outil d'entraînement à l'évaluation visuelle des maladies des cultures.",
       toutcourt: "Un système simple de réservation de courts de tennis, réalisé en trois jours pour mon projet de formation.",
-    },
-    teaser: {
-      title: "Illustration",
-      link: "Voxel & vectoriel →",
     },
   },
   illustration: {
@@ -95,7 +70,6 @@ export const fr: Messages = {
       next: "Suivante",
     },
     alt: "{title} — illustration {category} par Jérémy Gautrais",
-    teaserAlt: "{title} — illustration {category}",
     categories: {
       voxel: "voxel",
       vector: "vectorielle",

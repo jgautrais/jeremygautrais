@@ -1,7 +1,7 @@
 // Build the static site into `dist/`:
 //   1. optimize illustrations -> dist/images/gallery + manifest
 //      (--skip-images: no encoding, manifest from the source list only)
-//   2. inject the gallery + landing teaser into the HTML templates, once per
+//   2. inject the gallery into the HTML templates, once per
 //      locale (texts in src/i18n/, other locales under their prefix: /fr/)
 //   3. copy hand-written assets (css/js/fonts/img)
 //   4. emit SEO files (sitemap.xml, robots.txt) + social card
@@ -18,7 +18,7 @@ import { parseArgs } from "node:util";
 
 import { makeOgImage, processImages, writeManifest } from "./lib/images.mjs";
 import { manifestFromSources } from "./lib/sources.mjs";
-import { escapeHtml, galleryHtml, teaserHtml } from "./lib/gallery-html.mjs";
+import { escapeHtml, galleryHtml } from "./lib/gallery-html.mjs";
 import { LOCALES } from "../src/i18n/index.ts";
 
 const ROOT = path.resolve(fileURLToPath(import.meta.url), "../..");
@@ -202,10 +202,6 @@ async function build() {
     });
     await injectTemplate("legal.html", locale, {});
     await injectTemplate("index.html", locale, {
-      "<!-- TEASER -->": teaserHtml(manifest, {
-        altText: altText(illustration.teaserAlt),
-        href: pageUrl(locale, "illustration.html"),
-      }),
       "{{CONTACT_INTRO}}": "{{t:contact.introIndex}}",
     });
   }

@@ -63,11 +63,12 @@ describe("home page", () => {
 
   it("tells the French introduction as validated", async () => {
     const page = await site.page("fr", "index.html");
-    const [intro] = page.find("section", { id: "introduction" });
-    assert.match(intro.text, /^Introduction J'ai découvert l'algorithmique pendant mes études d'ingénieur agronome\./);
+    const [section] = page.find("section", { id: "introduction" });
+    const intro = { html: section.html, text: section.text.replaceAll("&#39;", "'") };
+    assert.match(intro.text, /^\[ INTRODUCTION \] Introduction J'ai découvert l'algorithmique pendant mes études d'ingénieur agronome\./);
     assert.match(intro.text, /À côté, je fais des illustrations en voxel : un peu comme des Lego/);
     assert.match(intro.text, /Je suis aujourd'hui développeur fullstack chez Terascop\.$/);
-    assert.equal(intro.html.match(/<p>/g).length, 6);
+    assert.equal(intro.html.match(/<p>/g).length, 5);
   });
 
   it("translates the introduction faithfully in English", async () => {
@@ -75,6 +76,6 @@ describe("home page", () => {
     const [intro] = page.find("section", { id: "introduction" });
     assert.match(intro.text, /agronomy/);
     assert.match(intro.text, /Terascop\.$/);
-    assert.equal(intro.html.match(/<p>/g).length, 6);
+    assert.equal(intro.html.match(/<p>/g).length, 5);
   });
 });

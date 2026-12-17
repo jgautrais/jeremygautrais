@@ -38,30 +38,3 @@ function tileHtml(item, altText) {
 export function galleryHtml(manifest, { altText }) {
   return manifest.map((item) => tileHtml(item, altText)).join("\n");
 }
-
-// Curated selection for the landing teaser: the most recent voxel (computed,
-// so it follows new uploads) followed by a fixed hand-picked set.
-const TEASER_FIXED = ["voxel-054", "voxel-052", "voxel-029", "vector-009", "vector-001"];
-
-export function teaserHtml(manifest, { altText, href }) {
-  const byId = new Map(manifest.map((item) => [item.id, item]));
-  // Manifest is sorted newest-first, so the first voxel is the latest one.
-  const latestVoxel = manifest.find((item) => item.category === "voxel");
-
-  const picks = [latestVoxel, ...TEASER_FIXED.map((id) => byId.get(id))].filter(Boolean);
-
-  return picks
-    .map((item) => {
-      const alt = escapeHtml(altText(item));
-      return `
-        <a class="teaser__item" href="${href}" aria-label="${escapeHtml(item.title)}">
-          <picture>
-            <source type="image/avif" srcset="${item.thumb.avif}" />
-            <source type="image/webp" srcset="${item.thumb.webp}" />
-            <img src="${item.thumb.jpg}" alt="${alt}" width="${item.width}" height="${item.height}"
-                 loading="lazy" decoding="async" style="background-image:url(${item.lqip})" />
-          </picture>
-        </a>`;
-    })
-    .join("\n");
-}

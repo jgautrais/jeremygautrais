@@ -1,4 +1,4 @@
-/* Landing page sections: hero, skills, projects, gallery teaser. Header and
+/* Landing page sections: hero, introduction, projects. Header and
    footer are in chrome.css; each section ticket may add its own file. */
 
 /* ---- Hero ---- */
@@ -22,7 +22,7 @@
   width: clamp(4.5rem, 18vw, 8.5rem);
   height: auto;
   aspect-ratio: 1;
-  border-radius: 50%;
+  border-radius: var(--radius);
   object-fit: cover;
   object-position: 50% 30%;
   box-shadow: 0 0 0 1px var(--line);
@@ -30,32 +30,6 @@
 
 .hero__title .accent {
   color: var(--accent-text);
-}
-
-.hero__tagline {
-  margin-top: 1rem;
-  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-  color: var(--muted);
-  max-width: 34ch;
-}
-
-.hero__links {
-  margin-top: 2rem;
-  display: flex;
-  gap: 1.75rem;
-  flex-wrap: wrap;
-  font-weight: 600;
-}
-
-.hero__links a {
-  border-bottom: 2px solid transparent;
-  padding-bottom: 2px;
-  transition: color 0.2s, border-color 0.2s;
-}
-
-.hero__links a:hover {
-  color: var(--accent-text);
-  border-color: var(--accent-text);
 }
 
 /* ---- Sections ---- */
@@ -73,15 +47,6 @@
 
 .section__title {
   font-size: clamp(1.6rem, 4vw, 2.4rem);
-}
-
-.section__link {
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.section__link:hover {
-  color: var(--accent-text);
 }
 
 /* ---- Project list ---- */
@@ -109,70 +74,33 @@
   color: var(--muted);
 }
 
-/* ---- Gallery teaser (landing) ---- */
-.teaser {
-  columns: 3 220px;
-  column-gap: clamp(1.5rem, 3vw, 2.5rem);
-}
-
-.teaser__item {
-  display: block;
-  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
-  break-inside: avoid;
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: var(--shadow);
-}
-
-.teaser__item img {
-  width: 100%;
-  height: auto;
-  background-size: cover;
-  transition: transform 0.4s;
-}
-
-.teaser__item:hover img {
-  transform: scale(1.05);
-}
-
 /* ---- Hero extras ---- */
 .hero__actions {
   margin-top: 2rem;
   display: flex;
-  gap: 0.75rem;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
   flex-wrap: wrap;
 }
 
-.hero__actions + .hero__links {
-  margin-top: 1.5rem;
+.hero__link {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
 }
 
-.hero__stack {
-  margin-top: 2rem;
-  color: var(--muted);
-  font-size: 0.95rem;
+.hero__link:hover {
+  color: var(--accent-text);
+  border-color: var(--accent-text);
 }
 
-/* ---- Soft skills ---- */
-.skills {
-  list-style: none;
-  padding: 0;
+/* ---- Introduction ---- */
+.prose {
+  max-width: 62ch;
+  margin-top: 1.25rem;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: clamp(1.25rem, 3vw, 2rem);
-}
-
-.skill {
-  padding: 1.25rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-}
-
-.skill__title {
-  font-size: 1.15rem;
-  margin-bottom: 0.5rem;
-}
-
-.skill p {
-  color: var(--muted);
+  gap: 1.1rem;
 }

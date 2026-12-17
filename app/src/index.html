@@ -52,50 +52,28 @@
       <section class="hero container">
         <div class="hero__head">
           <img class="hero__photo" src="/images/profile.jpg" alt="{{t:index.hero.photoAlt}}" width="183" height="223" />
-          <h1 class="hero__title">{{html:index.hero.title}}</h1>
+          <div>
+            <p class="label">[ {{t:index.hero.label}} ]</p>
+            <h1 class="hero__title">{{html:index.hero.title}}</h1>
+          </div>
         </div>
-        <p class="hero__tagline">{{t:index.hero.tagline}}</p>
         <div class="hero__actions">
-          <a class="btn btn--accent" href="{{t:index.hero.cvFile}}" download>{{t:index.hero.cv}}</a>
-          <a class="btn" href="#contact">{{t:index.hero.contact}}</a>
+          <a class="btn btn--accent" href="{{PREFIX}}/resume.html">{{t:index.hero.cv}}</a>
+          <a class="hero__link" href="https://www.linkedin.com/in/jgautrais/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="hero__link" href="https://github.com/jgautrais" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
-        <div class="hero__links">
-          <a href="https://www.linkedin.com/in/jgautrais/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/jgautrais" target="_blank" rel="noopener">GitHub</a>
-        </div>
-        <p class="hero__stack">{{t:index.hero.stack}}</p>
       </section>
 
-      <section id="skills" class="section container">
-        <div class="section__head">
-          <h2 class="section__title">{{t:index.skills.title}}</h2>
+      <section id="introduction" class="section container">
+        <p class="label">[ {{t:index.introduction.label}} ]</p>
+        <h2 class="section__title">{{t:index.introduction.title}}</h2>
+        <div class="prose">
+          <p>{{t:index.introduction.p1}}</p>
+          <p>{{t:index.introduction.p2}}</p>
+          <p>{{t:index.introduction.p3}}</p>
+          <p>{{t:index.introduction.p4}}</p>
+          <p>{{t:index.introduction.p5}}</p>
         </div>
-        <ul class="skills">
-          <li class="skill">
-            <h3 class="skill__title">{{t:index.skills.learn.title}}</h3>
-            <p>{{t:index.skills.learn.text}}</p>
-          </li>
-          <li class="skill">
-            <h3 class="skill__title">{{t:index.skills.ownership.title}}</h3>
-            <p>{{t:index.skills.ownership.text}}</p>
-          </li>
-          <li class="skill">
-            <h3 class="skill__title">{{t:index.skills.bigPicture.title}}</h3>
-            <p>{{t:index.skills.bigPicture.text}}</p>
-          </li>
-          <li class="skill">
-            <h3 class="skill__title">{{t:index.skills.change.title}}</h3>
-            <p>{{t:index.skills.change.text}}</p>
-          </li>
-          <li class="skill">
-            <h3 class="skill__title">{{t:index.skills.problems.title}}</h3>
-            <p>{{t:index.skills.problems.text}}</p>
-          </li>
-          <li class="skill">
-            <h3 class="skill__title">{{t:index.skills.business.title}}</h3>
-            <p>{{t:index.skills.business.text}}</p>
-          </li>
-        </ul>
       </section>
 
       <section id="projects" class="section container">
@@ -120,16 +98,6 @@
             <p class="project__desc">{{t:index.projects.toutcourt}}</p>
           </li>
         </ul>
-      </section>
-
-      <section id="illustration" class="section container">
-        <div class="section__head">
-          <h2 class="section__title">{{t:index.teaser.title}}</h2>
-          <a class="section__link" href="{{PREFIX}}/illustration.html">{{t:index.teaser.link}}</a>
-        </div>
-        <div class="teaser">
-          <!-- TEASER -->
-        </div>
       </section>
 
       <div class="container">

@@ -19,44 +19,23 @@ export const en = {
     meta: {
       title: "Jérémy Gautrais — Fullstack web developer",
       description:
-        "Jérémy Gautrais, fullstack web developer in Lyon, France. Vue.js, Node.js, TypeScript. Projects, soft skills and CV.",
-      ogDescription: "Fullstack web developer. Vue.js, Node.js, TypeScript. Projects, skills and CV.",
+        "Jérémy Gautrais, fullstack web developer in Lyon, France. Vue.js, Node.js, TypeScript. Introduction, projects and CV.",
+      ogDescription: "Fullstack web developer in Lyon. Vue.js, Node.js, TypeScript. Introduction, projects and CV.",
     },
     hero: {
+      label: "LYON",
       title: 'Fullstack<br />web <span class="accent">developer</span>',
       photoAlt: "Portrait of Jérémy Gautrais",
-      tagline: "Vue.js, Node.js, TypeScript. I ship products end to end. Based in Lyon.",
-      cv: "Download my CV",
-      cvFile: "/cv/Jeremy_Gautrais_CV.pdf",
-      contact: "Contact me",
-      stack: "TypeScript · Vue.js · React · Node.js · PHP / Laravel · AWS · Docker · CI/CD · AI agents",
+      cv: "CV",
     },
-    skills: {
-      title: "How I work",
-      learn: {
-        title: "I learn fast",
-        text: "New tool or new field, I get up to speed fast. I like learning on the job.",
-      },
-      ownership: {
-        title: "I take ownership",
-        text: "I know what is mine to decide. When it is not, I ask the right person.",
-      },
-      bigPicture: {
-        title: "I see the big picture",
-        text: "I keep the whole product in mind, and I still care about the small details.",
-      },
-      change: {
-        title: "I push for change",
-        text: "I do not wait to be asked. I suggest changes that make life easier for users and teams.",
-      },
-      problems: {
-        title: "I solve problems",
-        text: "When a topic gets complicated, I split it into small steps until it is clear.",
-      },
-      business: {
-        title: "I speak business",
-        text: "I explain technical choices by what they bring to the business, not only to the code.",
-      },
+    introduction: {
+      label: "INTRODUCTION",
+      title: "Introduction",
+      p1: "I discovered algorithms during my agronomy engineering studies. I liked it right away, but I first followed the path I had chosen and worked in agronomy for several years. In 2021, I decided to make it my career and retrained as a web developer.",
+      p2: "What I enjoy is understanding what people really need before writing a line of code. It is also tracing a bug back to its origin, even when it hides well, and automating whatever repeats so that nobody has to redo it by hand. My agronomy background helps: I am used to talking with the people who run the business, and I explain my technical choices by what they bring them.",
+      p3: "I learn fast and I can work on my own, going to the right person when a decision is not mine to make. I keep the big picture of the product without letting go of the details. When a topic gets complicated, I split it up until it becomes simple again.",
+      p4: "On the side, I make voxel illustrations: a bit like Lego, with endless possibilities. I look for the same thing as in code: a good composition, the right colors and as much simplicity as possible.",
+      p5: "Today I am a fullstack developer at Terascop.",
     },
     projects: {
       title: "Web projects",
@@ -65,10 +44,6 @@ export const en = {
       lesmots: "A word game where you find every French word hidden in nine random letters.",
       aest: "A training tool to practice the visual assessment of plant crop diseases.",
       toutcourt: "A simple tennis-court booking system built in three days as my training project.",
-    },
-    teaser: {
-      title: "Illustration",
-      link: "Voxel & vector work →",
     },
   },
   illustration: {
@@ -98,7 +73,6 @@ export const en = {
     },
     // Image alt texts; {title} and {category} are filled per image.
     alt: "{title} — {category} artwork by Jérémy Gautrais",
-    teaserAlt: "{title} — {category} artwork",
     categories: {
       voxel: "voxel",
       vector: "vector",
