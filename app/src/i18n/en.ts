@@ -109,6 +109,7 @@ export const en = {
     },
   },
   contact: {
+    label: "CONTACT",
     title: "Get in touch",
     introIndex: "Hiring, or a question? Send me a message.",
     introIllustration: "An illustration idea? A question? Send me a message.",

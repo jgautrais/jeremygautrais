@@ -1,11 +1,15 @@
-/* Contact form (illustration page). */
+/* Contact section and form (home and illustration pages). Style A: mono
+   label, plain square fields, orange only on focus and on the send button. */
 
 .contact {
   max-width: 36rem;
-  padding-block: clamp(3rem, 8vw, 5rem);
+  padding-block: clamp(2.5rem, 7vw, 5rem);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 4rem;
 }
 
 .contact__title {
+  margin-top: 0.4rem;
   font-size: clamp(1.6rem, 4vw, 2.4rem);
 }
 
@@ -15,7 +19,7 @@
 }
 
 .form {
-  margin-top: 1.5rem;
+  margin-top: 1.75rem;
   display: grid;
   gap: 1.1rem;
 }
@@ -23,29 +27,59 @@
 .form__field {
   display: grid;
   gap: 0.35rem;
+  font-family: var(--font-mono);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .form__field input,
 .form__field textarea {
-  font: inherit;
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 1rem;
   font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
   padding: 0.65rem 0.8rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--ink);
+  transition: border-color 0.2s;
 }
 
-.form__field input:focus,
-.form__field textarea:focus {
-  outline: none;
+.form__field textarea {
+  resize: vertical;
+}
+
+.form__field input:hover,
+.form__field textarea:hover {
+  border-color: var(--muted);
+}
+
+.form__field input:focus-visible,
+.form__field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
   border-color: var(--accent);
+}
+
+.form__field input:user-invalid,
+.form__field textarea:user-invalid {
+  border-color: var(--accent-text);
 }
 
 .form .btn {
   justify-self: start;
+  cursor: pointer;
+}
+
+.form .btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
 }
 
 .form__trap {
@@ -55,7 +89,8 @@
 
 .form__status {
   min-height: 1.5em;
-  font-size: 0.95rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
   color: var(--muted);
 }
 
