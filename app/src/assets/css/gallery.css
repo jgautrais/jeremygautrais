@@ -212,7 +212,7 @@
 }
 
 .gallery-intro__cta a {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 600;
   border-bottom: 2px solid transparent;
 }

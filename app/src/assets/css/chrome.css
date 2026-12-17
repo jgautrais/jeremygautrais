@@ -1,0 +1,126 @@
+/* Site chrome shared by every page: header (name, menu, language, theme
+   toggle) and footer. Markup: src/partials/header.html and footer.html. */
+
+/* ---- Header ---- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.8rem;
+}
+
+.site-header__name {
+  margin-right: auto;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+}
+
+.site-nav a,
+.lang-switch a {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current],
+.lang-switch a:hover,
+.site-footer a:hover {
+  color: var(--accent-text);
+}
+
+.site-header__tools {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.lang-switch {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.lang-switch a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+/* Show the icon of the theme the click switches to. */
+.theme-toggle__dark,
+:root[data-theme="dark"] .theme-toggle__light {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle__dark {
+  display: inline;
+}
+
+/* Small screens: the menu takes its own row under the name and tools. */
+@media (max-width: 40rem) {
+  .site-nav {
+    order: 3;
+    width: 100%;
+  }
+}
+
+/* ---- Footer ---- */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-top: 2rem;
+  padding-block: 1.6rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+}
+
+.site-footer nav a {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}

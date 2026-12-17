@@ -1,0 +1,40 @@
+/* Theme tokens: the one place for colours, fonts and sizes. Light is the
+   default; dark applies when <html data-theme="dark"> (set before first paint
+   by the inline script in <head>, from localStorage or the system setting).
+   Orange is the only accent. Use --accent for fills and borders and
+   --accent-text for orange text: a darker (light theme) or lighter (dark
+   theme) shade of the same hue so small text keeps enough contrast. */
+
+:root {
+  color-scheme: light;
+
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --ink: #16150f;
+  --muted: #66645b;
+  --line: #e2dfd6;
+  --accent: #ff4d2e;
+  --accent-text: #c93418; /* >= 4.5:1 on --bg and --surface */
+  --accent-ink: #16150f; /* text on an --accent fill */
+  --shadow: 0 1px 2px rgba(22, 21, 15, 0.05), 0 8px 24px rgba(22, 21, 15, 0.06);
+
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --maxw: 1080px;
+  --gap: clamp(1rem, 3vw, 2rem);
+  --radius: 0; /* cubic look: no rounded corners anywhere */
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #14130f;
+  --surface: #1c1b16;
+  --ink: #f1efe8;
+  --muted: #a09d92;
+  --line: #33312a;
+  --accent-text: #ff6a4f;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+}

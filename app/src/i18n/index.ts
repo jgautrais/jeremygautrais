@@ -5,6 +5,6 @@ import { en } from "./en.ts";
 import { fr } from "./fr.ts";
 
 export const LOCALES = [
-  { code: "en", prefix: "", ogLocale: "en_US", name: "English", flag: "gb", messages: en },
-  { code: "fr", prefix: "/fr", ogLocale: "fr_FR", name: "Français", flag: "fr", messages: fr },
+  { code: "en", prefix: "", ogLocale: "en_US", name: "English", messages: en },
+  { code: "fr", prefix: "/fr", ogLocale: "fr_FR", name: "Français", messages: fr },
 ];

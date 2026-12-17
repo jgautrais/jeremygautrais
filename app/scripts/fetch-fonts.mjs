@@ -14,8 +14,8 @@ const CDN = "https://cdn.jsdelivr.net/fontsource/fonts";
 const FONTS = [
   { family: "inter", weight: 400, file: "inter-400.woff2" },
   { family: "inter", weight: 600, file: "inter-600.woff2" },
-  { family: "bricolage-grotesque", weight: 700, file: "bricolage-700.woff2" },
-  { family: "bricolage-grotesque", weight: 800, file: "bricolage-800.woff2" },
+  { family: "jetbrains-mono", weight: 400, file: "jetbrains-mono-400.woff2" },
+  { family: "jetbrains-mono", weight: 600, file: "jetbrains-mono-600.woff2" },
 ];
 
 async function download({ family, weight, file }) {

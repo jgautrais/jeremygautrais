@@ -7,7 +7,12 @@ export const en = {
     jobTitle: "Fullstack web developer",
   },
   nav: {
-    illustration: "Illustration",
+    main: "Main menu",
+    projects: "Projects",
+    resume: "Résumé",
+    illustration: "Illustrations",
+    contact: "Contact",
+    theme: "Switch theme",
     language: "Language",
   },
   index: {
@@ -126,7 +131,7 @@ export const en = {
     },
     ip: {
       title: "Intellectual property",
-      body: '<p>The texts, illustrations, photo and CV on this site are © Jérémy Gautrais, all rights reserved. Any reproduction without prior authorization is prohibited.</p><p>Fonts: Inter (Rasmus Andersson) and Bricolage Grotesque (Mathieu Triay), under the SIL Open Font License 1.1.</p>',
+      body: '<p>The texts, illustrations, photo and CV on this site are © Jérémy Gautrais, all rights reserved. Any reproduction without prior authorization is prohibited.</p><p>Fonts: Inter (Rasmus Andersson) and JetBrains Mono (JetBrains), under the SIL Open Font License 1.1.</p>',
     },
   },
   contact: {

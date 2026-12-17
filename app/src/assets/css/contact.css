@@ -60,5 +60,5 @@
 }
 
 .form__status[data-error] {
-  color: var(--accent);
+  color: var(--accent-text);
 }

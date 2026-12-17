@@ -49,6 +49,7 @@ async function loadPartials() {
   const read = (file) => readFile(path.join(SRC, "partials", file), "utf8");
   return {
     "    <!-- HEADER -->\n": await read("header.html"),
+    "    <!-- THEME_HEAD -->\n": await read("theme-head.html"),
     "<!-- CONTACT -->": (await read("contact.html")).replace("{{CONTACT_SITE_KEY}}", CONTACT_SITE_KEY),
     "    <!-- FOOTER -->\n": (await read("footer.html")).replace("{{YEAR}}", new Date().getFullYear()),
   };
@@ -107,18 +108,17 @@ function i18nHead(locale, name) {
     .join("");
 }
 
-// Header switcher: links to the same page in every locale.
+// Header switcher: links to the same page in every locale (the 404 page only
+// exists once, so its links go to the home pages).
 function langSwitch(locale, name) {
+  const target = name === "404.html" ? "index.html" : name;
   const links = LOCALES.map((other) => {
     const current = other === locale ? ' aria-current="true"' : "";
     return `
-        <a href="${pageUrl(other, name)}" hreflang="${other.code}" lang="${other.code}" title="${other.name}"${current}>
-          <img src="/assets/img/flags/${other.flag}.svg" alt="" width="18" height="12" />
-          <span>${other.code.toUpperCase()}</span>
-        </a>`;
+          <a href="${pageUrl(other, target)}" hreflang="${other.code}" lang="${other.code}" title="${other.name}"${current}>${other.code.toUpperCase()}</a>`;
   }).join("");
   return `<nav class="lang-switch" aria-label="{{t:nav.language}}">${links}
-      </nav>`;
+          </nav>`;
 }
 
 async function injectTemplate(name, locale, replacements) {

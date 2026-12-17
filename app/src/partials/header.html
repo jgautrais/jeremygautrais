@@ -1,7 +1,18 @@
-    <header class="site-header container">
-      <a class="site-header__name" href="{{PREFIX}}/">Jérémy Gautrais</a>
-      <nav class="site-header__nav">
-        <a href="{{PREFIX}}/illustration.html">{{t:nav.illustration}}</a>
-      </nav>
-      <!-- LANG_SWITCH -->
+    <header class="site-header">
+      <div class="container site-header__bar">
+        <a class="site-header__name" href="{{PREFIX}}/">Jérémy Gautrais</a>
+        <nav class="site-nav" aria-label="{{t:nav.main}}">
+          <a href="{{PREFIX}}/#projects">{{t:nav.projects}}</a>
+          <a href="{{PREFIX}}/resume.html">{{t:nav.resume}}</a>
+          <a href="{{PREFIX}}/illustration.html">{{t:nav.illustration}}</a>
+          <a href="{{PREFIX}}/#contact">{{t:nav.contact}}</a>
+        </nav>
+        <div class="site-header__tools">
+          <!-- LANG_SWITCH -->
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="{{t:nav.theme}}">
+            <span class="theme-toggle__light" aria-hidden="true">☾</span>
+            <span class="theme-toggle__dark" aria-hidden="true">☀</span>
+          </button>
+        </div>
+      </div>
     </header>
