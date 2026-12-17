@@ -36,12 +36,13 @@ export const fr: Messages = {
       p5: "Je suis aujourd'hui développeur fullstack chez Terascop.",
     },
     projects: {
-      title: "Projets web",
-      matchpoint:
-        "Une application web qui transforme de vrais points gagnants de matchs de tennis en affiches minimalistes, personnalisables et exportables en image.",
-      lesmots: "Un jeu où il faut trouver tous les mots français cachés dans neuf lettres tirées au hasard.",
-      aest: "Un outil d'entraînement à l'évaluation visuelle des maladies des cultures.",
-      toutcourt: "Un système simple de réservation de courts de tennis, réalisé en trois jours pour mon projet de formation.",
+      label: "PROJETS",
+      title: "Projets",
+      why: "Pourquoi",
+      did: "Ce que j'ai fait",
+      stack: "Stack",
+      challenge: "Défi",
+      status: { online: "en ligne", archived: "archivé" },
     },
   },
   illustration: {

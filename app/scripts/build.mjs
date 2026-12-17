@@ -19,6 +19,9 @@ import { parseArgs } from "node:util";
 import { makeOgImage, processImages, writeManifest } from "./lib/images.mjs";
 import { manifestFromSources } from "./lib/sources.mjs";
 import { escapeHtml, galleryHtml } from "./lib/gallery-html.mjs";
+import { checkDataParity } from "./lib/data-parity.mjs";
+import { projectsHtml } from "./lib/projects-html.mjs";
+import { DATA } from "../src/data/index.ts";
 import { LOCALES } from "../src/i18n/index.ts";
 
 const ROOT = path.resolve(fileURLToPath(import.meta.url), "../..");
@@ -192,6 +195,10 @@ async function build() {
   for (const locale of LOCALES.slice(1)) {
     checkKeys(DEFAULT_LOCALE.messages, locale.messages, locale.code);
   }
+  // Content data: same ids and structure in every language.
+  for (const locale of LOCALES.slice(1)) {
+    checkDataParity(DATA[DEFAULT_LOCALE.code], DATA[locale.code], locale.code);
+  }
   for (const locale of LOCALES) {
     const { illustration } = locale.messages;
     const altText = (template) => (item) =>
@@ -202,6 +209,7 @@ async function build() {
     });
     await injectTemplate("legal.html", locale, {});
     await injectTemplate("index.html", locale, {
+      "<!-- PROJECTS -->": projectsHtml(DATA[locale.code].projects, locale.messages.index.projects),
       "{{CONTACT_INTRO}}": "{{t:contact.introIndex}}",
     });
   }

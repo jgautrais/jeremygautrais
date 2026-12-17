@@ -49,29 +49,122 @@
   font-size: clamp(1.6rem, 4vw, 2.4rem);
 }
 
-/* ---- Project list ---- */
+/* ---- Projects: expanded cards, one column, hairline between them ---- */
 .projects {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: 1.75rem;
-  max-width: 60ch;
+  margin-top: 2rem;
+  max-width: 46rem;
+}
+
+.project {
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.project:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.project__head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.8rem;
+}
+
+.project__num {
+  font: 400 0.8rem var(--font-mono);
+  color: var(--accent-text);
 }
 
 .project__title {
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(1.25rem, 3vw, 1.6rem);
-  transition: color 0.2s;
 }
 
-.project__title:hover {
+.project__title::after {
+  content: " /";
+  color: var(--accent);
+}
+
+.project__meta {
+  margin-left: auto;
+  display: flex;
+  gap: 0.8rem;
+  font: 400 0.75rem var(--font-mono);
+  color: var(--muted);
+}
+
+.project__status {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.project__status--online::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.project__status--archived::before {
+  content: "○ ";
+}
+
+.project__pitch {
+  margin-block: 0.6rem 1rem;
+  font-weight: 600;
+}
+
+.project__facts > div {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 0.2rem 1rem;
+  padding-block: 0.45rem;
+  font-size: 0.93rem;
+}
+
+.project__facts dt {
+  padding-top: 0.2rem;
+  font: 400 0.72rem var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+}
+
+.project__facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.project__link {
+  margin-top: 0.8rem;
+}
+
+.project__link a {
+  font: 400 0.85rem var(--font-mono);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+.project__link a:hover {
   color: var(--accent-text);
 }
 
-.project__desc {
-  margin-top: 0.35rem;
-  color: var(--muted);
+@media (max-width: 600px) {
+  .project__meta {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .project__facts > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ---- Hero extras ---- */
