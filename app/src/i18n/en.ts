@@ -17,10 +17,10 @@ export const en = {
   },
   index: {
     meta: {
-      title: "Jérémy Gautrais — Fullstack web developer",
+      title: "Jérémy Gautrais, fullstack web developer",
       description:
-        "Jérémy Gautrais, fullstack web developer in Lyon, France. Vue.js, Node.js, TypeScript. Introduction, projects and CV.",
-      ogDescription: "Fullstack web developer in Lyon. Vue.js, Node.js, TypeScript. Introduction, projects and CV.",
+        "Jérémy Gautrais, fullstack web developer in Lyon, France.",
+      ogDescription: "Jérémy Gautrais, fullstack web developer in Lyon, France.",
     },
     hero: {
       label: "LYON",
@@ -52,10 +52,10 @@ export const en = {
   },
   resume: {
     meta: {
-      title: "Résumé — Jérémy Gautrais",
+      title: "Résumé, Jérémy Gautrais",
       description:
-        "Résumé of Jérémy Gautrais, fullstack web developer in Lyon, France: experience, skills, projects, education and languages.",
-      ogDescription: "Résumé of a fullstack web developer in Lyon: experience, skills, projects, education.",
+        "Résumé of Jérémy Gautrais, fullstack web developer in Lyon, France.",
+      ogDescription: "Résumé of Jérémy Gautrais, fullstack web developer in Lyon, France.",
     },
     title: "Résumé",
     city: "Lyon, France",
@@ -75,7 +75,7 @@ export const en = {
   },
   illustration: {
     meta: {
-      title: "Illustration — Voxel & vector art by Jérémy Gautrais",
+      title: "Illustration, voxel & vector art by Jérémy Gautrais",
       description:
         "A gallery of voxel, vector and pixel illustrations by Jérémy Gautrais — little 3D worlds, low-poly scenes and flat-design pieces.",
       ogDescription: "Voxel, vector and pixel illustrations — little 3D worlds and flat-design scenes.",
@@ -111,7 +111,7 @@ export const en = {
   },
   legal: {
     meta: {
-      title: "Legal notice — Jérémy Gautrais",
+      title: "Legal notice, Jérémy Gautrais",
       description: "Legal notice of jeremygautrais.fr: publisher, hosting, personal data and intellectual property.",
       ogDescription: "Legal notice of jeremygautrais.fr.",
     },

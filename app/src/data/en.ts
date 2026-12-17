@@ -14,7 +14,7 @@ export const en: Data = {
       place: "Lyon",
       start: 2026,
       end: null,
-      summary: "Node.js and Vue.js web applications, OVH infrastructure, GitHub CI/CD, AI agents (Claude Code, Codex).",
+      summary: "Web application development with Node.js and Vue.js, and management of the infrastructure on OVH cloud.",
       bullets: [
         "Building web applications with Node.js and Vue.js",
         "Managing an infrastructure on the OVH cloud",
@@ -31,7 +31,7 @@ export const en: Data = {
       place: "Lyon",
       start: 2024,
       end: 2026,
-      summary: "Web and Electron applications, AWS architecture (Lambda, DynamoDB, S3), tests, GitLab CI/CD.",
+      summary: "Development of web and Electron applications, on an AWS architecture.",
       bullets: [
         "Building web and native applications with Electron",
         "Managing an AWS-based architecture. Main services used: Lambda, State Machines, DynamoDB, S3, CloudWatch",
@@ -48,7 +48,7 @@ export const en: Data = {
       place: "Lyon",
       start: 2022,
       end: 2024,
-      summary: "Web development with PHP, Laravel, Node.js and React on Docker; design workshops and specifications.",
+      summary: "Web development with PHP/Laravel and React, and running design workshops.",
       bullets: [
         "Web development with Docker",
         "Running design workshops and COMOP meetings",

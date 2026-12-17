@@ -15,10 +15,10 @@ export const fr: Messages = {
   },
   index: {
     meta: {
-      title: "Jérémy Gautrais — Développeur web fullstack",
+      title: "Jérémy Gautrais, développeur web fullstack",
       description:
-        "Jérémy Gautrais, développeur web fullstack à Lyon. Vue.js, Node.js, TypeScript. Introduction, projets et CV.",
-      ogDescription: "Développeur web fullstack à Lyon. Vue.js, Node.js, TypeScript. Introduction, projets et CV.",
+        "Jérémy Gautrais, développeur web fullstack à Lyon.",
+      ogDescription: "Jérémy Gautrais, développeur web fullstack à Lyon.",
     },
     hero: {
       label: "LYON",
@@ -50,10 +50,10 @@ export const fr: Messages = {
   },
   resume: {
     meta: {
-      title: "Résumé — Jérémy Gautrais",
+      title: "Résumé, Jérémy Gautrais",
       description:
-        "Résumé de Jérémy Gautrais, développeur web fullstack à Lyon : expérience, compétences, projets, formation et langues.",
-      ogDescription: "Résumé d'un développeur web fullstack à Lyon : expérience, compétences, projets, formation.",
+        "Résumé de Jérémy Gautrais, développeur web fullstack à Lyon.",
+      ogDescription: "Résumé de Jérémy Gautrais, développeur web fullstack à Lyon.",
     },
     title: "Résumé",
     city: "Lyon, France",
@@ -73,7 +73,7 @@ export const fr: Messages = {
   },
   illustration: {
     meta: {
-      title: "Illustration — Voxel art et dessin vectoriel par Jérémy Gautrais",
+      title: "Illustration, voxel art et dessin vectoriel par Jérémy Gautrais",
       description:
         "Une galerie d'illustrations voxel, vectorielles et pixel art par Jérémy Gautrais : petits mondes en 3D, scènes low-poly et flat design.",
       ogDescription: "Illustrations voxel, vectorielles et pixel art : petits mondes en 3D et scènes en flat design.",
@@ -108,7 +108,7 @@ export const fr: Messages = {
   },
   legal: {
     meta: {
-      title: "Mentions légales — Jérémy Gautrais",
+      title: "Mentions légales, Jérémy Gautrais",
       description: "Mentions légales de jeremygautrais.fr : éditeur, hébergeur, données personnelles et propriété intellectuelle.",
       ogDescription: "Mentions légales de jeremygautrais.fr.",
     },

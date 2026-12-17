@@ -26,6 +26,26 @@ describe("built site", () => {
     }
   }
 
+  it("writes page titles without an em dash and with the metadata descriptions", async () => {
+    for (const locale of ["en", "fr"]) {
+      for (const name of [...PAGES, "resume.html"]) {
+        const html = await site.read(path.join(locale === "en" ? "" : locale, name));
+        assert.doesNotMatch(html.match(/<title>[^<]*<\/title>/)[0], /—/, `${locale} ${name} title`);
+        assert.doesNotMatch(html.match(/og:title" content="[^"]*"/)[0], /—/, `${locale} ${name} og:title`);
+      }
+    }
+    assert.doesNotMatch(await site.read("404.html"), /<title>[^<]*—/);
+    const meta = async (locale, name, key) =>
+      (await site.read(path.join(locale === "en" ? "" : locale, name))).match(key)?.[1];
+    const desc = /name="description"\s+content="([^"]*)"/;
+    assert.equal(await meta("fr", "index.html", desc), "Jérémy Gautrais, développeur web fullstack à Lyon.");
+    assert.equal(await meta("en", "index.html", desc), "Jérémy Gautrais, fullstack web developer in Lyon, France.");
+    assert.equal(await meta("fr", "resume.html", desc), "Résumé de Jérémy Gautrais, développeur web fullstack à Lyon.");
+    assert.equal(await meta("en", "resume.html", desc), "Résumé of Jérémy Gautrais, fullstack web developer in Lyon, France.");
+    assert.match((await site.read("fr/index.html")), /<title>Jérémy Gautrais, développeur web fullstack<\/title>/);
+    assert.match((await site.read("index.html")), /<title>Jérémy Gautrais, fullstack web developer<\/title>/);
+  });
+
   it("lists every illustration in the gallery", async () => {
     const manifest = JSON.parse(await site.read("data/illustrations.json"));
     const page = await site.page("en", "illustration.html");
