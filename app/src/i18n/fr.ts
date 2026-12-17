@@ -44,6 +44,33 @@ export const fr: Messages = {
       challenge: "Défi",
       status: { online: "en ligne", archived: "archivé" },
     },
+    experience: {
+      label: "EXPÉRIENCE",
+      title: "Expérience",
+      full: "CV complet →",
+    },
+  },
+  resume: {
+    meta: {
+      title: "Résumé — Jérémy Gautrais",
+      description:
+        "Résumé de Jérémy Gautrais, développeur web fullstack à Lyon : expérience, compétences, projets, formation et langues.",
+      ogDescription: "Résumé d'un développeur web fullstack à Lyon : expérience, compétences, projets, formation.",
+    },
+    title: "Résumé",
+    city: "Lyon, France",
+    age: "{age} ans",
+    email: "E-mail",
+    emailNoScript: "Activez JavaScript pour afficher l'adresse.",
+    present: "auj.",
+    years: '<span data-years-since="{since}">{years}</span> ans d\'expérience, dont développeur depuis {devSince}',
+    profile: { label: "PROFIL", title: "Profil" },
+    experience: { label: "EXPÉRIENCE", title: "Expérience", tech: "Technologies" },
+    skills: { label: "COMPÉTENCES", title: "Compétences" },
+    projects: { label: "PROJETS", title: "Projets" },
+    education: { label: "FORMATION", title: "Formation" },
+    languages: { label: "LANGUES", title: "Langues" },
+    hobbies: { label: "LOISIRS", title: "Loisirs" },
   },
   illustration: {
     meta: {

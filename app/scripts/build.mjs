@@ -21,6 +21,8 @@ import { manifestFromSources } from "./lib/sources.mjs";
 import { escapeHtml, galleryHtml } from "./lib/gallery-html.mjs";
 import { checkDataParity } from "./lib/data-parity.mjs";
 import { projectsHtml } from "./lib/projects-html.mjs";
+import { homeExperienceHtml, resumeBlocks } from "./lib/resume-html.mjs";
+import { COMMON } from "../src/data/common.ts";
 import { DATA } from "../src/data/index.ts";
 import { LOCALES } from "../src/i18n/index.ts";
 
@@ -35,7 +37,7 @@ const ILLUSTRATIONS = path.join(ROOT, "public/images/illustration");
 const PROFILE = path.join(ROOT, "public/images/profile.jpg");
 
 const SITE_URL = "https://jeremygautrais.fr";
-const PAGES = ["index.html", "illustration.html", "legal.html"];
+const PAGES = ["index.html", "resume.html", "illustration.html", "legal.html"];
 const [DEFAULT_LOCALE] = LOCALES;
 
 // Contact service: its base URL and this site's key in its registry. Public
@@ -133,7 +135,7 @@ async function injectTemplate(name, locale, replacements) {
   };
   let html = await readFile(path.join(SRC, name), "utf8");
   for (const [marker, value] of Object.entries(replacements)) {
-    html = html.replace(marker, value);
+    html = html.replace(marker, () => value);
   }
   html = translate(html, locale.messages)
     .replaceAll("{{LANG}}", locale.code)
@@ -208,7 +210,9 @@ async function build() {
       "{{CONTACT_INTRO}}": "{{t:contact.introIllustration}}",
     });
     await injectTemplate("legal.html", locale, {});
+    await injectTemplate("resume.html", locale, resumeBlocks(DATA[locale.code], COMMON, locale.messages));
     await injectTemplate("index.html", locale, {
+      "<!-- EXPERIENCES -->": homeExperienceHtml(DATA[locale.code].experiences, locale.messages.resume.present),
       "<!-- PROJECTS -->": projectsHtml(DATA[locale.code].projects, locale.messages.index.projects),
       "{{CONTACT_INTRO}}": "{{t:contact.introIndex}}",
     });

@@ -46,6 +46,33 @@ export const en = {
       challenge: "Challenge",
       status: { online: "online", archived: "archived" },
     },
+    experience: {
+      label: "EXPERIENCE",
+      title: "Experience",
+      full: "Full résumé →",
+    },
+  },
+  resume: {
+    meta: {
+      title: "Résumé — Jérémy Gautrais",
+      description:
+        "Résumé of Jérémy Gautrais, fullstack web developer in Lyon, France: experience, skills, projects, education and languages.",
+      ogDescription: "Résumé of a fullstack web developer in Lyon: experience, skills, projects, education.",
+    },
+    title: "Résumé",
+    city: "Lyon, France",
+    age: "{age} years old",
+    email: "E-mail",
+    emailNoScript: "Enable JavaScript to see the address.",
+    present: "present",
+    years: '<span data-years-since="{since}">{years}</span> years of experience, including as a developer since {devSince}',
+    profile: { label: "PROFILE", title: "Profile" },
+    experience: { label: "EXPERIENCE", title: "Experience", tech: "Technologies" },
+    skills: { label: "SKILLS", title: "Skills" },
+    projects: { label: "PROJECTS", title: "Projects" },
+    education: { label: "EDUCATION", title: "Education" },
+    languages: { label: "LANGUAGES", title: "Languages" },
+    hobbies: { label: "INTERESTS", title: "Interests" },
   },
   illustration: {
     meta: {

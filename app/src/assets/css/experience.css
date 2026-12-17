@@ -1,0 +1,86 @@
+/* Experience list shared by the home page and the résumé: a mono date column
+   and a text column, hairline between entries. */
+
+.exps {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  max-width: 46rem;
+}
+
+.exp {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.exp:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.exp__when {
+  padding-top: 0.25rem;
+  font: 400 0.8rem var(--font-mono);
+  color: var(--muted);
+}
+
+.exp__title {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.exp__company {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.exp__summary,
+.exp__place {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.exp__bullets {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.93rem;
+}
+
+.exp__bullets li + li {
+  margin-top: 0.2rem;
+}
+
+.exp__tech {
+  margin-top: 0.6rem;
+  font: 400 0.8rem var(--font-mono);
+  color: var(--muted);
+}
+
+.exp__tech .label {
+  margin-right: 0.4rem;
+}
+
+.exps__more {
+  margin-top: 1.5rem;
+}
+
+.exps__more a {
+  font: 400 0.85rem var(--font-mono);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+.exps__more a:hover {
+  color: var(--accent-text);
+}
+
+@media (max-width: 600px) {
+  .exp {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}

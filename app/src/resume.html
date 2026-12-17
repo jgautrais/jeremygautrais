@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="{{LANG}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{t:resume.meta.title}}</title>
+    <meta name="description" content="{{t:resume.meta.description}}" />
+    <!-- I18N_HEAD -->
+    <!-- THEME_HEAD -->
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="{{t:resume.meta.title}}" />
+    <meta property="og:description" content="{{t:resume.meta.ogDescription}}" />
+    <meta property="og:image" content="https://jeremygautrais.fr/assets/img/og.jpg" />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="preload" href="/assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/theme.css" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/chrome.css" />
+    <link rel="stylesheet" href="/assets/css/experience.css" />
+    <link rel="stylesheet" href="/assets/css/resume.css" />
+    <script type="module" src="/assets/js/resume.js"></script>
+
+    <!-- Rybbit analytics, proxied first-party via Traefik (/a/* -> tracking backend) -->
+    <script src="/a/script.js?siteId=bc7016b2590e" defer></script>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+
+    <main class="container resume">
+      <header class="resume__head">
+        <p class="label">[ {{t:resume.title}} ]</p>
+        <h1 class="resume__name">Jérémy Gautrais</h1>
+        <p class="resume__job">{{t:person.jobTitle}}</p>
+        <ul class="resume__facts">
+          <li>{{t:resume.city}}</li>
+          <li>{{AGE}}</li>
+          <li><a href="https://www.linkedin.com/in/jgautrais/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li><a href="https://github.com/jgautrais" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://www.jeremygautrais.fr/">jeremygautrais.fr</a></li>
+          <li>{{t:resume.email}} : <span class="resume__email" {{EMAIL_PARTS}}>{{t:resume.emailNoScript}}</span></li>
+        </ul>
+      </header>
+
+      <section class="resume__section">
+        <p class="label">[ {{t:resume.profile.label}} ]</p>
+        <h2>{{t:resume.profile.title}}</h2>
+        <p class="resume__profile">{{PROFILE}}</p>
+      </section>
+
+      <section class="resume__section" id="experience">
+        <p class="label">[ {{t:resume.experience.label}} ]</p>
+        <h2>{{t:resume.experience.title}}</h2>
+        <p class="resume__years">{{YEARS}}</p>
+        <ol class="exps"><!-- RESUME_EXPERIENCES -->
+        </ol>
+      </section>
+
+      <section class="resume__section">
+        <p class="label">[ {{t:resume.skills.label}} ]</p>
+        <h2>{{t:resume.skills.title}}</h2>
+        <dl class="rows"><!-- RESUME_SKILLS -->
+        </dl>
+      </section>
+
+      <section class="resume__section">
+        <p class="label">[ {{t:resume.projects.label}} ]</p>
+        <h2>{{t:resume.projects.title}}</h2>
+        <ul class="rprojects"><!-- RESUME_PROJECTS -->
+        </ul>
+      </section>
+
+      <section class="resume__section">
+        <p class="label">[ {{t:resume.education.label}} ]</p>
+        <h2>{{t:resume.education.title}}</h2>
+        <ol class="exps"><!-- RESUME_EDUCATION -->
+        </ol>
+      </section>
+
+      <section class="resume__section">
+        <p class="label">[ {{t:resume.languages.label}} ]</p>
+        <h2>{{t:resume.languages.title}}</h2>
+        <dl class="rows"><!-- RESUME_LANGUAGES -->
+        </dl>
+      </section>
+
+      <section class="resume__section">
+        <p class="label">[ {{t:resume.hobbies.label}} ]</p>
+        <h2>{{t:resume.hobbies.title}}</h2>
+        <ul class="hobbies"><!-- RESUME_HOBBIES --></ul>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+  </body>
+</html>
