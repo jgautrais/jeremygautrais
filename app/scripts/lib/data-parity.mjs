@@ -5,7 +5,7 @@
 //
 // Objects: same keys. Lists of objects with an `id`: same ids, same order,
 // then compared item by item. Other lists: same length. Texts are free.
-// Messages name the faulty data, e.g. "missing data fr.projects[aest].why".
+// Messages name the faulty data, e.g. "missing data fr.projects[aest].context".
 
 const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 const kind = (value) => (Array.isArray(value) ? "list" : isObject(value) ? "object" : typeof value);

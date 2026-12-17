@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
-import { readdir, readFile } from "node:fs/promises";
+import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { before, describe, it } from "node:test";
 
-import { APP, buildSite } from "./helpers.mjs";
+import { APP, buildSite, projectCopy, runBuild } from "./helpers.mjs";
 
 const cardNames = (html) => [...html.matchAll(/<h3 class="project__title">([^<]*)</g)].map((m) => m[1]);
 const entries = (html) => [...html.matchAll(/<li class="exp">([\s\S]*?)<\/li>\s*(?=<li class="exp">|<\/ol>)/g)].map((m) => m[1]);
@@ -99,6 +99,30 @@ describe("résumé and experience", () => {
       });
     });
   }
+
+  it("tells the profile in each language", async () => {
+    const fr = (await site.page("fr", "resume.html")).find("p", { class: /resume__profile/ })[0].text.replaceAll("&#39;", "'");
+    assert.match(fr, /^Développeur fullstack basé à Lyon, diplômé en agronomie\./);
+    const en = (await site.page("en", "resume.html")).find("p", { class: /resume__profile/ })[0].text;
+    assert.match(en, /^Fullstack developer based in Lyon, with a degree in agronomy\./);
+  });
+
+  it("leaves no empty summary line on the home page when an experience has none", async () => {
+    const root = await projectCopy();
+    for (const language of ["fr", "en"]) {
+      const file = path.join(root, `src/data/${language}.ts`);
+      const source = await readFile(file, "utf8");
+      const changed = source.replace(/(id: "syngenta"[\s\S]*?main: )false/, "$1true");
+      assert.notEqual(changed, source);
+      await writeFile(file, changed);
+    }
+    const out = path.join(root, "out");
+    const result = await runBuild(out, { root });
+    assert.equal(result.code, 0, result.stderr);
+    const html = await readFile(path.join(out, "index.html"), "utf8");
+    assert.match(html, /Syngenta/);
+    assert.doesNotMatch(html, /<p class="exp__summary">\s*<\/p>/);
+  });
 
   it("lists the résumé in the sitemap with its language alternatives", async () => {
     const sitemap = await site.read("sitemap.xml");

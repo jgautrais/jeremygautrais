@@ -36,8 +36,8 @@ export function homeExperienceHtml(experiences, present) {
     .filter((experience) => experience.main)
     .map(
       (experience) =>
-        entry(period(experience, present), experience.role, experience.company, `
-              <p class="exp__summary">${esc(experience.summary)}</p>`),
+        entry(period(experience, present), experience.role, experience.company, experience.summary ? `
+              <p class="exp__summary">${esc(experience.summary)}</p>` : ""),
     )
     .join("\n");
 }

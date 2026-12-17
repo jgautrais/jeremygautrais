@@ -5,7 +5,7 @@ import type { Data } from "./fr.ts";
 
 export const en: Data = {
   profile:
-    "Fullstack developer, agronomy engineer by training, retrained for the web in 2021. I like to understand users' needs before writing code, trace bugs back to their origin and automate whatever repeats. Today at Terascop (Node.js, Vue.js, OVH cloud).",
+    "Fullstack developer based in Lyon, with a degree in agronomy. After 8 years in that field, I retrained as a web developer in 2021. I now work at Terascop on web applications built with Node.js and Vue.js.",
   experiences: [
     {
       id: "terascop",
@@ -64,7 +64,7 @@ export const en: Data = {
       place: "Lyon",
       start: 2015,
       end: 2021,
-      summary: "Registration of plant protection products in Europe.",
+      summary: "Coordination of European projects for the registration of plant protection products.",
       bullets: ["Coordinating European projects for the development and registration of plant protection products"],
       tech: [],
       main: false,
@@ -76,7 +76,7 @@ export const en: Data = {
       place: "Saint-Quentin-en-Yvelines",
       start: 2014,
       end: 2015,
-      summary: "Regulatory data management.",
+      summary: "",
       bullets: [],
       tech: [],
       main: false,
@@ -118,12 +118,12 @@ export const en: Data = {
     {
       id: "matchpoint",
       name: "Match Point",
-      pitch: "Real tennis points turned into minimalist posters you can export as images.",
-      why: "I love tennis, and I wanted to see a point differently from a table of statistics.",
-      did: "Solo. Draws a real point at random (Match Charting Project data), match search, palettes by surface, colour by shot type or by player, line width by speed, Canvas and SVG export.",
+      pitch: '"Match Point" is a web application that turns real tennis points into posters, using data from the Match Charting Project.',
+      context: "A personal project about tennis, started in 2026.",
+      did: "I built the application on my own. It draws a point at random or finds a match by search. You can change the palette according to the surface, colour the shots by type or by player, then export the poster as an image or as an SVG.",
       stack: "JavaScript (ES modules, no framework), Canvas, SVG, Docker, nginx",
       challenge:
-        "Rebuilding the trajectory of every shot from the match notation; a home-made full-text search that tolerates typos (\"sverev\" finds Zverev) with aliases (\"rg\", \"uso\").",
+        "The data describes each shot with a coded notation, which I had to translate into trajectories on the court. I also wrote a search that tolerates typos.",
       status: "online",
       years: "2026",
       link: { url: "https://matchpoint.jeremygautrais.fr", label: "Visit the site" },
@@ -131,11 +131,11 @@ export const en: Data = {
     {
       id: "lesmots",
       name: "Les Mots",
-      pitch: "Find every French word hidden in 9 letters.",
-      why: "I love reading and wordplay.",
-      did: "Solo. Daily grid, game history, statistics, dark theme.",
+      pitch: '"Les Mots" is a game where the goal is to find every possible word with 9 randomly drawn letters.',
+      context: "A personal project, started in 2023. I like word games.",
+      did: "I built the game on my own. A new grid is offered every day, and the game keeps the history of games played and statistics.",
       stack: "AdonisJS 6 (TypeScript), Inertia, Vue 3, PostgreSQL, Japa",
-      challenge: "A scheduled task generates the grids every night from the Grammalecte dictionary.",
+      challenge: "The grids are generated every night by a scheduled task, from the Grammalecte dictionary.",
       status: "online",
       years: "since 2023",
       link: { url: "https://lesmots.jeremygautrais.fr", label: "Visit the site" },
@@ -143,11 +143,11 @@ export const en: Data = {
     {
       id: "aest",
       name: "Aest",
-      pitch: "Practise estimating by eye how much of a leaf is hit by a disease.",
-      why: "To recreate a training tool from my agronomy studies, where you learn to judge by eye the leaf area affected by a disease.",
-      did: "Solo. 400-cell grid, estimate, error, statistics. Rewritten in Svelte in 2026.",
+      pitch: '"Aest" is a training tool for the visual assessment of plant diseases.',
+      context: "It reproduces a tool used in plant pathology, which I knew from my agronomy studies.",
+      did: "I built the tool on my own in 2022, then rewrote it in Svelte in 2026. A grid of 400 cells shows a share of affected area. The user estimates it, and the tool calculates the gap and keeps statistics.",
       stack: "Svelte 5, Tailwind CSS 4, Vitest",
-      challenge: "Pure game logic, fully tested.",
+      challenge: "I separated the game logic from the interface, which makes it possible to test it entirely.",
       status: "online",
       years: "2022, rewritten in 2026",
       link: { url: "https://aest.jeremygautrais.fr", label: "Visit the site" },
@@ -155,9 +155,9 @@ export const en: Data = {
     {
       id: "toutcourt",
       name: "Tout court",
-      pitch: "Tennis court booking.",
-      why: "Final exam of the Wild Code School, built in 3 days.",
-      did: "One-hour slots, monthly calendar, user accounts, admin area.",
+      pitch: '"Tout court" reproduces a simplified tennis court booking system.',
+      context: "Built in 3 days for the final exam of my training at Wild Code School.",
+      did: "The application manages one-hour slots, a monthly calendar, user accounts and an admin area.",
       stack: "Symfony 5, MySQL, Twig, Tailwind CSS, PHPStan",
       status: "archived",
       years: "2022",

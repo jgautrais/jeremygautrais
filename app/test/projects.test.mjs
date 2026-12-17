@@ -14,8 +14,8 @@ const URLS = [
   "https://github.com/jgautrais/toutcourt",
 ];
 const LABELS = {
-  en: ["Why", "What I did", "Stack", "Challenge"],
-  fr: ["Pourquoi", "Ce que j'ai fait", "Stack", "Défi"],
+  en: ["Context", "What I did", "Stack", "Challenge"],
+  fr: ["Contexte", "Ce que j'ai fait", "Stack", "Défi"],
 };
 
 describe("projects on the home page", () => {
@@ -43,7 +43,7 @@ describe("projects on the home page", () => {
         });
       });
 
-      it("gives each project its pitch, why, what I did, stack, status, years and link", () => {
+      it("gives each project its pitch, context, what I did, stack, status, years and link", () => {
         for (const [i, card] of cards.entries()) {
           for (const cls of ["pitch", "meta", "status"]) assert.match(card, new RegExp(`class="project__${cls}`));
           const terms = [...card.matchAll(/<dt>([\s\S]*?)<\/dt>/g)].map((m) => m[1]);
@@ -75,9 +75,10 @@ describe("projects on the home page", () => {
     const page = await site.page("fr", "index.html");
     const [section] = page.find("section", { id: "projects" });
     const text = section.text.replaceAll("&#39;", "'");
-    assert.match(text, /De vrais points de tennis transformés en affiches minimalistes, exportables en image\./);
-    assert.match(text, /recherche plein texte maison tolérante aux fautes de frappe/);
-    assert.match(text, /Examen final de la Wild Code School, réalisé en 3 jours\./);
+    assert.match(text, /« Match Point » est une application web qui transforme de vrais points de tennis en affiches/);
+    assert.match(text, /J'ai aussi écrit une recherche qui tolère les fautes de frappe\./);
+    assert.match(text, /Réalisé en 3 jours pour l'examen final de ma formation à la Wild Code School\./);
+    assert.doesNotMatch(text, /Pourquoi/);
     assert.match(text, /2022, réécrit en 2026/);
   });
 });
@@ -121,7 +122,7 @@ describe("projects data in the build", () => {
     const root = await projectCopy();
     const file = path.join(root, "src/data/en.ts");
     const source = await readFile(file, "utf8");
-    await writeFile(file, source.replace(/(id: "aest",[\s\S]*?pitch: ")/, '$1<script>alert(1)</script> & '));
+    await writeFile(file, source.replace(/(id: "aest",[\s\S]*?pitch: ')/, '$1<script>alert(1)</script> & '));
     const out = path.join(root, "out");
     const result = await runBuild(out, { root });
     assert.equal(result.code, 0, result.stderr);

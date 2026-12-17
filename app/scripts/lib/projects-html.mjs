@@ -8,7 +8,7 @@ const esc = escapeHtml;
 // `labels`: texts of the section in the page's language (i18n index.projects).
 function projectHtml(project, index, labels) {
   const rows = [
-    [labels.why, project.why],
+    [labels.context, project.context],
     [labels.did, project.did],
     [labels.stack, project.stack],
     ...(project.challenge ? [[labels.challenge, project.challenge]] : []),

@@ -65,17 +65,19 @@ describe("home page", () => {
     const page = await site.page("fr", "index.html");
     const [section] = page.find("section", { id: "introduction" });
     const intro = { html: section.html, text: section.text.replaceAll("&#39;", "'") };
-    assert.match(intro.text, /^\[ INTRODUCTION \] Introduction J'ai découvert l'algorithmique pendant mes études d'ingénieur agronome\./);
-    assert.match(intro.text, /À côté, je fais des illustrations en voxel : un peu comme des Lego/);
-    assert.match(intro.text, /Je suis aujourd'hui développeur fullstack chez Terascop\.$/);
-    assert.equal(intro.html.match(/<p>/g).length, 5);
+    assert.match(intro.text, /^\[ INTRODUCTION \] Introduction Je suis Jérémy, développeur fullstack basé à Lyon\./);
+    assert.match(intro.text, /je me suis reconverti dans le développement web en 2021, à la Wild Code School\./);
+    assert.match(intro.text, /À côté, je fais du voxel et occasionnellement du dessin vectoriel\. J'aime tout ce qui est rétro, minimaliste et low-poly\.$/);
+    assert.equal(intro.html.match(/<p>/g).length, 3);
   });
 
-  it("translates the introduction faithfully in English", async () => {
+  it("translates the introduction in English", async () => {
     const page = await site.page("en", "index.html");
     const [intro] = page.find("section", { id: "introduction" });
-    assert.match(intro.text, /agronomy/);
-    assert.match(intro.text, /Terascop\.$/);
-    assert.equal(intro.html.match(/<p>/g).length, 5);
+    const text = intro.text.replaceAll("&#39;", "'");
+    assert.match(text, /^\[ INTRODUCTION \] Introduction I'm Jérémy, a fullstack developer based in Lyon\./);
+    assert.match(text, /I graduated in agronomy\./);
+    assert.match(text, /I like everything low-poly, minimalistic and retro\.$/);
+    assert.equal(intro.html.match(/<p>/g).length, 3);
   });
 });
