@@ -1,5 +1,5 @@
 /* Landing page sections: hero, introduction, projects. Header and
-   footer are in chrome.css; each section ticket may add its own file. */
+   footer are in chrome.css; each section may add its own stylesheet. */
 
 /* ---- Hero ---- */
 .hero {
