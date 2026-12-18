@@ -153,6 +153,19 @@ export const fr: Data = {
   ],
   projects: [
     {
+      id: "troisfrancs",
+      name: "Trois Francs",
+      pitch: "« Trois Francs » est une application de budget auto-hébergée : comptes, opérations, virements, catégories et budgets.",
+      context: "Projet personnel autour de la gestion de mon budget, commencé en 2026.",
+      did: "J'ai réalisé l'application seul. Elle existe en français et en anglais, se déploie avec une seule image Docker, et a une documentation et une démo en ligne.",
+      stack: "Svelte 5, Bun, Hono, Drizzle, PostgreSQL, Better Auth, Docker",
+      challenge: "Le solde prévisionnel d'un compte tient compte des opérations prévues et de ce qu'il reste des budgets jusqu'à la date choisie.",
+      status: "online",
+      years: "2026",
+      link: { url: "https://troisfrancs-demo.jeremygautrais.fr", label: "Essayer la démo" },
+      repo: { url: "https://github.com/jgautrais/troisfrancs", label: "Code sur GitHub" },
+    },
+    {
       id: "matchpoint",
       name: "Match Point",
       pitch: "« Match Point » est une application web qui transforme de vrais points de tennis en affiches, à partir des données du Match Charting Project.",

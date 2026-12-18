@@ -44,10 +44,11 @@ describe("résumé and experience", () => {
       it("shows the same projects as the home page", () => {
         const [section] = home.find("section", { id: "projects" });
         const names = cardNames(section.html);
-        assert.equal(names.length, 4);
+        assert.equal(names.length, 5);
         const rnames = [...resume.html.matchAll(/<h3 class="rproject__name">([^<]*)</g)].map((m) => m[1]);
         assert.deepEqual(rnames, names);
-        for (const url of ["matchpoint.jeremygautrais.fr", "lesmots.jeremygautrais.fr", "aest.jeremygautrais.fr", "github.com/jgautrais/toutcourt"]) {
+        assert.equal(names[0], "Trois Francs");
+        for (const url of ["troisfrancs-demo.jeremygautrais.fr", "matchpoint.jeremygautrais.fr", "lesmots.jeremygautrais.fr", "aest.jeremygautrais.fr", "github.com/jgautrais/toutcourt"]) {
           assert.ok(resume.html.includes(url), url);
         }
       });

@@ -5,15 +5,16 @@ import { before, describe, it } from "node:test";
 
 import { buildSite, projectCopy, runBuild } from "./helpers.mjs";
 
-const ORDER = ["matchpoint", "lesmots", "aest", "toutcourt"];
-const NAMES = ["Match Point", "Les Mots", "Aest", "Tout court"];
+const ORDER = ["troisfrancs", "matchpoint", "lesmots", "aest", "toutcourt"];
+const NAMES = ["Trois Francs", "Match Point", "Les Mots", "Aest", "Tout court"];
 const URLS = [
+  "https://troisfrancs-demo.jeremygautrais.fr",
   "https://matchpoint.jeremygautrais.fr",
   "https://lesmots.jeremygautrais.fr",
   "https://aest.jeremygautrais.fr",
   "https://github.com/jgautrais/toutcourt",
 ];
-const REPOS = ["matchpoint", "lesmots", "aest", "toutcourt"].map((n) => `https://github.com/jgautrais/${n}`);
+const REPOS = ["troisfrancs", "matchpoint", "lesmots", "aest", "toutcourt"].map((n) => `https://github.com/jgautrais/${n}`);
 const LABELS = {
   en: ["Context", "What I did", "Stack", "Challenge"],
   fr: ["Contexte", "Ce que j'ai fait", "Stack", "Défi"],
@@ -35,8 +36,8 @@ describe("projects on the home page", () => {
         cards = [...section.html.matchAll(/<article\b[^>]*class="project"[^>]*>([\s\S]*?)<\/article>/g)].map((m) => m[0]);
       });
 
-      it("shows the 4 projects, expanded, in order", () => {
-        assert.equal(cards.length, 4);
+      it("shows the 5 projects, expanded, in order", () => {
+        assert.equal(cards.length, 5);
         cards.forEach((card, i) => {
           assert.match(card, new RegExp(`<h3[^>]*>${NAMES[i]}</h3>`));
           assert.match(card, new RegExp(`id="project-${ORDER[i]}"`));
@@ -48,32 +49,34 @@ describe("projects on the home page", () => {
         for (const [i, card] of cards.entries()) {
           for (const cls of ["pitch", "meta", "status"]) assert.match(card, new RegExp(`class="project__${cls}`));
           const terms = [...card.matchAll(/<dt>([\s\S]*?)<\/dt>/g)].map((m) => m[1]);
-          const expected = i === 3 ? LABELS[locale].slice(0, 3) : LABELS[locale];
+          const expected = i === 4 ? LABELS[locale].slice(0, 3) : LABELS[locale];
           assert.deepEqual(terms, expected);
           assert.match(card, new RegExp(`<a [^>]*href="${URLS[i].replace(/[./]/g, "\\$&")}"[^>]*>`));
         }
         assert.match(cards[0], /2026/);
-        assert.match(cards[1], locale === "fr" ? /depuis 2023/ : /since 2023/);
-        assert.match(cards[3], /2022/);
+        assert.match(cards[1], /2026/);
+        assert.match(cards[2], locale === "fr" ? /depuis 2023/ : /since 2023/);
+        assert.match(cards[4], /2022/);
       });
 
       it("has no challenge for Tout court", () => {
-        assert.doesNotMatch(cards[3], new RegExp(`<dt>${LABELS[locale][3]}</dt>`));
+        assert.doesNotMatch(cards[4], new RegExp(`<dt>${LABELS[locale][3]}</dt>`));
       });
 
-      it("links each project to its GitHub code, and to its site except Tout court", () => {
+      it("links each project to its GitHub code, and to its site (the demo for Trois Francs) except Tout court", () => {
         const code = locale === "fr" ? "Code sur GitHub" : "Code on GitHub";
         const site = locale === "fr" ? "Voir le site" : "View the site";
+        const demo = locale === "fr" ? "Essayer la démo" : "Try the demo";
         for (const [i, card] of cards.entries()) {
           const links = [...card.matchAll(/<a ([^>]*)>([^<]*)<\/a>/g)].map((m) => ({ attrs: m[1], text: m[2] }));
           for (const link of links) assert.match(link.attrs, /target="_blank" rel="noopener"/);
           const hrefs = links.map((l) => l.attrs.match(/href="([^"]*)"/)[1]);
-          if (i === 3) {
-            assert.deepEqual(hrefs, [REPOS[3]]);
+          if (i === 4) {
+            assert.deepEqual(hrefs, [REPOS[4]]);
             assert.deepEqual(links.map((l) => l.text), [`${code} ↗`]);
           } else {
             assert.deepEqual(hrefs, [URLS[i], REPOS[i]]);
-            assert.deepEqual(links.map((l) => l.text), [`${site} ↗`, `${code} ↗`]);
+            assert.deepEqual(links.map((l) => l.text), [`${i === 0 ? demo : site} ↗`, `${code} ↗`]);
           }
         }
       });
@@ -82,10 +85,17 @@ describe("projects on the home page", () => {
         const status = cards.map((c) => c.match(/project__status[^"]*"[^>]*>([^<]*)</)[1]);
         const online = locale === "fr" ? "en ligne" : "online";
         const archived = locale === "fr" ? "archivé" : "archived";
-        assert.deepEqual(status, [online, online, online, archived]);
+        assert.deepEqual(status, [online, online, online, online, archived]);
       });
     });
   }
+
+  it("presents Trois Francs, online, with its demo", async () => {
+    const page = await site.page("fr", "index.html");
+    const [section] = page.find("section", { id: "projects" });
+    assert.match(section.text, /« Trois Francs » est une application de budget auto-hébergée/);
+    assert.match(section.text, /Le solde prévisionnel d(?:'|&#39;)un compte/);
+  });
 
   it("uses the validated French wording", async () => {
     const page = await site.page("fr", "index.html");
@@ -119,7 +129,7 @@ describe("projects data in the build", () => {
   it("fails, naming the field, when a field exists in one language only", async () => {
     const result = await broken("fr", (s) => s.replace("challenge:", "defi:"));
     assert.notEqual(result.code, 0);
-    assert.match(result.stderr, /missing data fr\.projects\[matchpoint\]\.challenge/);
+    assert.match(result.stderr, /missing data fr\.projects\[troisfrancs\]\.challenge/);
   });
 
   it("fails when a language has an extra field", async () => {

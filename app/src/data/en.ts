@@ -116,6 +116,19 @@ export const en: Data = {
   ],
   projects: [
     {
+      id: "troisfrancs",
+      name: "Trois Francs",
+      pitch: '"Trois Francs" is a self-hosted budgeting app: accounts, transactions, transfers, categories and budgets.',
+      context: "Personal project about managing my budget, started in 2026.",
+      did: "I built the app on my own. It is available in French and English, deploys as a single Docker image, and has documentation and a demo online.",
+      stack: "Svelte 5, Bun, Hono, Drizzle, PostgreSQL, Better Auth, Docker",
+      challenge: "An account's projected balance counts the planned transactions and what is left of the budgets up to the chosen date.",
+      status: "online",
+      years: "2026",
+      link: { url: "https://troisfrancs-demo.jeremygautrais.fr", label: "Try the demo" },
+      repo: { url: "https://github.com/jgautrais/troisfrancs", label: "Code on GitHub" },
+    },
+    {
       id: "matchpoint",
       name: "Match Point",
       pitch: '"Match Point" is a web application that turns real tennis points into posters, using data from the Match Charting Project.',
