@@ -68,7 +68,8 @@ export function resumeBlocks(data, common, messages, now = new Date()) {
     "{{YEARS}}": fill(messages.resume.years, {
       since: common.careerStart,
       years: yearsSince(common.careerStart, now),
-      devSince: common.developerStartYear,
+      devSince: common.developerStart,
+      devYears: yearsSince(common.developerStart, now),
     }),
     "{{EMAIL_PARTS}}": `data-user="${esc(email.user)}" data-domain="${esc(email.domain)}" data-tld="${esc(email.tld)}"`,
     "{{PROFILE}}": esc(data.profile),

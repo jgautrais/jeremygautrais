@@ -11,6 +11,8 @@ if (email) {
   email.replaceChildren(link);
 }
 
+// Same formula as yearsSince() in scripts/lib/resume-html.mjs, for every
+// [data-years-since] (total and developer years).
 const YEAR_MS = 365.25 * 24 * 3600 * 1000;
 for (const el of document.querySelectorAll("[data-years-since]")) {
   el.textContent = String(Math.floor((Date.now() - new Date(el.dataset.yearsSince)) / YEAR_MS));

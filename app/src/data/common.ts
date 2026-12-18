@@ -3,9 +3,9 @@
 
 export const COMMON = {
   // Start of the career: the résumé recomputes the years of experience from
-  // it in the browser. Developer start: shown as a year.
+  // it in the browser. Developer start: same, from 1 January of the year.
   careerStart: "2013-02-01",
-  developerStartYear: 2022,
+  developerStart: "2022-01-01",
   // Year and month only, on purpose: this source is published. The résumé
   // shows the age computed from it at build time, never this value.
   birthMonth: "1990-05",

@@ -62,7 +62,7 @@ export const fr: Messages = {
     emailNoScript: "Activez JavaScript pour afficher l'adresse.",
     present: "auj.",
     print: "Imprimer / Enregistrer en PDF",
-    years: '<span data-years-since="{since}">{years}</span> ans d\'expérience, dont développeur depuis {devSince}',
+    years: '<span data-years-since="{since}">{years}</span> ans d\'expérience, dont <span data-years-since="{devSince}">{devYears}</span> en tant que développeur',
     profile: { label: "PROFIL", title: "Profil" },
     experience: { label: "EXPÉRIENCE", title: "Expérience", tech: "Technologies" },
     skills: { label: "COMPÉTENCES", title: "Compétences" },

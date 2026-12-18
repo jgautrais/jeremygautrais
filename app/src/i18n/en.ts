@@ -64,7 +64,7 @@ export const en = {
     emailNoScript: "Enable JavaScript to see the address.",
     present: "present",
     print: "Print / Save as PDF",
-    years: '<span data-years-since="{since}">{years}</span> years of experience, including as a developer since {devSince}',
+    years: '<span data-years-since="{since}">{years}</span> years of experience, including <span data-years-since="{devSince}">{devYears}</span> as a developer',
     profile: { label: "PROFILE", title: "Profile" },
     experience: { label: "EXPERIENCE", title: "Experience", tech: "Technologies" },
     skills: { label: "SKILLS", title: "Skills" },

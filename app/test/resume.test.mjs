@@ -73,10 +73,12 @@ describe("résumé and experience", () => {
 
       it("states years of experience and developer start", () => {
         const years = Math.floor((Date.now() - new Date("2013-02-01")) / (365.25 * 86400000));
+        const devYears = Math.floor((Date.now() - new Date("2022-01-01")) / (365.25 * 86400000));
         const text = resume.text;
-        const expected = locale === "fr" ? `${years} ans d'expérience, dont développeur depuis 2022` : `${years} years of experience, including as a developer since 2022`;
+        const expected = locale === "fr" ? `${years} ans d'expérience, dont ${devYears} en tant que développeur` : `${years} years of experience, including ${devYears} as a developer`;
         assert.ok(text.replaceAll("&#39;", "'").includes(expected), expected);
         assert.match(resume.html, /data-years-since="2013-02-01"/);
+        assert.match(resume.html, /data-years-since="2022-01-01"/);
       });
 
       it("shows the age computed at build time, without recalculating it", () => {
