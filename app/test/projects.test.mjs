@@ -13,6 +13,7 @@ const URLS = [
   "https://aest.jeremygautrais.fr",
   "https://github.com/jgautrais/toutcourt",
 ];
+const REPOS = ["matchpoint", "lesmots", "aest", "toutcourt"].map((n) => `https://github.com/jgautrais/${n}`);
 const LABELS = {
   en: ["Context", "What I did", "Stack", "Challenge"],
   fr: ["Contexte", "Ce que j'ai fait", "Stack", "Défi"],
@@ -56,10 +57,25 @@ describe("projects on the home page", () => {
         assert.match(cards[3], /2022/);
       });
 
-      it("has no challenge for Tout court, and a GitHub link for it only", () => {
+      it("has no challenge for Tout court", () => {
         assert.doesNotMatch(cards[3], new RegExp(`<dt>${LABELS[locale][3]}</dt>`));
-        assert.match(cards[3], /github\.com/);
-        for (const card of cards.slice(0, 3)) assert.doesNotMatch(card, /github\.com/);
+      });
+
+      it("links each project to its GitHub code, and to its site except Tout court", () => {
+        const code = locale === "fr" ? "Code sur GitHub" : "Code on GitHub";
+        const site = locale === "fr" ? "Voir le site" : "View the site";
+        for (const [i, card] of cards.entries()) {
+          const links = [...card.matchAll(/<a ([^>]*)>([^<]*)<\/a>/g)].map((m) => ({ attrs: m[1], text: m[2] }));
+          for (const link of links) assert.match(link.attrs, /target="_blank" rel="noopener"/);
+          const hrefs = links.map((l) => l.attrs.match(/href="([^"]*)"/)[1]);
+          if (i === 3) {
+            assert.deepEqual(hrefs, [REPOS[3]]);
+            assert.deepEqual(links.map((l) => l.text), [`${code} ↗`]);
+          } else {
+            assert.deepEqual(hrefs, [URLS[i], REPOS[i]]);
+            assert.deepEqual(links.map((l) => l.text), [`${site} ↗`, `${code} ↗`]);
+          }
+        }
       });
 
       it("marks Tout court as archived and the others as online", () => {

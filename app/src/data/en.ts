@@ -126,7 +126,8 @@ export const en: Data = {
         "The data describes each shot with a coded notation, which I had to translate into trajectories on the court. I also wrote a search that tolerates typos.",
       status: "online",
       years: "2026",
-      link: { url: "https://matchpoint.jeremygautrais.fr", label: "Visit the site" },
+      link: { url: "https://matchpoint.jeremygautrais.fr", label: "View the site" },
+      repo: { url: "https://github.com/jgautrais/matchpoint", label: "Code on GitHub" },
     },
     {
       id: "lesmots",
@@ -138,7 +139,8 @@ export const en: Data = {
       challenge: "The grids are generated every night by a scheduled task, from the Grammalecte dictionary.",
       status: "online",
       years: "since 2023",
-      link: { url: "https://lesmots.jeremygautrais.fr", label: "Visit the site" },
+      link: { url: "https://lesmots.jeremygautrais.fr", label: "View the site" },
+      repo: { url: "https://github.com/jgautrais/lesmots", label: "Code on GitHub" },
     },
     {
       id: "aest",
@@ -150,7 +152,8 @@ export const en: Data = {
       challenge: "I separated the game logic from the interface, which makes it possible to test it entirely.",
       status: "online",
       years: "2022, rewritten in 2026",
-      link: { url: "https://aest.jeremygautrais.fr", label: "Visit the site" },
+      link: { url: "https://aest.jeremygautrais.fr", label: "View the site" },
+      repo: { url: "https://github.com/jgautrais/aest", label: "Code on GitHub" },
     },
     {
       id: "toutcourt",
@@ -161,7 +164,8 @@ export const en: Data = {
       stack: "Symfony 5, MySQL, Twig, Tailwind CSS, PHPStan",
       status: "archived",
       years: "2022",
-      link: { url: "https://github.com/jgautrais/toutcourt", label: "View on GitHub" },
+      link: { url: "https://github.com/jgautrais/toutcourt", label: "Code on GitHub" },
+      repo: { url: "https://github.com/jgautrais/toutcourt", label: "Code on GitHub" },
     },
   ],
 };

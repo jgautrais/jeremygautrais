@@ -16,6 +16,11 @@ function projectHtml(project, index, labels) {
     .map(([term, text]) => `
             <div><dt>${esc(term)}</dt><dd>${esc(text)}</dd></div>`)
     .join("");
+  // Same URL twice (a project with no site): one link only.
+  const links = [project.link, project.repo]
+    .filter((link, i, all) => all.findIndex((other) => other.url === link.url) === i)
+    .map((link) => `<a href="${esc(link.url)}" target="_blank" rel="noopener">${esc(link.label)} ↗</a>`)
+    .join("\n            ");
   const number = String(index + 1).padStart(2, "0");
 
   return `
@@ -31,7 +36,9 @@ function projectHtml(project, index, labels) {
           <p class="project__pitch">${esc(project.pitch)}</p>
           <dl class="project__facts">${rows}
           </dl>
-          <p class="project__link"><a href="${esc(project.link.url)}" target="_blank" rel="noopener">${esc(project.link.label)} ↗</a></p>
+          <p class="project__links">
+            ${links}
+          </p>
         </article>`;
 }
 

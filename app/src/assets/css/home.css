@@ -141,18 +141,21 @@
   overflow-wrap: anywhere;
 }
 
-.project__link {
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
   margin-top: 0.8rem;
 }
 
-.project__link a {
+.project__links a {
   font: 400 0.85rem var(--font-mono);
   text-decoration: underline;
   text-decoration-color: var(--accent);
   text-underline-offset: 4px;
 }
 
-.project__link a:hover {
+.project__links a:hover {
   color: var(--accent-text);
 }
 

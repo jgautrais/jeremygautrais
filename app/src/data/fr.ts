@@ -13,7 +13,8 @@ export type Project = {
   challenge?: string; // optional, but present in both languages or in none
   status: "online" | "archived";
   years: string;
-  link: { url: string; label: string };
+  link: { url: string; label: string }; // main link, shown on the résumé
+  repo: { url: string; label: string }; // source code on GitHub
 };
 
 export type Experience = {
@@ -163,6 +164,7 @@ export const fr: Data = {
       status: "online",
       years: "2026",
       link: { url: "https://matchpoint.jeremygautrais.fr", label: "Voir le site" },
+      repo: { url: "https://github.com/jgautrais/matchpoint", label: "Code sur GitHub" },
     },
     {
       id: "lesmots",
@@ -175,6 +177,7 @@ export const fr: Data = {
       status: "online",
       years: "depuis 2023",
       link: { url: "https://lesmots.jeremygautrais.fr", label: "Voir le site" },
+      repo: { url: "https://github.com/jgautrais/lesmots", label: "Code sur GitHub" },
     },
     {
       id: "aest",
@@ -187,6 +190,7 @@ export const fr: Data = {
       status: "online",
       years: "2022, réécrit en 2026",
       link: { url: "https://aest.jeremygautrais.fr", label: "Voir le site" },
+      repo: { url: "https://github.com/jgautrais/aest", label: "Code sur GitHub" },
     },
     {
       id: "toutcourt",
@@ -197,7 +201,8 @@ export const fr: Data = {
       stack: "Symfony 5, MySQL, Twig, Tailwind CSS, PHPStan",
       status: "archived",
       years: "2022",
-      link: { url: "https://github.com/jgautrais/toutcourt", label: "Voir sur GitHub" },
+      link: { url: "https://github.com/jgautrais/toutcourt", label: "Code sur GitHub" },
+      repo: { url: "https://github.com/jgautrais/toutcourt", label: "Code sur GitHub" },
     },
   ],
 };
