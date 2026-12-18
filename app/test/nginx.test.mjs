@@ -17,4 +17,15 @@ describe("nginx configuration", () => {
     assert.match(conf, /"~\^\(200\|304\|404\):text\/html"\s+"no-cache"/);
     assert.match(conf, /Cache-Control\s+"public, immutable"/);
   });
+
+  it("sends the security headers on assets too, which set their own Cache-Control", async () => {
+    const conf = await readFile(path.join(APP, "docker/nginx.conf"), "utf8");
+    const headers = await readFile(path.join(APP, "docker/security-headers.conf"), "utf8");
+    for (const name of ["X-Frame-Options", "X-Content-Type-Options", "X-XSS-Protection"]) {
+      assert.match(headers, new RegExp(`add_header\\s+${name}\\s`));
+    }
+    const assets = conf.match(/location ~\* [^{]*\{[^}]*\}/)[0];
+    assert.match(assets, /include\s+\/etc\/nginx\/security-headers\.conf;/);
+    assert.match(conf, /^\s*include\s+\/etc\/nginx\/security-headers\.conf;/m);
+  });
 });
