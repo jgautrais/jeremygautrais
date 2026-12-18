@@ -71,13 +71,14 @@ describe("résumé and experience", () => {
         assert.ok(home.find("a", { href: `${prefix}/resume.html` }).length >= 3, "menu, hero and section");
       });
 
-      it("states the years of experience as a developer, rounded up", () => {
-        const years = Math.ceil((Date.now() - new Date("2022-01-01")) / (365.25 * 86400000));
+      it("states the years of experience, and as a developer rounded up", () => {
+        const years = Math.floor((Date.now() - new Date("2013-02-01")) / (365.25 * 86400000));
+        const devYears = Math.ceil((Date.now() - new Date("2022-01-01")) / (365.25 * 86400000));
         const text = resume.text;
-        const expected = locale === "fr" ? `${years} ans d'expérience` : `${years} years of experience`;
+        const expected = locale === "fr" ? `${years} ans d'expérience, dont ${devYears} en tant que développeur` : `${years} years of experience, including ${devYears} as a developer`;
         assert.ok(text.replaceAll("&#39;", "'").includes(expected), expected);
-        assert.match(resume.html, /data-years-since="2022-01-01"/);
-        assert.doesNotMatch(resume.html, /data-years-since="2013-02-01"/);
+        assert.match(resume.html, /data-years-since="2013-02-01">/);
+        assert.match(resume.html, /data-years-since="2022-01-01" data-round="up"/);
       });
 
       it("shows the age computed at build time, without recalculating it", () => {

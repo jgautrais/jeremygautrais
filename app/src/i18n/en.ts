@@ -62,7 +62,7 @@ export const en = {
     age: "{age} years old",
     present: "present",
     print: "Print / Save as PDF",
-    years: '<span data-years-since="{since}">{years}</span> years of experience',
+    years: '<span data-years-since="{since}">{years}</span> years of experience, including <span data-years-since="{devSince}" data-round="up">{devYears}</span> as a developer',
     profile: { label: "PROFILE", title: "Profile" },
     experience: { label: "EXPERIENCE", title: "Experience", tech: "Technologies" },
     skills: { label: "SKILLS", title: "Skills" },

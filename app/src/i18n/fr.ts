@@ -60,7 +60,7 @@ export const fr: Messages = {
     age: "{age} ans",
     present: "auj.",
     print: "Imprimer / Enregistrer en PDF",
-    years: '<span data-years-since="{since}">{years}</span> ans d\'expérience',
+    years: '<span data-years-since="{since}">{years}</span> ans d\'expérience, dont <span data-years-since="{devSince}" data-round="up">{devYears}</span> en tant que développeur',
     profile: { label: "PROFIL", title: "Profil" },
     experience: { label: "EXPÉRIENCE", title: "Expérience", tech: "Technologies" },
     skills: { label: "COMPÉTENCES", title: "Compétences" },

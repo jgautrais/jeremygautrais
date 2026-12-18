@@ -8,9 +8,10 @@ const YEAR_MS = 365.25 * 24 * 3600 * 1000;
 const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key]);
 const mainLink = (project) => project.link ?? project.repo; // the site, else the code
 
-// Years since an ISO date, rounded up. Same formula as assets/js/resume.js.
-export function yearsSince(isoDate, now = new Date()) {
-  return Math.ceil((now - new Date(isoDate)) / YEAR_MS);
+// Years since an ISO date, rounded down, or up with roundUp. Same formula as
+// assets/js/resume.js.
+export function yearsSince(isoDate, now = new Date(), roundUp = false) {
+  return (roundUp ? Math.ceil : Math.floor)((now - new Date(isoDate)) / YEAR_MS);
 }
 
 // Whole years since a "YYYY-MM" birth month (exact to a month).
@@ -66,8 +67,10 @@ export function resumeBlocks(data, common, messages, now = new Date()) {
   return {
     "{{AGE}}": common.birthMonth ? fill(messages.resume.age, { age: ageFrom(common.birthMonth, now) }) : "",
     "{{YEARS}}": fill(messages.resume.years, {
-      since: common.developerStart,
-      years: yearsSince(common.developerStart, now),
+      since: common.careerStart,
+      years: yearsSince(common.careerStart, now),
+      devSince: common.developerStart,
+      devYears: yearsSince(common.developerStart, now, true),
     }),
     "{{PROFILE}}": esc(data.profile),
     "<!-- RESUME_EXPERIENCES -->": data.experiences.map((e) => resumeExperience(e, labels)).join("\n"),
