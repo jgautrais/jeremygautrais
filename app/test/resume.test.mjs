@@ -71,14 +71,13 @@ describe("résumé and experience", () => {
         assert.ok(home.find("a", { href: `${prefix}/resume.html` }).length >= 3, "menu, hero and section");
       });
 
-      it("states years of experience and developer start", () => {
-        const years = Math.floor((Date.now() - new Date("2013-02-01")) / (365.25 * 86400000));
-        const devYears = Math.floor((Date.now() - new Date("2022-01-01")) / (365.25 * 86400000));
+      it("states the years of experience as a developer, rounded up", () => {
+        const years = Math.ceil((Date.now() - new Date("2022-01-01")) / (365.25 * 86400000));
         const text = resume.text;
-        const expected = locale === "fr" ? `${years} ans d'expérience, dont ${devYears} en tant que développeur` : `${years} years of experience, including ${devYears} as a developer`;
+        const expected = locale === "fr" ? `${years} ans d'expérience` : `${years} years of experience`;
         assert.ok(text.replaceAll("&#39;", "'").includes(expected), expected);
-        assert.match(resume.html, /data-years-since="2013-02-01"/);
         assert.match(resume.html, /data-years-since="2022-01-01"/);
+        assert.doesNotMatch(resume.html, /data-years-since="2013-02-01"/);
       });
 
       it("shows the age computed at build time, without recalculating it", () => {
@@ -94,10 +93,9 @@ describe("résumé and experience", () => {
         assert.match(resume.html, /href="\/assets\/css\/print\.css(\?[^"]*)?" media="print"/);
       });
 
-      it("keeps the e-mail out of the HTML and rebuilds it in the browser", () => {
+      it("shows no e-mail address: the contact form is enough", () => {
         assert.doesNotMatch(resume.html, /mailto:/);
-        assert.doesNotMatch(resume.html, /contact@|@jeremygautrais/);
-        assert.match(resume.html, /data-user="[^"]+" data-domain="[^"]+" data-tld="[^"]+"/);
+        assert.doesNotMatch(resume.html, /contact@|@jeremygautrais|data-user=/);
       });
     });
   }
