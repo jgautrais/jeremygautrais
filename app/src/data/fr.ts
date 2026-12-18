@@ -13,8 +13,8 @@ export type Project = {
   challenge?: string; // optional, but present in both languages or in none
   status: "online" | "archived";
   years: string;
-  link: { url: string; label: string }; // main link, shown on the résumé
-  repo: { url: string; label: string }; // source code on GitHub
+  link?: { url: string; label: string }; // the site, when there is one (absent for Tout court)
+  repo: { url: string; label: string }; // source code on GitHub; shown on the résumé when there is no site
 };
 
 export type Experience = {
@@ -201,7 +201,6 @@ export const fr: Data = {
       stack: "Symfony 5, MySQL, Twig, Tailwind CSS, PHPStan",
       status: "archived",
       years: "2022",
-      link: { url: "https://github.com/jgautrais/toutcourt", label: "Code sur GitHub" },
       repo: { url: "https://github.com/jgautrais/toutcourt", label: "Code sur GitHub" },
     },
   ],

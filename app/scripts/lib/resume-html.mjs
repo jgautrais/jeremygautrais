@@ -6,6 +6,7 @@ import { escapeHtml } from "./gallery-html.mjs";
 const esc = escapeHtml;
 const YEAR_MS = 365.25 * 24 * 3600 * 1000;
 const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key]);
+const mainLink = (project) => project.link ?? project.repo; // the site, else the code
 
 // Whole years since an ISO date. Same formula as assets/js/resume.js.
 export function yearsSince(isoDate, now = new Date()) {
@@ -80,7 +81,7 @@ export function resumeBlocks(data, common, messages, now = new Date()) {
           <li class="rproject">
             <h3 class="rproject__name">${esc(p.name)}</h3>
             <p>${esc(p.pitch)}</p>
-            <a class="rproject__link" href="${esc(p.link.url)}" target="_blank" rel="noopener">${esc(p.link.label)} ↗</a>
+            <a class="rproject__link" href="${esc(mainLink(p).url)}" target="_blank" rel="noopener">${esc(mainLink(p).label)} ↗</a>
           </li>`)
       .join("\n"),
     "<!-- RESUME_EDUCATION -->": data.education

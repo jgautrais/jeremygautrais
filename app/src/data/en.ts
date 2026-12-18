@@ -164,7 +164,6 @@ export const en: Data = {
       stack: "Symfony 5, MySQL, Twig, Tailwind CSS, PHPStan",
       status: "archived",
       years: "2022",
-      link: { url: "https://github.com/jgautrais/toutcourt", label: "Code on GitHub" },
       repo: { url: "https://github.com/jgautrais/toutcourt", label: "Code on GitHub" },
     },
   ],
