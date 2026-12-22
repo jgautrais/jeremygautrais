@@ -28,29 +28,31 @@
   <body>
     <!-- HEADER -->
 
-    <main class="container legal">
-      <h1>{{t:legal.title}}</h1>
-      <p class="legal__meta">{{t:legal.updated}}</p>
-      <p class="legal__meta">{{t:legal.note}}</p>
+    <main class="legal wrap">
+      <div class="legal__head">
+        <h1>{{t:legal.title}}</h1>
+        <p>{{t:legal.updated}}</p>
+        <p>{{t:legal.note}}</p>
+      </div>
 
-      <section>
-        <h2>{{t:legal.publisher.title}}</h2>
-        {{html:legal.publisher.body}}
+      <section aria-labelledby="legal-publisher">
+        <h2 id="legal-publisher">{{t:legal.publisher.title}}</h2>
+        <div>{{html:legal.publisher.body}}</div>
       </section>
 
-      <section>
-        <h2>{{t:legal.host.title}}</h2>
-        {{html:legal.host.body}}
+      <section aria-labelledby="legal-host">
+        <h2 id="legal-host">{{t:legal.host.title}}</h2>
+        <div>{{html:legal.host.body}}</div>
       </section>
 
-      <section>
-        <h2>{{t:legal.data.title}}</h2>
-        {{html:legal.data.body}}
+      <section aria-labelledby="legal-data">
+        <h2 id="legal-data">{{t:legal.data.title}}</h2>
+        <div>{{html:legal.data.body}}</div>
       </section>
 
-      <section>
-        <h2>{{t:legal.ip.title}}</h2>
-        {{html:legal.ip.body}}
+      <section aria-labelledby="legal-ip">
+        <h2 id="legal-ip">{{t:legal.ip.title}}</h2>
+        <div>{{html:legal.ip.body}}</div>
       </section>
     </main>
 

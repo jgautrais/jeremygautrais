@@ -1,39 +1,61 @@
-/* Legal notice page: a narrow reading column. */
+/* Legal notice page: each section's title beside its text, one column on small
+   screens. */
 
-.legal {
-  max-width: 46rem;
-  padding-block: clamp(1.5rem, 5vw, 3rem);
+.legal__head {
+  padding-block: 32px 48px;
 }
 
 .legal h1 {
-  font-size: clamp(2rem, 6vw, 3.25rem);
+  font-size: 48px;
+  margin-bottom: 16px;
 }
 
-.legal__meta {
-  margin-top: 0.5rem;
+.legal__head p {
   color: var(--muted);
-  font-size: 0.9rem;
 }
 
 .legal section {
-  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 96px;
+  row-gap: 16px;
+  align-items: start;
+  padding-block: 48px;
+  border-top: 1px solid var(--line);
 }
 
 .legal h2 {
-  font-size: clamp(1.25rem, 3vw, 1.6rem);
-  margin-bottom: 0.75rem;
+  margin: 0;
+}
+
+.legal section > div {
+  max-width: 54ch;
+  font-size: 18px;
+  line-height: 1.6;
+  text-wrap: pretty;
 }
 
 .legal p + p {
-  margin-top: 0.75rem;
+  margin-top: 16px;
 }
 
 .legal address {
   font-style: normal;
 }
 
-.legal a {
-  color: var(--accent-text);
-  text-decoration: underline;
-  text-underline-offset: 2px;
+@media (max-width: 1000px) {
+  .legal section {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 32px;
+  }
+}
+
+@media (max-width: 560px) {
+  .legal h1 {
+    font-size: 40px;
+  }
+
+  .legal section > div {
+    font-size: 16px;
+  }
 }

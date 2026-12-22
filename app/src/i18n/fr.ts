@@ -113,7 +113,7 @@ export const fr: Messages = {
       ogDescription: "Mentions légales de jeremygautrais.fr.",
     },
     title: "Mentions légales",
-    updated: "Dernière mise à jour : 8 décembre 2026",
+    updated: "Dernière mise à jour : 22 décembre 2026",
     note: "La version française fait foi ; la version anglaise en est une traduction.",
     publisher: {
       title: "Éditeur",

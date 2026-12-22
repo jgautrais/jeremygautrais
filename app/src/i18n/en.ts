@@ -116,7 +116,7 @@ export const en = {
       ogDescription: "Legal notice of jeremygautrais.fr.",
     },
     title: "Legal notice",
-    updated: "Last updated: December 8, 2026",
+    updated: "Last updated: December 22, 2026",
     note: "The French version is the reference text; this English version is a translation of it.",
     publisher: {
       title: "Publisher",
