@@ -1,40 +1,61 @@
-/* Theme tokens: the one place for colours, fonts and sizes. Light is the
-   default; dark applies when <html data-theme="dark"> (set before first paint
-   by the inline script in <head>, from localStorage or the system setting).
-   Orange is the only accent. Use --accent for fills and borders and
-   --accent-text for orange text: a darker (light theme) or lighter (dark
-   theme) shade of the same hue so small text keeps enough contrast. */
+/* Theme tokens: the one place for colours. Light is the default; dark applies
+   when <html data-theme="dark"> (set before first paint by the inline script in
+   <head>, from localStorage or the system setting). */
 
 :root {
   color-scheme: light;
 
-  --bg: #faf9f6;
-  --surface: #ffffff;
-  --ink: #16150f;
-  --muted: #66645b;
-  --line: #e2dfd6;
-  --accent: #ff4d2e;
-  --accent-text: #c93418; /* >= 4.5:1 on --bg and --surface */
-  --accent-ink: #16150f; /* text on an --accent fill */
-  --shadow: 0 1px 2px rgba(22, 21, 15, 0.05), 0 8px 24px rgba(22, 21, 15, 0.06);
+  --bg: #fff;
+  --ink: #1c1e22;
+  --muted: #55585f;
+  --line: #d9dade;
+  --field-bg: #fff;
+  --field-line: #777b84;
+  --button-bg: #1c1e22;
+  --button-ink: #fff;
+  --error: #b42318;
 
-  --font-body: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+  /* Names still read by the résumé, illustration and legal stylesheets. */
+  --surface: var(--field-bg);
+  --accent: var(--ink);
+  --accent-text: var(--ink);
+  --accent-ink: var(--bg);
+  --font-body: "Hanken Grotesk", system-ui, sans-serif;
   --font-display: var(--font-body);
   --font-mono: var(--font-body);
-
   --maxw: 1080px;
   --gap: clamp(1rem, 3vw, 2rem);
-  --radius: 0; /* cubic look: no rounded corners anywhere */
+  --radius: 4px;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #14130f;
-  --surface: #1c1b16;
-  --ink: #f1efe8;
-  --muted: #a09d92;
-  --line: #33312a;
-  --accent-text: #ff6a4f;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --bg: #141517;
+  --ink: #ecedef;
+  --muted: #a9acb2;
+  --line: #303236;
+  --field-bg: #1e1f22;
+  --field-line: #70747c;
+  --button-bg: #ecedef;
+  --button-ink: #141517;
+  --error: #ff9388;
+}
+
+/* Paper stays black on white, whatever the theme on screen. */
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: light;
+
+    --bg: #fff;
+    --ink: #1c1e22;
+    --muted: #55585f;
+    --line: #d9dade;
+    --field-bg: #fff;
+    --field-line: #777b84;
+    --button-bg: #1c1e22;
+    --button-ink: #fff;
+    --error: #b42318;
+  }
 }

@@ -103,7 +103,7 @@ export async function processImages({ sourceDir, outDir }) {
 // Generate a 1200x630 social card: the source image centered on a solid
 // branded background. Using "inside" keeps a small source (e.g. the profile
 // picture) from being heavily upscaled and stretched.
-export async function makeOgImage({ srcPath, outPath, background = "#faf9f6" }) {
+export async function makeOgImage({ srcPath, outPath, background = "#ffffff" }) {
   await mkdir(path.dirname(outPath), { recursive: true });
   const photo = await sharp(srcPath).resize({ height: 440, fit: "inside" }).toBuffer();
   await sharp({ create: { width: 1200, height: 630, channels: 3, background } })

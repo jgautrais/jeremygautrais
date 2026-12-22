@@ -28,25 +28,41 @@ describe("site charter", () => {
     describe(`${locale} ${name}`, () => {
       const main = (p) => [`${p}/#projects`, `${p}/resume.html`, `${p}/illustration.html`, `${p}/#contact`];
 
+      // The illustration page has its own contact form.
+      const menu = (p) => [...main(p).slice(0, 3), name === "illustration.html" ? "#contact" : `${p}/#contact`];
+
       it("has the main menu in its header", async () => {
         const page = await site.page(locale, name);
         const [header] = page.find("header");
         assert.ok(header, "page has a header");
         const [nav] = page.find("nav", { "aria-label": /./ }).filter((n) => header.html.includes(n.html));
         assert.deepEqual(
-          hrefs(nav.html).filter((h) => main(PREFIX[locale]).includes(h)),
-          main(PREFIX[locale]),
+          hrefs(nav.html),
+          menu(PREFIX[locale]),
         );
       });
 
-      it("has the same links and the legal notice in its footer", async () => {
+      it("shows the name in the header, except on the home page", async () => {
+        const [header] = (await site.page(locale, name)).find("header");
+        assert.equal(header.html.includes(">Jérémy Gautrais</a>"), name !== "index.html");
+      });
+
+      it("marks the current page in the menu", async () => {
+        const [header] = (await site.page(locale, name)).find("header");
+        const current = [...header.html.matchAll(/<a\s[^>]*aria-current="page"[^>]*>/g)].map(([a]) => a.match(/href="([^"]*)"/)[1]);
+        assert.deepEqual(current, name === "illustration.html" ? [`${PREFIX[locale]}/${name}`] : []);
+      });
+
+      it("has the home, legal notice, LinkedIn and GitHub links in its footer", async () => {
         const page = await site.page(locale, name);
         const [footer] = page.find("footer");
         assert.ok(footer, "page has a footer");
-        const links = hrefs(footer.html);
-        for (const href of [...main(PREFIX[locale]), `${PREFIX[locale]}/legal.html`]) {
-          assert.ok(links.includes(href), `footer links to ${href}`);
-        }
+        assert.deepEqual(hrefs(footer.html), [
+          `${PREFIX[locale]}/`,
+          `${PREFIX[locale]}/legal.html`,
+          "https://www.linkedin.com/in/jgautrais/",
+          "https://github.com/jgautrais",
+        ]);
       });
 
       it("draws the theme toggle icons as SVG, not as text characters", async () => {
@@ -55,6 +71,14 @@ describe("site charter", () => {
         assert.equal((button.html.match(/<svg[\s>]/g) ?? []).length, 2, "sun and moon SVG");
         assert.equal(button.text, "", "no text glyph in the button");
         assert.doesNotMatch(button.html, /[\u2600-\u27bf\u{1f300}-\u{1faff}]/u);
+      });
+
+      it("gives the browser the background of each theme as its colour", async () => {
+        const page = await site.page(locale, name);
+        const colours = page.find("meta", { name: "theme-color" }).map((m) => m.attrs.content);
+        assert.deepEqual(colours, ["#ffffff", "#141517"]);
+        const script = await site.read("assets/js/theme.js");
+        for (const colour of colours) assert.ok(script.includes(colour), `theme.js follows ${colour}`);
       });
 
       it("has a theme toggle and applies the saved theme before first paint", async () => {

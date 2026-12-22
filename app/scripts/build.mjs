@@ -53,10 +53,9 @@ const CONTACT_BASE = CONTACT_URL.replace(/\/+$/, "");
 async function loadPartials() {
   const read = (file) => readFile(path.join(SRC, "partials", file), "utf8");
   return {
-    "    <!-- HEADER -->\n": await read("header.html"),
     "    <!-- THEME_HEAD -->\n": await read("theme-head.html"),
     "<!-- CONTACT -->": (await read("contact.html")).replace("{{CONTACT_SITE_KEY}}", CONTACT_SITE_KEY),
-    "    <!-- FOOTER -->\n": (await read("footer.html")).replace("{{YEAR}}", new Date().getFullYear()),
+    "    <!-- FOOTER -->\n": await read("footer.html"),
   };
 }
 
@@ -113,6 +112,16 @@ function i18nHead(locale, name) {
     .join("");
 }
 
+// The shared header, adjusted to the page it sits on: the home page already
+// shows the name, the current page is marked in the menu, and a page with its
+// own contact form links to it.
+async function headerHtml(name) {
+  let html = await readFile(path.join(SRC, "partials/header.html"), "utf8");
+  if (name === "index.html") html = html.replace(/ *<a class="top-name".*\n/, "");
+  if (name === "illustration.html") html = html.replace('href="{{PREFIX}}/#contact"', 'href="#contact"');
+  return html.replace(`href="{{PREFIX}}/${name}"`, (href) => `${href} aria-current="page"`);
+}
+
 // Header switcher: links to the same page in every locale (the 404 page only
 // exists once, so its links go to the home pages).
 function langSwitch(locale, name) {
@@ -122,12 +131,13 @@ function langSwitch(locale, name) {
     return `
           <a href="${pageUrl(other, target)}" hreflang="${other.code}" lang="${other.code}" title="${other.name}"${current}>${other.code.toUpperCase()}</a>`;
   }).join("");
-  return `<nav class="lang-switch" aria-label="{{t:nav.language}}">${links}
-          </nav>`;
+  return `<div class="langs" role="group" aria-label="{{t:nav.language}}">${links}
+        </div>`;
 }
 
 async function injectTemplate(name, locale, replacements) {
   replacements = {
+    "    <!-- HEADER -->\n": await headerHtml(name),
     ...(await loadPartials()),
     ...replacements,
     "    <!-- I18N_HEAD -->\n": i18nHead(locale, name),

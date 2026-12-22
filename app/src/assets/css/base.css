@@ -1,6 +1,6 @@
-/* Fonts, reset and element defaults shared by every page. Colours and other
-   tokens live in theme.css; header/footer in chrome.css; each page or group
-   of sections has its own file (home.css, gallery.css, ...). */
+/* Fonts, reset, element defaults and the few classes shared by every page.
+   Colours live in theme.css; header/footer in chrome.css; each page has its own
+   file (home.css, gallery.css, ...). */
 
 /* ---- Fonts (self-hosted, latin subset) ---- */
 @font-face {
@@ -30,9 +30,38 @@
 *::before,
 *::after {
   box-sizing: border-box;
-  margin: 0;
 }
 
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+img,
+svg,
+picture {
+  display: block;
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---- Elements ---- */
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
@@ -41,12 +70,91 @@ html {
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
+  font: 400 16px/1.5 var(--font-body);
 }
 
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+input,
+textarea {
+  background: var(--field-bg);
+  border: 1px solid var(--field-line);
+  border-radius: 4px;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: 28px;
+  margin-bottom: 24px;
+}
+
+/* ---- Shared classes ---- */
+.wrap {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-inline: 64px;
+}
+
+@media (max-width: 1000px) {
+  .wrap {
+    padding-inline: 24px;
+  }
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* .btn: the résumé's print button. */
+.button,
+.btn,
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--button-bg);
+  color: var(--button-ink);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Résumé, illustration and legal pages. */
 .container {
   width: 100%;
   max-width: var(--maxw);
@@ -54,81 +162,9 @@ body {
   padding-inline: var(--gap);
 }
 
-/* Small mono label, e.g. "[ PROJECTS ]" or a date. */
 .label {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 14px;
   color: var(--muted);
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.65rem 1.2rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-weight: 600;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition: border-color 0.2s, color 0.2s, background 0.2s;
-}
-
-.btn:hover {
-  border-color: var(--accent);
-  color: var(--accent-text);
-}
-
-.btn--accent {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
-}
-
-.btn--accent:hover {
-  background: transparent;
-  color: var(--accent-text);
-}
-
-.btn svg {
-  width: 1.1em;
-  height: 1.1em;
-}
-
-img,
-picture {
-  display: block;
-  max-width: 100%;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font: inherit;
-  cursor: pointer;
-}
-
-h1,
-h2,
-h3 {
-  font-family: var(--font-display);
-  line-height: 1.15;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
