@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
+import { readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
 import { before, describe, it } from "node:test";
 
-import { buildSite } from "./helpers.mjs";
+import { buildSite, projectCopy, runBuild } from "./helpers.mjs";
+import { ILLUSTRATIONS_SELECTION } from "../src/data/illustrations.ts";
 
 describe("illustration page", () => {
   let site;
@@ -13,41 +16,79 @@ describe("illustration page", () => {
 
   for (const locale of ["en", "fr"]) {
     describe(locale, () => {
+      // The mosaic's items, with the id of the image each one links to.
+      const tiles = async () => {
+        const page = await site.page(locale, "illustration.html");
+        return page.find("li", { "data-category": /./ }).map((li) => ({
+          ...li,
+          id: li.html.match(/<a href="\/images\/gallery\/(.+)-full\.jpg"/)[1],
+        }));
+      };
+
       it("has the category filters, all and one per category", async () => {
         const page = await site.page(locale, "illustration.html");
-        const filters = page.find("button", { class: "filter" });
+        const filters = page.find("button", { "data-filter": /./ });
         const categories = [...new Set(manifest.map((item) => item.category))].sort();
         assert.deepEqual(filters.map((f) => f.attrs["data-filter"]).sort(), ["all", ...categories].sort());
-        assert.equal(filters.filter((f) => f.attrs["aria-pressed"] === "true").length, 1);
+        assert.deepEqual(
+          filters.filter((f) => f.attrs["aria-pressed"] === "true").map((f) => f.attrs["data-filter"]),
+          ["all"],
+        );
         assert.ok(filters.every((f) => f.text), "every filter has a label");
       });
 
-      it("generates the gallery from the sources, tagged by category", async () => {
-        const page = await site.page(locale, "illustration.html");
-        const tiles = page.find("figure", { class: "tile" });
-        assert.equal(tiles.length, manifest.length);
-        for (const category of new Set(manifest.map((item) => item.category))) {
-          assert.equal(
-            tiles.filter((t) => t.attrs["data-category"] === category).length,
-            manifest.filter((item) => item.category === category).length,
-          );
-        }
+      it("lists every illustration once, tagged by category, as a link to its file", async () => {
+        const listed = await tiles();
+        assert.deepEqual(
+          listed.map((t) => `${t.id} ${t.attrs["data-category"]}`).sort(),
+          manifest.map((item) => `${item.id} ${item.category}`).sort(),
+        );
+      });
+
+      it("shows Fourvière then Chenonceau first, then the others newest first", async () => {
+        const rest = manifest.map((item) => item.id).filter((id) => !["voxel-029", "voxel-052"].includes(id));
+        assert.deepEqual(
+          (await tiles()).map((t) => t.id),
+          ["voxel-029", "voxel-052", ...rest],
+        );
+      });
+
+      it("shows the hand-picked images large", async () => {
+        const big = (await tiles()).filter((t) => t.attrs.class === "big").map((t) => t.id);
+        assert.deepEqual(big.sort(), [...ILLUSTRATIONS_SELECTION.big].sort());
       });
 
       it("has the image viewer with its controls", async () => {
         const page = await site.page(locale, "illustration.html");
-        const [dialog] = page.find("dialog", { class: "lightbox" });
-        assert.ok(dialog, "page has the viewer");
-        for (const cls of ["lightbox__close", "lightbox__btn--prev", "lightbox__btn--next"]) {
-          assert.ok(page.find("button", { class: new RegExp(cls) }).length, `viewer has ${cls}`);
+        assert.equal(page.find("dialog", { class: "viewer" }).length, 1);
+        for (const cls of ["viewer-close", "viewer-prev", "viewer-next"]) {
+          const [button] = page.find("button", { class: cls });
+          assert.ok(button?.attrs["aria-label"], `viewer has a named ${cls}`);
         }
       });
 
-      it("uses the site style and the theme", async () => {
+      it("links to the contact form and to Instagram, without instructions or arrows", async () => {
         const page = await site.page(locale, "illustration.html");
-        assert.ok(page.find("h1", { class: "gallery-intro__title" }).length === 1);
-        assert.ok(page.find("span", { class: /label/ }).length >= 1, "has a mono label");
+        const [links] = page.find("div", { class: "ill-links" });
+        assert.match(links.html, /href="#contact"/);
+        assert.match(page.html, /href="https:\/\/www\.instagram\.com\/jerehoh\/"[^>]*>Instagram @jerehoh</);
+        assert.doesNotMatch(page.text, /[↓↗→]|Click an image|Cliquez sur une image/);
       });
     });
   }
+
+  it("hides the filters when scripting is unavailable", async () => {
+    assert.match(await site.read("assets/css/gallery.css"), /\.no-js \.ill-filters\s*\{\s*display:\s*none/);
+    assert.match((await site.page("en", "illustration.html")).html, /<html[^>]*class="no-js"/);
+  });
+
+  it("fails with a clear message when a picked illustration does not exist", async () => {
+    const root = await projectCopy();
+    const file = path.join(root, "src/data/illustrations.ts");
+    const source = await readFile(file, "utf8");
+    await writeFile(file, source.replace('"vector-008"', '"vector-999"'));
+    const result = await runBuild(path.join(root, "out"), { root });
+    assert.notEqual(result.code, 0);
+    assert.match(result.stderr, /unknown illustration "vector-999" in src\/data\/illustrations\.ts/);
+  });
 });

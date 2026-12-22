@@ -23,6 +23,7 @@ import { checkDataParity } from "./lib/data-parity.mjs";
 import { projectsHtml } from "./lib/projects-html.mjs";
 import { homeExperienceHtml, resumeBlocks } from "./lib/resume-html.mjs";
 import { COMMON } from "../src/data/common.ts";
+import { ILLUSTRATIONS_SELECTION } from "../src/data/illustrations.ts";
 import { DATA } from "../src/data/index.ts";
 import { LOCALES } from "../src/i18n/index.ts";
 
@@ -216,7 +217,10 @@ async function build() {
     const altText = (template) => (item) =>
       format(template, { title: item.title, category: illustration.categories[item.category] });
     await injectTemplate("illustration.html", locale, {
-      "<!-- GALLERY -->": galleryHtml(manifest, { altText: altText(illustration.alt) }),
+      "<!-- GALLERY -->": galleryHtml(manifest, {
+        selection: ILLUSTRATIONS_SELECTION,
+        altText: altText(illustration.alt),
+      }),
       "{{CONTACT_INTRO}}": "{{t:contact.introIllustration}}",
     });
     await injectTemplate("legal.html", locale, {});

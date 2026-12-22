@@ -36,48 +36,42 @@
   <body>
     <!-- HEADER -->
 
-    <main class="container">
-      <section class="gallery-intro">
-        <span class="label">{{t:nav.illustration}}</span>
-        <h1 class="gallery-intro__title">{{t:illustration.title}}</h1>
-        <p>{{t:illustration.intro}}</p>
-        <p class="gallery-intro__cta">
-          {{t:illustration.cta}} <a href="#contact">{{t:illustration.ctaLink}}</a>
-        </p>
-        <p class="gallery-intro__cta">
-          {{t:illustration.instagram}}
-          <a href="https://www.instagram.com/jerehoh/" target="_blank" rel="noopener">@jerehoh</a>
-        </p>
-      </section>
-
-      <nav class="filters" aria-label="{{t:illustration.filters.label}}">
-        <button class="filter" data-filter="all" aria-pressed="true">{{t:illustration.filters.all}}</button>
-        <button class="filter" data-filter="voxel" aria-pressed="false">{{t:illustration.filters.voxel}}</button>
-        <button class="filter" data-filter="vector" aria-pressed="false">{{t:illustration.filters.vector}}</button>
-        <button class="filter" data-filter="pixel" aria-pressed="false">{{t:illustration.filters.pixel}}</button>
-      </nav>
-
-      <div class="grid">
-        <!-- GALLERY -->
+    <main>
+      <div class="ill-head wrap">
+        <div>
+          <h1>{{t:illustration.title}}</h1>
+          <p class="ill-intro">{{t:illustration.intro}}</p>
+        </div>
+        <div class="ill-links">
+          <p>{{t:illustration.cta}} <a href="#contact">{{t:illustration.ctaLink}}</a></p>
+          <p><a href="https://www.instagram.com/jerehoh/" target="_blank" rel="noopener">Instagram @jerehoh</a></p>
+        </div>
       </div>
+
+      <div class="ill-filters wrap" role="group" aria-label="{{t:illustration.filters.label}}">
+        <button type="button" data-filter="all" aria-pressed="true">{{t:illustration.filters.all}}</button>
+        <button type="button" data-filter="voxel" aria-pressed="false">{{t:illustration.filters.voxel}}</button>
+        <button type="button" data-filter="vector" aria-pressed="false">{{t:illustration.filters.vector}}</button>
+        <button type="button" data-filter="pixel" aria-pressed="false">{{t:illustration.filters.pixel}}</button>
+      </div>
+
+      <ul class="mosaic">
+        <!-- GALLERY -->
+      </ul>
 
       <!-- CONTACT -->
     </main>
 
     <!-- FOOTER -->
 
-    <dialog class="lightbox" aria-label="{{t:illustration.lightbox.label}}">
-      <button class="lightbox__close" aria-label="{{t:illustration.lightbox.close}}">✕</button>
-      <button class="lightbox__btn lightbox__btn--prev" aria-label="{{t:illustration.lightbox.previous}}">‹</button>
-      <button class="lightbox__btn lightbox__btn--next" aria-label="{{t:illustration.lightbox.next}}">›</button>
-      <div class="lightbox__stage">
-        <picture>
-          <source type="image/avif" srcset="" />
-          <source type="image/webp" srcset="" />
-          <img src="" alt="" />
-        </picture>
+    <dialog class="viewer" aria-label="{{t:illustration.lightbox.label}}">
+      <p class="viewer-title" aria-live="polite"></p>
+      <button type="button" class="viewer-close" aria-label="{{t:illustration.lightbox.close}}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button type="button" class="viewer-prev" aria-label="{{t:illustration.lightbox.previous}}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="viewer-stage">
+        <picture><source type="image/avif" /><source type="image/webp" /><img alt="" /></picture>
       </div>
-      <p class="lightbox__caption"></p>
+      <button type="button" class="viewer-next" aria-label="{{t:illustration.lightbox.next}}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
     </dialog>
 
     <script type="module" src="/assets/js/gallery.js"></script>

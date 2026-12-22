@@ -1,244 +1,299 @@
-/* Gallery page: filter bar, masonry grid (CSS columns), tiles and lightbox. */
+/* Illustration page: heading, filter bar, edge-to-edge mosaic and image viewer. */
 
-.gallery-intro {
-  padding-block: clamp(2rem, 6vw, 3.5rem) 1.5rem;
+.ill-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px 48px;
+  padding-block: 32px 24px;
 }
 
-.gallery-intro__title {
-  margin-top: 0.75rem;
-  font-size: clamp(2.25rem, 7vw, 4rem);
+.ill-head h1 {
+  font-size: 48px;
 }
 
-.gallery-intro p {
-  margin-top: 0.75rem;
-  color: var(--muted);
-  max-width: 48ch;
+.ill-intro {
+  font-size: 24px;
+  line-height: 1.3;
+  margin-top: 8px;
+}
+
+.ill-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
 }
 
 /* ---- Filters ---- */
-.filters {
+.ill-filters {
   position: sticky;
   top: 0;
-  z-index: 5;
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  padding-block: 1rem;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(8px);
+  column-gap: 24px;
+  max-width: none;
+  padding-block: 8px;
+  background: var(--bg);
 }
 
-.filter {
-  padding: 0.45rem 1rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  background: var(--surface);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  transition: color 0.2s, border-color 0.2s, background 0.2s;
+/* Full-width bar and heading, aligned with the header on wide screens. */
+@media (min-width: 1441px) {
+  .ill-filters,
+  .ill-head {
+    padding-inline: calc((100% - 1440px) / 2 + 64px);
+    max-width: none;
+  }
 }
 
-.filter:hover {
+.ill-filters button {
+  min-width: 40px;
+  padding: 0;
+  background: none;
   color: var(--ink);
-  border-color: var(--ink);
+  font-weight: 400;
+  text-underline-offset: 4px;
 }
 
-.filter[aria-pressed="true"],
-.filter[aria-pressed="true"]:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
+.ill-filters button:hover {
+  text-decoration: underline;
 }
 
-/* ---- Grid ----
-   Row-major order (left to right, then next row). Without JS it is a plain
-   grid (every tile fully visible). gallery.js adds `grid--masonry`, which sets
-   a small row unit and per-tile row spans for a staggered masonry that keeps
-   the horizontal reading order. */
-.grid {
+.ill-filters button[aria-pressed="true"] {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* ---- Mosaic ----
+   Square cells; a big image takes four. --cols is read by gallery.js. */
+.mosaic {
+  --cols: 4;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: clamp(1.75rem, 4vw, 3.5rem);
-  align-items: start;
-  padding-block: 2rem 5rem;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: 4px;
+  margin: 0 0 64px;
 }
 
-.grid--masonry {
-  grid-auto-rows: 8px;
+/* Most images are on white: in the dark theme the mosaic stays a light table. */
+:root[data-theme="dark"] .mosaic {
+  background: #fff;
+  color-scheme: light;
 }
 
-.tile {
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: var(--surface);
-  border: 1px solid var(--line);
+.mosaic li {
   position: relative;
+  aspect-ratio: 1;
 }
 
-.tile[hidden] {
-  display: none;
+.mosaic li.big {
+  grid-column: span 2;
+  grid-row: span 2;
 }
 
-.tile__link {
+.mosaic a {
+  position: absolute;
+  inset: 0;
   display: block;
+  overflow: hidden;
 }
 
-.tile__img {
+.mosaic a:focus-visible {
+  outline: 3px solid #1c1e22;
+  outline-offset: -3px;
+}
+
+.mosaic picture {
+  display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+}
+
+/* The background is the blurred placeholder: it sits where the image will. */
+.mosaic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   background-size: cover;
   background-position: center;
-  transition: transform 0.4s ease;
 }
 
-.tile:hover .tile__img {
-  transform: scale(1.04);
+/* The portrait drawings are on white: shown whole, their margins disappear into
+   the page. */
+.mosaic img[height="3000"] {
+  object-fit: contain;
+  background-size: contain;
+  background-repeat: no-repeat;
 }
 
-.tile__caption {
+.mosaic .name {
   position: absolute;
-  inset: auto 0 0 0;
-  padding: 1.5rem 0.85rem 0.7rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #fff;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+  left: 8px;
+  bottom: 8px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #fff;
+  color: #1c1e22;
+  font-size: 14px;
+  border: 1px solid #d9dade;
   opacity: 0;
-  transition: opacity 0.25s;
 }
 
-.tile:hover .tile__caption,
-.tile:focus-within .tile__caption {
+.mosaic a:hover .name,
+.mosaic a:focus-visible .name {
   opacity: 1;
 }
 
-/* ---- Lightbox (native <dialog>) ---- */
-.lightbox {
-  border: none;
-  padding: 0;
-  background: transparent;
-  max-width: 100vw;
-  max-height: 100vh;
+@media (hover: none) {
+  .mosaic a:hover .name {
+    opacity: 0;
+  }
+}
+
+/* ---- Viewer (native <dialog>) ---- */
+.viewer {
   width: 100%;
   height: 100%;
+  height: 100dvh;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 16px;
+  border: 0;
+  background: #17181a;
+  color: #fff;
   overflow: hidden;
 }
 
-.lightbox::backdrop {
-  background: rgba(18, 17, 12, 0.92);
-}
-
-.lightbox__stage {
-  width: 100%;
-  height: 100%;
+.viewer[open] {
   display: grid;
-  place-items: center;
-  padding: clamp(1rem, 4vw, 3rem);
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  grid-template-rows: 44px minmax(0, 1fr);
+  gap: 16px;
 }
 
-.lightbox__stage img {
+.viewer-title {
+  grid-area: 1 / 1 / 2 / 3;
+  align-self: center;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.viewer-close {
+  grid-area: 1 / 3;
+}
+
+.viewer-prev {
+  grid-area: 2 / 1;
+  align-self: center;
+}
+
+.viewer-next {
+  grid-area: 2 / 3;
+  align-self: center;
+}
+
+.viewer-stage {
+  grid-area: 2 / 2;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.viewer-stage picture {
+  display: contents;
+}
+
+.viewer-stage img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
   max-width: 100%;
   max-height: 100%;
   width: auto;
   height: auto;
-  border-radius: var(--radius);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
 }
 
-.lightbox__caption {
-  position: fixed;
-  left: 50%;
-  bottom: 1.25rem;
-  transform: translateX(-50%);
-  padding: 0.35rem 0.75rem;
-  background: rgba(20, 19, 15, 0.8);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3);
+.viewer button {
+  width: 44px;
+  padding: 0;
+  background: none;
   color: #fff;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
-.lightbox__btn,
-.lightbox__close {
-  z-index: 1; /* above the image stage, which is later in the DOM */
+.viewer button:hover {
+  background: #2c2e33;
 }
 
-.lightbox__btn {
-  position: fixed;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 3rem;
-  height: 3rem;
-  border-radius: var(--radius);
-  border: none;
-  background: rgba(20, 19, 15, 0.8);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3);
-  color: #fff;
-  font-size: 1.4rem;
-  display: grid;
-  place-items: center;
-  transition: background 0.2s;
+html:has(.viewer[open]) {
+  overflow: hidden;
 }
 
-.lightbox__btn:hover {
-  background: var(--accent);
-  color: var(--accent-ink);
+@media (min-width: 1920px) {
+  .mosaic {
+    --cols: 5;
+  }
 }
 
-.lightbox__btn--prev {
-  left: clamp(0.5rem, 3vw, 2rem);
+@media (max-width: 1000px) {
+  .mosaic {
+    --cols: 3;
+  }
 }
 
-.lightbox__btn--next {
-  right: clamp(0.5rem, 3vw, 2rem);
+@media (max-width: 700px) {
+  .mosaic {
+    --cols: 2;
+  }
+
+  .viewer {
+    padding: 8px;
+  }
+
+  /* The controls move under the image, which takes the full width. */
+  .viewer[open] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 44px minmax(0, 1fr) 44px;
+    gap: 8px;
+  }
+
+  .viewer-title {
+    grid-area: 1 / 1;
+  }
+
+  .viewer-close {
+    grid-area: 1 / 2;
+    justify-self: end;
+  }
+
+  .viewer-stage {
+    grid-area: 2 / 1 / 3 / 3;
+  }
+
+  .viewer-prev {
+    grid-area: 3 / 1;
+    justify-self: end;
+  }
+
+  .viewer-next {
+    grid-area: 3 / 2;
+    justify-self: start;
+  }
 }
 
-.lightbox__close {
-  position: fixed;
-  top: 1rem;
-  right: 1rem;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: var(--radius);
-  border: none;
-  background: rgba(20, 19, 15, 0.8);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3);
-  color: #fff;
-  font-size: 1.3rem;
-  transition: background 0.2s;
+@media (max-width: 560px) {
+  .ill-head h1 {
+    font-size: 40px;
+  }
+
+  .ill-intro {
+    font-size: 20px;
+  }
 }
 
-.lightbox__close:hover {
-  background: var(--accent);
-  color: var(--accent-ink);
-}
-
-/* JS-only controls hidden when scripting is unavailable. */
-.no-js .filters,
-.no-js .lightbox {
+/* The filters do nothing without JavaScript. */
+.no-js .ill-filters {
   display: none;
-}
-
-.gallery-intro__cta {
-  margin-top: 0.75rem;
-}
-
-.gallery-intro__cta a {
-  color: var(--accent-text);
-  font-weight: 600;
-  border-bottom: 2px solid transparent;
-}
-
-.gallery-intro__cta a:hover {
-  border-color: var(--accent);
 }

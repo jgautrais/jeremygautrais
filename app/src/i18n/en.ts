@@ -82,10 +82,9 @@ export const en = {
       ogDescription: "Voxel, vector and pixel art by Jérémy Gautrais.",
     },
     title: "Illustration",
-    intro: "Voxel and vector art. Click an image to view it full size.",
+    intro: "Voxel and vector art.",
     cta: "I take illustration commissions.",
     ctaLink: "Write to me",
-    instagram: "Follow my latest work on Instagram:",
     filters: {
       label: "Filter by category",
       all: "All",

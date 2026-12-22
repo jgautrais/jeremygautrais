@@ -80,10 +80,9 @@ export const fr: Messages = {
       ogDescription: "Illustrations voxel, vectorielles et pixel art de Jérémy Gautrais.",
     },
     title: "Illustration",
-    intro: "Voxel art et dessin vectoriel. Cliquez sur une image pour l'afficher en grand.",
+    intro: "Voxel art et dessin vectoriel.",
     cta: "Je prends des commandes d'illustration.",
     ctaLink: "Écrivez-moi",
-    instagram: "Suivez mes dernières créations sur Instagram :",
     filters: {
       label: "Filtrer par catégorie",
       all: "Tout",

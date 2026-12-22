@@ -50,7 +50,8 @@ describe("built site", () => {
     const manifest = JSON.parse(await site.read("data/illustrations.json"));
     const page = await site.page("en", "illustration.html");
     assert.ok(manifest.length > 0);
-    assert.equal(page.find("figure", { class: "tile" }).length, manifest.length);
+    const linked = page.find("li", { "data-category": /./ }).map((li) => li.html.match(/<a href="([^"]*)"/)[1]);
+    assert.deepEqual(linked.sort(), manifest.map((item) => item.full.jpg).sort());
   });
 
   it("lists every page with its language alternatives in the sitemap", async () => {
