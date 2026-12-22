@@ -80,7 +80,7 @@ export function resumeBlocks(data, common, messages, now = new Date()) {
           <li class="rproject">
             <h3 class="rproject__name">${esc(p.name)}</h3>
             <p>${esc(p.pitch)}</p>
-            <a class="rproject__link" href="${esc(mainLink(p).url)}" target="_blank" rel="noopener">${esc(mainLink(p).label)} ↗</a>
+            <a class="rproject__link" href="${esc(mainLink(p).url)}" target="_blank" rel="noopener">${esc(mainLink(p).label)}</a>
           </li>`)
       .join("\n"),
     "<!-- RESUME_EDUCATION -->": data.education

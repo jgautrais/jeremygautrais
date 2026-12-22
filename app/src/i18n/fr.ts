@@ -7,7 +7,7 @@ export const fr: Messages = {
   nav: {
     main: "Menu principal",
     projects: "Projets",
-    resume: "Résumé",
+    resume: "CV",
     illustration: "Illustrations",
     contact: "Contact",
     theme: "Changer de thème",
@@ -45,17 +45,17 @@ export const fr: Messages = {
     experience: {
       label: "EXPÉRIENCE",
       title: "Expérience",
-      full: "CV complet →",
+      full: "CV complet",
     },
   },
   resume: {
     meta: {
-      title: "Résumé, Jérémy Gautrais",
+      title: "CV Jérémy Gautrais",
       description:
-        "Résumé de Jérémy Gautrais, développeur web fullstack à Lyon.",
-      ogDescription: "Résumé de Jérémy Gautrais, développeur web fullstack à Lyon.",
+        "CV de Jérémy Gautrais, développeur web fullstack à Lyon.",
+      ogDescription: "CV de Jérémy Gautrais, développeur web fullstack à Lyon.",
     },
-    title: "Résumé",
+    title: "CV",
     city: "Lyon, France",
     age: "{age} ans",
     present: "auj.",
@@ -79,7 +79,7 @@ export const fr: Messages = {
     title: "Illustration",
     intro: "Voxel art et dessin vectoriel. Cliquez sur une image pour l'afficher en grand.",
     cta: "Je prends des commandes d'illustration.",
-    ctaLink: "Écrivez-moi ↓",
+    ctaLink: "Écrivez-moi",
     instagram: "Suivez mes dernières créations sur Instagram :",
     filters: {
       label: "Filtrer par catégorie",

@@ -90,6 +90,19 @@ describe("site charter", () => {
     });
   }
 
+  it("says CV everywhere in French, and Résumé in English", async () => {
+    const menu = async (locale) => {
+      const [header] = (await site.page(locale, "resume.html")).find("header");
+      return header.text;
+    };
+    assert.match(await menu("fr"), /\bCV\b/);
+    assert.doesNotMatch(await menu("fr"), /Résumé/);
+    assert.match(await menu("en"), /Résumé/);
+    const resume = await site.page("fr", "resume.html");
+    assert.equal(resume.title, "CV Jérémy Gautrais");
+    assert.doesNotMatch(resume.html, /Résumé/);
+  });
+
   it("never refers to the www host", async () => {
     for (const locale of ["en", "fr"]) {
       for (const name of ["index.html", "illustration.html", "legal.html", "resume.html"]) {

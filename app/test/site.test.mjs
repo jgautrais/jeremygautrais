@@ -40,7 +40,7 @@ describe("built site", () => {
     const desc = /name="description"\s+content="([^"]*)"/;
     assert.equal(await meta("fr", "index.html", desc), "Jérémy Gautrais, développeur web fullstack à Lyon.");
     assert.equal(await meta("en", "index.html", desc), "Jérémy Gautrais, fullstack web developer in Lyon, France.");
-    assert.equal(await meta("fr", "resume.html", desc), "Résumé de Jérémy Gautrais, développeur web fullstack à Lyon.");
+    assert.equal(await meta("fr", "resume.html", desc), "CV de Jérémy Gautrais, développeur web fullstack à Lyon.");
     assert.equal(await meta("en", "resume.html", desc), "Résumé of Jérémy Gautrais, fullstack web developer in Lyon, France.");
     assert.match((await site.read("fr/index.html")), /<title>Jérémy Gautrais, développeur web fullstack<\/title>/);
     assert.match((await site.read("index.html")), /<title>Jérémy Gautrais, fullstack web developer<\/title>/);

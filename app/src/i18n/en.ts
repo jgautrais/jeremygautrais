@@ -47,7 +47,7 @@ export const en = {
     experience: {
       label: "EXPERIENCE",
       title: "Experience",
-      full: "Full résumé →",
+      full: "Full résumé",
     },
   },
   resume: {
@@ -81,7 +81,7 @@ export const en = {
     title: "Illustration",
     intro: "Voxel and vector art. Click an image to view it full size.",
     cta: "I take illustration commissions.",
-    ctaLink: "Write to me ↓",
+    ctaLink: "Write to me",
     instagram: "Follow my latest work on Instagram:",
     filters: {
       label: "Filter by category",

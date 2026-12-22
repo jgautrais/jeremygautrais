@@ -73,10 +73,10 @@ describe("projects on the home page", () => {
           const hrefs = links.map((l) => l.attrs.match(/href="([^"]*)"/)[1]);
           if (i === 4) {
             assert.deepEqual(hrefs, [REPOS[4]]);
-            assert.deepEqual(links.map((l) => l.text), [`${code} ↗`]);
+            assert.deepEqual(links.map((l) => l.text), [code]);
           } else {
             assert.deepEqual(hrefs, [URLS[i], REPOS[i]]);
-            assert.deepEqual(links.map((l) => l.text), [`${i === 0 ? demo : site} ↗`, `${code} ↗`]);
+            assert.deepEqual(links.map((l) => l.text), [i === 0 ? demo : site, code]);
           }
         }
       });

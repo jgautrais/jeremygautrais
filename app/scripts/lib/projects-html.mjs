@@ -18,7 +18,7 @@ function projectHtml(project, index, labels) {
     .join("");
   const links = [project.link, project.repo]
     .filter(Boolean)
-    .map((link) => `<a href="${esc(link.url)}" target="_blank" rel="noopener">${esc(link.label)} ↗</a>`)
+    .map((link) => `<a href="${esc(link.url)}" target="_blank" rel="noopener">${esc(link.label)}</a>`)
     .join("\n            ");
   const number = String(index + 1).padStart(2, "0");
 
