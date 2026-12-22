@@ -1,5 +1,5 @@
-/* Experience list shared by the home page and the résumé: a mono date column
-   and a text column, hairline between entries. */
+/* Experience and education lists of the résumé: a date column and a text
+   column, hairline between entries. */
 
 .exps {
   list-style: none;
@@ -37,7 +37,6 @@
   color: var(--muted);
 }
 
-.exp__summary,
 .exp__place {
   color: var(--muted);
   font-size: 0.93rem;
@@ -61,21 +60,6 @@
 
 .exp__tech .label {
   margin-right: 0.4rem;
-}
-
-.exps__more {
-  margin-top: 1.5rem;
-}
-
-.exps__more a {
-  font: 400 0.85rem var(--font-mono);
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-underline-offset: 4px;
-}
-
-.exps__more a:hover {
-  color: var(--accent-text);
 }
 
 @media (max-width: 600px) {

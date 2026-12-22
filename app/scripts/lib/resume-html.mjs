@@ -32,16 +32,16 @@ const entry = (when, title, company, body) => `
             </div>
           </li>`;
 
-// Home page: the main experiences, one line each.
-export function homeExperienceHtml(experiences, present) {
+// Home page: the main experiences, one line each. `labels`: i18n index.experience.
+export function homeExperienceHtml(experiences, labels) {
   return experiences
     .filter((experience) => experience.main)
-    .map(
-      (experience) =>
-        entry(period(experience, present), experience.role, experience.company, experience.summary ? `
-              <p class="exp__summary">${esc(experience.summary)}</p>` : ""),
-    )
-    .join("\n");
+    .map(({ start, end, role, company }) => `
+            <li>
+              <span class="years">${esc(end ? fill(labels.range, { start, end }) : fill(labels.since, { start }))}</span>
+              <span>${esc(role)}, ${esc(company)}</span>
+            </li>`)
+    .join("");
 }
 
 function resumeExperience(experience, labels) {

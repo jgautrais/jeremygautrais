@@ -24,8 +24,8 @@
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/chrome.css" />
     <link rel="stylesheet" href="/assets/css/home.css" />
-    <link rel="stylesheet" href="/assets/css/experience.css" />
     <link rel="stylesheet" href="/assets/css/contact.css" />
+    <script type="module" src="/assets/js/home.js"></script>
 
     <script type="application/ld+json">
       {
@@ -50,49 +50,40 @@
     <!-- HEADER -->
 
     <main>
-      <section class="hero container">
-        <div class="hero__head">
-          <img class="hero__photo" src="/images/profile.jpg" alt="{{t:index.hero.photoAlt}}" width="183" height="223" />
-          <div>
-            <p class="label">[ {{t:index.hero.label}} ]</p>
-            <h1 class="hero__title">{{html:index.hero.title}}</h1>
-          </div>
-        </div>
-        <div class="hero__actions">
-          <a class="btn btn--accent" href="{{PREFIX}}/resume.html">{{t:index.hero.cv}}</a>
-          <a class="hero__link" href="https://www.linkedin.com/in/jgautrais/" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a class="hero__link" href="https://github.com/jgautrais" target="_blank" rel="noopener">GitHub ↗</a>
+      <section class="intro wrap">
+        <img src="/images/profile.jpg" alt="{{t:index.hero.photoAlt}}" width="138" height="168" />
+        <div>
+          <h1>Jérémy Gautrais</h1>
+          <p class="role">{{t:index.hero.role}}</p>
+          <p class="actions">
+            <a class="button" href="{{PREFIX}}/resume.html">{{t:index.hero.cv}}</a>
+            <a href="https://www.linkedin.com/in/jgautrais/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/jgautrais" target="_blank" rel="noopener">GitHub</a>
+          </p>
         </div>
       </section>
 
-      <section id="introduction" class="section container">
-        <p class="label">[ {{t:index.introduction.label}} ]</p>
-        <h2 class="section__title">{{t:index.introduction.title}}</h2>
-        <div class="prose">
+      <section id="projects">
+        <h2 class="sr">{{t:index.projects.title}}</h2>
+<!-- PROJECTS -->
+      </section>
+
+      <div class="about wrap">
+        <section id="introduction">
+          <h2>{{t:index.introduction.title}}</h2>
           <p>{{t:index.introduction.p1}}</p>
           <p>{{t:index.introduction.p2}}</p>
-          <p>{{t:index.introduction.p3}}</p>
-        </div>
-      </section>
-
-      <section id="projects" class="section container">
-        <p class="label">[ {{t:index.projects.label}} ]</p>
-        <h2 class="section__title">{{t:index.projects.title}}</h2>
-        <div class="projects"><!-- PROJECTS -->
-        </div>
-      </section>
-
-      <section id="experience" class="section container">
-        <p class="label">[ {{t:index.experience.label}} ]</p>
-        <h2 class="section__title">{{t:index.experience.title}}</h2>
-        <ol class="exps"><!-- EXPERIENCES -->
-        </ol>
-        <p class="exps__more"><a href="{{PREFIX}}/resume.html">{{t:index.experience.full}}</a></p>
-      </section>
-
-      <div class="container">
-        <!-- CONTACT -->
+          <p><a href="{{PREFIX}}/illustration.html">{{t:nav.illustration}}</a></p>
+        </section>
+        <section id="experience">
+          <h2>{{t:index.experience.title}}</h2>
+          <ul class="jobs"><!-- EXPERIENCES -->
+          </ul>
+          <p><a href="{{PREFIX}}/resume.html">{{t:index.experience.full}}</a></p>
+        </section>
       </div>
+
+      <!-- CONTACT -->
     </main>
 
     <!-- FOOTER -->

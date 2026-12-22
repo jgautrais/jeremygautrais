@@ -15,6 +15,16 @@
   --button-ink: #fff;
   --error: #b42318;
 
+  /* Project bands of the home page. The Aest preview keeps the app's light
+     look: in the dark theme it is a light inset (--game-pad) on a dark band. */
+  --tf-bg: #1d3fc4;
+  --mp-bg: #0e1b36;
+  --lm-bg: #0d5c58;
+  --tile-bg: #fff;
+  --aest-bg: #f9fafb;
+  --aest-tech: #474a51;
+  --game-pad: 0px;
+
   /* Names still read by the résumé, illustration and legal stylesheets. */
   --surface: var(--field-bg);
   --accent: var(--ink);
@@ -40,6 +50,13 @@
   --button-bg: #ecedef;
   --button-ink: #141517;
   --error: #ff9388;
+  --tf-bg: #1a37a8;
+  --mp-bg: #101f40;
+  --lm-bg: #0b4f4c;
+  --tile-bg: #e3e5e8;
+  --aest-bg: #1e1f22;
+  --aest-tech: #a9acb2;
+  --game-pad: 24px;
 }
 
 /* Paper stays black on white, whatever the theme on screen. */

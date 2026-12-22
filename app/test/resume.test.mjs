@@ -1,14 +1,15 @@
 import assert from "node:assert/strict";
-import { readdir, readFile, writeFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { before, describe, it } from "node:test";
 
-import { APP, buildSite, projectCopy, runBuild } from "./helpers.mjs";
+import { APP, buildSite } from "./helpers.mjs";
 
-const cardNames = (html) => [...html.matchAll(/<h3 class="project__title">([^<]*)</g)].map((m) => m[1]);
-const entries = (html) => [...html.matchAll(/<li class="exp">([\s\S]*?)<\/li>\s*(?=<li class="exp">|<\/ol>)/g)].map((m) => m[1]);
+const cardNames = (html) => [...html.matchAll(/<h3>([^<]*)<\/h3>/g)].map((m) => m[1]);
 const expTitles = (html) =>
-  [...html.matchAll(/<h3 class="exp__title">([^<]*)<span class="exp__company">· ([^<]*)</g)].map((m) => `${m[1].trim()} / ${m[2]}`);
+  [...html.matchAll(/<h3 class="exp__title">([^<]*)<span class="exp__company">· ([^<]*)</g)].map((m) => `${m[1].trim()}, ${m[2]}`);
+const homeJobs = (html) =>
+  [...html.matchAll(/<li>\s*<span class="years">([^<]*)<\/span>\s*<span>([^<]*)<\/span>/g)].map((m) => ({ years: m[1], title: m[2] }));
 
 async function allFiles(dir) {
   const out = [];
@@ -55,13 +56,15 @@ describe("résumé and experience", () => {
 
       it("has 5 experiences at the résumé, the first 3 being those of the home page", () => {
         const [section] = home.find("section", { id: "experience" });
-        const homeList = expTitles(section.html);
+        const jobs = homeJobs(section.html);
         const [experience] = resume.find("section", { id: "experience" });
         const resumeList = expTitles(experience.html);
-        assert.equal(homeList.length, 3);
+        assert.equal(jobs.length, 3);
         assert.equal(resumeList.length, 5);
-        assert.deepEqual(resumeList.slice(0, 3), homeList);
-        assert.equal(entries(section.html).length, 3);
+        assert.deepEqual(jobs.map((j) => j.title), resumeList.slice(0, 3));
+        const since = locale === "fr" ? "Depuis 2026" : "Since 2026";
+        const to = locale === "fr" ? "à" : "to";
+        assert.deepEqual(jobs.map((j) => j.years), [since, `2024 ${to} 2026`, `2022 ${to} 2024`]);
       });
 
       it("links the home experience to the résumé", () => {
@@ -107,23 +110,6 @@ describe("résumé and experience", () => {
     assert.match(fr, /^Développeur fullstack basé à Lyon, diplômé en agronomie\./);
     const en = (await site.page("en", "resume.html")).find("p", { class: /resume__profile/ })[0].text;
     assert.match(en, /^Fullstack developer based in Lyon, with a degree in agronomy\./);
-  });
-
-  it("leaves no empty summary line on the home page when an experience has none", async () => {
-    const root = await projectCopy();
-    for (const language of ["fr", "en"]) {
-      const file = path.join(root, `src/data/${language}.ts`);
-      const source = await readFile(file, "utf8");
-      const changed = source.replace(/(id: "syngenta"[\s\S]*?main: )false/, "$1true");
-      assert.notEqual(changed, source);
-      await writeFile(file, changed);
-    }
-    const out = path.join(root, "out");
-    const result = await runBuild(out, { root });
-    assert.equal(result.code, 0, result.stderr);
-    const html = await readFile(path.join(out, "index.html"), "utf8");
-    assert.match(html, /Syngenta/);
-    assert.doesNotMatch(html, /<p class="exp__summary">\s*<\/p>/);
   });
 
   it("lists the résumé in the sitemap with its language alternatives", async () => {

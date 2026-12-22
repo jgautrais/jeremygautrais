@@ -157,12 +157,12 @@ async function injectTemplate(name, locale, replacements) {
 }
 
 // Assets are cached for a year by nginx (immutable), so a changed CSS/JS file
-// needs a new URL. Append a content hash to every local /assets css/js link.
+// needs a new URL. Append a content hash to every local /assets css/js/img link.
 async function versionAssets(pages) {
   for (const page of pages) {
     const file = path.join(DIST, page);
     let html = await readFile(file, "utf8");
-    const links = [...html.matchAll(/(?:href|src)="(\/assets\/(?:css|js)\/[^"?]+)"/g)];
+    const links = [...html.matchAll(/(?:href|src|srcset)="(\/assets\/(?:css|js|img)\/[^"?]+)"/g)];
     for (const [, url] of links) {
       const hash = createHash("sha1").update(await readFile(path.join(DIST, url))).digest("hex").slice(0, 8);
       html = html.replaceAll(`"${url}"`, `"${url}?v=${hash}"`);
@@ -222,8 +222,11 @@ async function build() {
     await injectTemplate("legal.html", locale, {});
     await injectTemplate("resume.html", locale, resumeBlocks(DATA[locale.code], COMMON, locale.messages));
     await injectTemplate("index.html", locale, {
-      "<!-- EXPERIENCES -->": homeExperienceHtml(DATA[locale.code].experiences, locale.messages.resume.present),
-      "<!-- PROJECTS -->": projectsHtml(DATA[locale.code].projects, locale.messages.index.projects),
+      "<!-- EXPERIENCES -->": homeExperienceHtml(DATA[locale.code].experiences, locale.messages.index.experience),
+      "<!-- PROJECTS -->": projectsHtml(DATA[locale.code].projects, {
+        lang: locale.code,
+        labels: locale.messages.index.projects,
+      }),
       "{{CONTACT_INTRO}}": "{{t:contact.introIndex}}",
     });
   }

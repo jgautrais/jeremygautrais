@@ -1,202 +1,569 @@
-/* Landing page sections: hero, introduction, projects. Header and
-   footer are in chrome.css; each section may add its own stylesheet. */
+/* Home page: each project shows what it produces, the rest stays neutral.
+   Project colours are in theme.css; the Aest preview keeps the app's own look,
+   hence its own values here. */
 
-/* ---- Hero ---- */
-.hero {
-  padding-block: clamp(3rem, 9vw, 6rem) clamp(2rem, 6vw, 4rem);
-}
-
-/* Job title with the profile photo on its left. */
-.hero__head {
-  display: flex;
+.actions a,
+.tc a,
+.about a,
+.links a {
+  display: inline-flex;
   align-items: center;
-  gap: clamp(1rem, 4vw, 2.5rem);
+  min-height: 40px;
 }
 
-.hero__title {
-  font-size: clamp(2rem, 7.5vw, 4.5rem);
+.links a {
+  min-width: 24px;
 }
 
-.hero__photo {
-  flex-shrink: 0;
-  width: clamp(4.5rem, 18vw, 8.5rem);
-  height: auto;
-  aspect-ratio: 1;
-  border-radius: var(--radius);
+.intro {
+  display: grid;
+  grid-template-columns: 138px minmax(0, 1fr);
+  gap: 32px;
+  padding-block: 32px 48px;
+  align-items: center;
+}
+
+.intro img {
+  width: 138px;
+  height: 168px;
   object-fit: cover;
-  object-position: 50% 30%;
-  box-shadow: 0 0 0 1px var(--line);
+  border-radius: 4px;
 }
 
-.hero__title .accent {
-  color: var(--accent-text);
+h1 {
+  font-size: 48px;
 }
 
-/* ---- Sections ---- */
-.section {
-  padding-block: clamp(2.5rem, 7vw, 5rem);
+.role {
+  font-size: 24px;
+  margin-top: 8px;
 }
 
-.section__head {
+.actions {
   display: flex;
-  align-items: baseline;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  margin-top: 24px;
+}
+
+.info h3 {
+  font-size: 40px;
+}
+
+.lead {
+  font-size: 20px;
+  line-height: 1.45;
+  margin-top: 16px;
+  text-wrap: pretty;
+}
+
+.tech {
+  font-size: 14px;
+  margin-top: 16px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  margin-top: 16px;
+}
+
+.links .main-link {
+  font-weight: 600;
+}
+
+.band {
+  overflow: hidden;
+}
+
+.mp {
+  background: var(--mp-bg);
+  color: #fff;
+}
+
+.mp .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 56px;
+}
+
+.mp .info {
+  padding-top: 64px;
+}
+
+.mp .tech {
+  color: #b7c2da;
+}
+
+.posters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+  padding-top: 64px;
+}
+
+.posters img {
+  width: 100%;
+  height: auto;
+  margin-bottom: -10%;
+}
+
+.tf {
+  background: var(--tf-bg);
+  color: #fff;
+}
+
+.tf .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+  padding-block: 40px;
+}
+
+.tf .tech {
+  color: #d5ddfa;
+}
+
+.shot img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+/* One capture per theme; the hidden one is lazy, hence never downloaded. */
+.shot--dark,
+:root[data-theme="dark"] .shot--light {
+  display: none;
+}
+
+:root[data-theme="dark"] .shot--dark {
+  display: block;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.lm {
+  background: var(--lm-bg);
+  color: #fff;
+}
+
+.aest {
+  background: var(--aest-bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.col {
+  padding: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  height: 100%;
+}
+
+.lm .col {
+  padding-left: max(64px, calc((100vw - 1440px) / 2 + 64px));
+}
+
+.aest .col {
+  padding-right: max(64px, calc((100vw - 1440px) / 2 + 64px));
+}
+
+.lm .tech {
+  color: #cfe6e4;
+}
+
+.aest .tech {
+  color: var(--aest-tech);
+}
+
+.letters {
+  display: grid;
+  grid-template-columns: repeat(3, 96px);
+  gap: 8px;
+  align-content: start;
+}
+
+.letters li {
+  display: grid;
+  place-items: center;
+  height: 96px;
+  border-radius: 4px;
+  background: var(--tile-bg);
+  color: #334155;
+  font-size: 40px;
+  font-weight: 500;
+}
+
+.lm .letters {
+  min-height: calc(364px + 2 * var(--game-pad));
+}
+/* Aest's own look: its mono stack, its colours, its square buttons. */
+.game {
+  min-height: calc(364px + 2 * var(--game-pad));
+  padding: var(--game-pad);
+  border-radius: 4px;
+  background: #f9fafb;
+  color-scheme: light;
+  color: #000;
+  font: 400 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.ask {
+  min-height: 44px;
+  font-weight: 700;
+  color: #4b5563;
+}
+
+.board {
+  --side: 320px;
+  display: flex;
+  gap: 24px;
+}
+
+.board svg {
+  width: var(--side);
+  height: var(--side);
+  flex: none;
+  border: 2px solid #000;
+  background: #f9fafb;
+}
+
+.board path {
+  fill: #000;
+}
+
+.panel {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--side);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  text-align: center;
+}
+
+.panel[data-result="0"] {
+  background: #10b981;
+}
+
+.panel[data-result="1"] {
+  background: #fcd34d;
+}
+
+.panel[data-result="2"] {
+  background: #ef4444;
+}
+
+.panel button {
+  border-radius: 0;
+  background: #000;
+  color: #fff;
+  padding: 0 16px;
+  font-weight: 400;
+}
+
+.panel button:enabled:hover {
+  background: #374151;
+}
+
+.panel button:disabled {
+  background: #ddd;
+  cursor: default;
+}
+
+.panel .next {
+  margin-bottom: 8px;
+}
+
+.panel input {
+  width: 64px;
+  min-height: 40px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: #f3f4f6;
+  text-align: center;
+}
+
+.panel input:enabled {
+  border-color: #000;
+}
+
+.panel output {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: #fff;
+  text-align: left;
+}
+
+.panel output span {
+  display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 2rem;
+  column-gap: 16px;
+}
+/* Without script (the inline script of <head> sets data-theme) the grid stays,
+   the play controls do not. */
+:root:not([data-theme]) .ask,
+:root:not([data-theme]) .panel {
+  display: none;
 }
 
-.section__title {
-  font-size: clamp(1.6rem, 4vw, 2.4rem);
+.tc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 32px;
+  padding-block: 32px;
+  border-bottom: 1px solid var(--line);
 }
 
-/* ---- Projects: expanded cards, one column, hairline between them ---- */
-.projects {
-  margin-top: 2rem;
-  max-width: 46rem;
+.tc h3 {
+  font-size: 20px;
 }
 
-.project {
-  padding-block: 1.75rem;
+.tc p {
+  flex: 1 1 400px;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 96px;
+  padding-block: 96px;
+}
+
+.about p + p {
+  margin-top: 16px;
+}
+
+.about section > p {
+  font-size: 18px;
+  max-width: 34em;
+}
+
+.jobs {
+  margin-bottom: 16px;
   border-top: 1px solid var(--line);
 }
 
-.project:first-child {
-  border-top: 0;
-  padding-top: 0;
-}
-
-.project__head {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.8rem;
-}
-
-.project__num {
-  font: 400 0.8rem var(--font-mono);
-  color: var(--accent-text);
-}
-
-.project__title {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.25rem, 3vw, 1.6rem);
-}
-
-.project__title::after {
-  content: " /";
-  color: var(--accent);
-}
-
-.project__meta {
-  margin-left: auto;
-  display: flex;
-  gap: 0.8rem;
-  font: 400 0.75rem var(--font-mono);
-  color: var(--muted);
-}
-
-.project__status {
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.project__status--online::before {
-  content: "";
-  display: inline-block;
-  width: 0.5rem;
-  height: 0.5rem;
-  margin-right: 0.4rem;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.project__status--archived::before {
-  content: "○ ";
-}
-
-.project__pitch {
-  margin-block: 0.6rem 1rem;
-  font-weight: 600;
-}
-
-.project__facts > div {
+.jobs li {
   display: grid;
-  grid-template-columns: 8.5rem minmax(0, 1fr);
-  gap: 0.2rem 1rem;
-  padding-block: 0.45rem;
-  font-size: 0.93rem;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 18px;
 }
 
-.project__facts dt {
-  padding-top: 0.2rem;
-  font: 400 0.72rem var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
+.jobs .years {
   color: var(--muted);
+  font-size: 16px;
 }
 
-.project__facts dd {
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-
-.project__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.4rem;
-  margin-top: 0.8rem;
-}
-
-.project__links a {
-  font: 400 0.85rem var(--font-mono);
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-underline-offset: 4px;
-}
-
-.project__links a:hover {
-  color: var(--accent-text);
-}
-
-@media (max-width: 600px) {
-  .project__meta {
-    margin-left: 0;
-    width: 100%;
+@media (min-width: 1280px) {
+  .letters {
+    grid-template-columns: repeat(3, 128px);
   }
 
-  .project__facts > div {
+  .letters li {
+    height: 128px;
+    font-size: 48px;
+  }
+
+  .board {
+    --side: 360px;
+    gap: 32px;
+  }
+
+  .lm .letters,
+  .game {
+    min-height: calc(404px + 2 * var(--game-pad));
+  }
+}
+
+@media (max-width: 1279px) {
+  .tf .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-block: 48px;
+  }
+
+  .tf .info {
+    max-width: 560px;
+  }
+
+  .mp .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .mp .info {
+    max-width: 560px;
+  }
+
+  .posters {
+    padding-top: 0;
+  }
+}
+
+@media (min-width: 1001px) and (max-width: 1279px) {
+  .col,
+  .lm .col,
+  .aest .col {
+    padding-inline: 40px;
+  }
+
+  .board {
+    --side: 300px;
+    gap: 16px;
+  }
+
+  .panel {
+    padding: 4px;
+  }
+
+  .lm .letters,
+  .game {
+    min-height: calc(344px + 2 * var(--game-pad));
+  }
+}
+
+@media (max-width: 1000px) {
+  .mp .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .mp .info {
+    padding-top: 48px;
+  }
+
+  .posters {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding: 0 0 48px;
+    margin-inline: -24px;
+    padding-inline: 24px;
+    scroll-padding-inline: 24px;
+    scroll-snap-type: x mandatory;
+  }
+
+  .posters img {
+    flex: none;
+    width: min(300px, 68%);
+    margin-bottom: 0;
+    scroll-snap-align: start;
+  }
+
+  .pair,
+  .about {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .col,
+  .lm .col,
+  .aest .col {
+    padding: 48px 24px;
+    gap: 32px;
+  }
+
+  .about {
+    gap: 48px;
+    padding-block: 48px;
+  }
+
+  .lm .letters,
+  .game {
+    min-height: 0;
+  }
+
+  .ask {
+    margin-bottom: 8px;
+    min-height: 0;
+  }
 }
 
-/* ---- Hero extras ---- */
-.hero__actions {
-  margin-top: 2rem;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem 1.75rem;
-  flex-wrap: wrap;
-}
+@media (max-width: 560px) {
+  .role {
+    font-size: 20px;
+  }
+  /* Keeps the four links and EN/FR on one line at 390. */
+  :root[data-theme="dark"] {
+    --game-pad: 16px;
+  }
 
-.hero__link {
-  font-family: var(--font-mono);
-  font-weight: 600;
-  font-size: 0.85rem;
-  border-bottom: 2px solid transparent;
-  padding-bottom: 2px;
-  transition: color 0.2s, border-color 0.2s;
-}
+  .top {
+    column-gap: 0;
+    font-size: 14px;
+  }
 
-.hero__link:hover {
-  color: var(--accent-text);
-  border-color: var(--accent-text);
-}
+  .top nav {
+    column-gap: 10px;
+  }
 
-/* ---- Introduction ---- */
-.prose {
-  max-width: 62ch;
-  margin-top: 1.25rem;
-  display: grid;
-  gap: 1.1rem;
+  .tools {
+    margin-right: -12px;
+  }
+
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding-block: 16px 32px;
+  }
+
+  .intro img {
+    width: 96px;
+    height: 117px;
+  }
+
+  h1 {
+    font-size: 36px;
+  }
+
+  .info h3 {
+    font-size: 32px;
+  }
+
+  .lead {
+    font-size: 18px;
+  }
+
+  .letters {
+    grid-template-columns: repeat(3, minmax(0, 96px));
+  }
+
+  .shot {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .board {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .board svg {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .panel {
+    flex: none;
+    min-height: 0;
+    padding-block: 16px;
+  }
 }

@@ -12,13 +12,10 @@ const URLS = [
   "https://matchpoint.jeremygautrais.fr",
   "https://lesmots.jeremygautrais.fr",
   "https://aest.jeremygautrais.fr",
-  "https://github.com/jgautrais/toutcourt",
 ];
-const REPOS = ["troisfrancs", "matchpoint", "lesmots", "aest", "toutcourt"].map((n) => `https://github.com/jgautrais/${n}`);
-const LABELS = {
-  en: ["Context", "What I did", "Stack", "Challenge"],
-  fr: ["Contexte", "Ce que j'ai fait", "Stack", "Défi"],
-};
+const REPOS = ORDER.map((n) => `https://github.com/jgautrais/${n}`);
+
+const decode = (text) => text.replaceAll("&#39;", "'").replaceAll("&quot;", '"');
 
 describe("projects on the home page", () => {
   let site;
@@ -33,79 +30,84 @@ describe("projects on the home page", () => {
       before(async () => {
         const page = await site.page(locale, "index.html");
         [section] = page.find("section", { id: "projects" });
-        cards = [...section.html.matchAll(/<article\b[^>]*class="project"[^>]*>([\s\S]*?)<\/article>/g)].map((m) => m[0]);
+        cards = [...section.html.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/g)].map((m) => m[0]);
       });
 
-      it("shows the 5 projects, expanded, in order", () => {
-        assert.equal(cards.length, 5);
-        cards.forEach((card, i) => {
-          assert.match(card, new RegExp(`<h3[^>]*>${NAMES[i]}</h3>`));
-          assert.match(card, new RegExp(`id="project-${ORDER[i]}"`));
-          assert.doesNotMatch(card, /<details|aria-expanded/);
-        });
+      it("shows the 5 projects, Trois Francs first", () => {
+        assert.deepEqual(cards.map((card) => card.match(/id="project-(\w+)"/)[1]), ORDER);
+        cards.forEach((card, i) => assert.match(card, new RegExp(`<h3>${NAMES[i]}</h3>`)));
       });
 
-      it("gives each project its pitch, context, what I did, stack, status, years and link", () => {
-        for (const [i, card] of cards.entries()) {
-          for (const cls of ["pitch", "meta", "status"]) assert.match(card, new RegExp(`class="project__${cls}`));
-          const terms = [...card.matchAll(/<dt>([\s\S]*?)<\/dt>/g)].map((m) => m[1]);
-          const expected = i === 4 ? LABELS[locale].slice(0, 3) : LABELS[locale];
-          assert.deepEqual(terms, expected);
-          assert.match(card, new RegExp(`<a [^>]*href="${URLS[i].replace(/[./]/g, "\\$&")}"[^>]*>`));
+      it("shows the pitch as the sentence itself, with the stack of the four main projects", () => {
+        for (const card of cards.slice(0, 4)) {
+          assert.doesNotMatch(card, /<p class="lead">(«|&quot;)/);
+          assert.match(card, /<p class="lead">\p{Lu}/u);
+          assert.match(card, /<p class="tech">[^<]+<\/p>/);
         }
-        assert.match(cards[0], /2026/);
-        assert.match(cards[1], /2026/);
-        assert.match(cards[2], locale === "fr" ? /depuis 2023/ : /since 2023/);
-        assert.match(cards[4], /2022/);
-      });
-
-      it("has no challenge for Tout court", () => {
-        assert.doesNotMatch(cards[4], new RegExp(`<dt>${LABELS[locale][3]}</dt>`));
+        assert.match(decode(cards[4]), locale === "fr" ? /Reproduit un système .* Réalisé en 3 jours/ : /Reproduces a simplified .* Built in 3 days/);
       });
 
       it("links each project to its GitHub code, and to its site (the demo for Trois Francs) except Tout court", () => {
         const code = locale === "fr" ? "Code sur GitHub" : "Code on GitHub";
-        const site = locale === "fr" ? "Voir le site" : "View the site";
+        const view = locale === "fr" ? "Voir le site" : "View the site";
         const demo = locale === "fr" ? "Essayer la démo" : "Try the demo";
         for (const [i, card] of cards.entries()) {
           const links = [...card.matchAll(/<a ([^>]*)>([^<]*)<\/a>/g)].map((m) => ({ attrs: m[1], text: m[2] }));
           for (const link of links) assert.match(link.attrs, /target="_blank" rel="noopener"/);
           const hrefs = links.map((l) => l.attrs.match(/href="([^"]*)"/)[1]);
-          if (i === 4) {
-            assert.deepEqual(hrefs, [REPOS[4]]);
-            assert.deepEqual(links.map((l) => l.text), [code]);
-          } else {
-            assert.deepEqual(hrefs, [URLS[i], REPOS[i]]);
-            assert.deepEqual(links.map((l) => l.text), [i === 0 ? demo : site, code]);
-          }
+          assert.deepEqual(hrefs, i === 4 ? [REPOS[4]] : [URLS[i], REPOS[i]]);
+          assert.deepEqual(links.map((l) => l.text), i === 4 ? [code] : [i === 0 ? demo : view, code]);
         }
       });
 
-      it("marks Tout court as archived and the others as online", () => {
-        const status = cards.map((c) => c.match(/project__status[^"]*"[^>]*>([^<]*)</)[1]);
-        const online = locale === "fr" ? "en ligne" : "online";
-        const archived = locale === "fr" ? "archivé" : "archived";
-        assert.deepEqual(status, [online, online, online, online, archived]);
+      it("shows the Trois Francs captures of its language, one per theme, loaded on demand", async () => {
+        const pictures = [...cards[0].matchAll(/<picture class="shot shot--(\w+)">([\s\S]*?)<\/picture>/g)];
+        assert.deepEqual(pictures.map((p) => p[1]), ["light", "dark"]);
+        for (const [, theme, html] of pictures) {
+          assert.match(html, /<img [^>]*width="\d+" height="\d+" loading="lazy"/);
+          const files = [...html.matchAll(/(?:src|srcset)="([^"]+)"/g)].map((m) => m[1]);
+          assert.equal(files.length, 2);
+          for (const url of files) {
+            assert.match(url, new RegExp(`troisfrancs-${locale}-(mobile|desktop)${theme === "dark" ? "-dark" : ""}\\.webp\\?v=\\w{8}$`));
+            await readFile(path.join(site.dir, url.split("?")[0]));
+          }
+        }
+        const css = await site.read("assets/css/home.css");
+        assert.match(css, /\.shot--dark,\s*:root\[data-theme="dark"\] \.shot--light \{\s*display: none;/);
+      });
+
+      it("shows three posters, versioned so that a new one replaces the cached one", async () => {
+        const images = [...cards[1].matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]);
+        assert.equal(images.length, 3);
+        for (const url of images) {
+          assert.match(url, /^\/assets\/img\/matchpoint-\w+\.webp\?v=\w{8}$/);
+          await readFile(path.join(site.dir, url.split("?")[0]));
+        }
+      });
+
+      it("spells ALÉATOIRE on the Les Mots grid", () => {
+        const letters = [...cards[2].matchAll(/<li>([^<]*)<\/li>/g)].map((m) => m[1]);
+        assert.equal(letters.join(""), "ALÉATOIRE");
+      });
+
+      it("draws the Aest grid without script, and only then hides the play panel", async () => {
+        const path = cards[3].match(/<path d="([^"]*)"/)[1];
+        assert.equal(path.match(/M/g).length, 140);
+        const css = await site.read("assets/css/home.css");
+        assert.match(css, /:root:not\(\[data-theme\]\) \.ask,\s*:root:not\(\[data-theme\]\) \.panel \{\s*display: none;/);
+        assert.equal((await site.page(locale, "index.html")).find("script", { src: /\/assets\/js\/home\.js\?v=/ }).length, 1);
       });
     });
   }
 
-  it("presents Trois Francs, online, with its demo", async () => {
-    const page = await site.page("fr", "index.html");
-    const [section] = page.find("section", { id: "projects" });
-    assert.match(section.text, /« Trois Francs » est une application de budget auto-hébergée/);
-    assert.match(section.text, /Le solde prévisionnel d(?:'|&#39;)un compte/);
-  });
-
   it("uses the validated French wording", async () => {
     const page = await site.page("fr", "index.html");
     const [section] = page.find("section", { id: "projects" });
-    const text = section.text.replaceAll("&#39;", "'");
-    assert.match(text, /« Match Point » est une application web qui transforme de vrais points de tennis en affiches/);
-    assert.match(text, /J'ai aussi écrit une recherche qui tolère les fautes de frappe\./);
+    const text = decode(section.text);
+    assert.match(text, /Une application de budget auto-hébergée\u00a0: comptes|Une application de budget auto-hébergée : comptes/);
+    assert.match(text, /Une application web qui transforme de vrais points de tennis en affiches/);
     assert.match(text, /Réalisé en 3 jours pour l'examen final de ma formation à la Wild Code School\./);
-    assert.doesNotMatch(text, /Pourquoi/);
-    assert.match(text, /2022, réécrit en 2026/);
+    assert.doesNotMatch(text, /solde prévisionnel/);
   });
 });
 
@@ -127,15 +129,15 @@ describe("projects data in the build", () => {
   });
 
   it("fails, naming the field, when a field exists in one language only", async () => {
-    const result = await broken("fr", (s) => s.replace("challenge:", "defi:"));
+    const result = await broken("fr", (s) => s.replace('stack: "', 'pile: "'));
     assert.notEqual(result.code, 0);
-    assert.match(result.stderr, /missing data fr\.projects\[troisfrancs\]\.challenge/);
+    assert.match(result.stderr, /missing data fr\.projects\[troisfrancs\]\.stack/);
   });
 
   it("fails when a language has an extra field", async () => {
-    const result = await broken("fr", (s) => s.replace(/(id: "toutcourt",)/, '$1\n      challenge: "x",'));
+    const result = await broken("fr", (s) => s.replace(/(id: "toutcourt",)/, '$1\n      extra: "x",'));
     assert.notEqual(result.code, 0);
-    assert.match(result.stderr, /unknown data fr\.projects\[toutcourt\]\.challenge/);
+    assert.match(result.stderr, /unknown data fr\.projects\[toutcourt\]\.extra/);
   });
 
   it("fails when projects are in a different order", async () => {
@@ -144,11 +146,23 @@ describe("projects data in the build", () => {
     assert.match(result.stderr, /data fr\.projects/);
   });
 
+  it("fails when a project has no composition on the home page", async () => {
+    const root = await projectCopy();
+    for (const language of ["fr", "en"]) {
+      const file = path.join(root, `src/data/${language}.ts`);
+      const source = await readFile(file, "utf8");
+      await writeFile(file, source.replace('id: "aest"', 'id: "newone"'));
+    }
+    const result = await runBuild(path.join(root, "out"), { root });
+    assert.notEqual(result.code, 0);
+    assert.match(result.stderr, /no composition on the home page for the project "newone"/);
+  });
+
   it("escapes the values coming from the data", async () => {
     const root = await projectCopy();
     const file = path.join(root, "src/data/en.ts");
     const source = await readFile(file, "utf8");
-    await writeFile(file, source.replace(/(id: "aest",[\s\S]*?pitch: ')/, '$1<script>alert(1)</script> & '));
+    await writeFile(file, source.replace(/(id: "aest",[\s\S]*?pitch: ")/, '$1<script>alert(1)</script> & '));
     const out = path.join(root, "out");
     const result = await runBuild(out, { root });
     assert.equal(result.code, 0, result.stderr);
