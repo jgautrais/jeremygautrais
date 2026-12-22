@@ -1,28 +1,22 @@
-<section id="contact" class="contact">
-  <p class="label">[ {{t:contact.label}} ]</p>
-  <h2 class="contact__title">{{t:contact.title}}</h2>
-  <p class="contact__intro">{{CONTACT_INTRO}}</p>
-  <form class="form" data-contact-form data-site-key="{{CONTACT_SITE_KEY}}"
+<section id="contact" class="contact wrap">
+  <div>
+    <h2 class="contact__title">{{t:contact.title}}</h2>
+    <p class="contact__intro">{{CONTACT_INTRO}}</p>
+  </div>
+  <form class="contact__form" data-contact-form data-site-key="{{CONTACT_SITE_KEY}}"
         data-msg-sending="{{t:contact.status.sending}}"
         data-msg-sent="{{t:contact.status.sent}}"
         data-msg-invalid="{{t:contact.status.invalid}}"
         data-msg-limited="{{t:contact.status.limited}}"
         data-msg-error="{{t:contact.status.error}}">
-    <label class="form__field">
-      <span>{{t:contact.name}}</span>
-      <input type="text" name="name" autocomplete="name" maxlength="100" required />
-    </label>
-    <label class="form__field">
-      <span>{{t:contact.email}}</span>
-      <input type="email" name="email" autocomplete="email" required />
-    </label>
-    <label class="form__field">
-      <span>{{t:contact.message}}</span>
-      <textarea name="message" rows="6" minlength="5" maxlength="5000" required></textarea>
-    </label>
+    <label>{{t:contact.name}}<input type="text" name="name" autocomplete="name" maxlength="100" required /></label>
+    <label>{{t:contact.email}}<input type="email" name="email" autocomplete="email" required /></label>
+    <label class="contact__full">{{t:contact.message}}<textarea name="message" rows="5" minlength="5" maxlength="5000" required></textarea></label>
     <!-- Honeypot: bots fill it, humans never see it. -->
-    <input class="form__trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
-    <button class="btn btn--accent" type="submit">{{t:contact.send}}</button>
-    <p class="form__status" data-contact-status role="status" aria-live="polite"></p>
+    <input class="contact__trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <div class="contact__send contact__full">
+      <button type="submit">{{t:contact.send}}</button>
+      <p class="contact__status" data-contact-status role="status" aria-live="polite"></p>
+    </div>
   </form>
 </section>

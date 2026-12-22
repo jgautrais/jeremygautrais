@@ -1,99 +1,83 @@
-/* Contact section and form (home and illustration pages). Style A: mono
-   label, plain square fields, orange only on focus and on the send button. */
+/* Contact section and form (home and illustration pages): the invitation on
+   the left, the form on the right, one column on small screens. */
 
 .contact {
-  max-width: 36rem;
-  padding-block: clamp(2.5rem, 7vw, 5rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 96px;
+  padding-block: 64px;
   border-top: 1px solid var(--line);
-  scroll-margin-top: 4rem;
 }
 
-.contact__title {
-  margin-top: 0.4rem;
-  font-size: clamp(1.6rem, 4vw, 2.4rem);
-}
-
-.contact__intro {
-  margin-top: 0.5rem;
-  color: var(--muted);
-}
-
-.form {
-  margin-top: 1.75rem;
+.contact__form {
   display: grid;
-  gap: 1.1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
-.form__field {
+.contact label {
   display: grid;
-  gap: 0.35rem;
-  font-family: var(--font-mono);
-  font-weight: 600;
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
+  gap: 4px;
+  font-weight: 500;
 }
 
-.form__field input,
-.form__field textarea {
+.contact input,
+.contact textarea {
   width: 100%;
-  font-family: var(--font-body);
-  font-size: 1rem;
+  min-height: 44px;
+  padding: 8px 12px;
   font-weight: 400;
-  letter-spacing: normal;
-  text-transform: none;
-  padding: 0.65rem 0.8rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--ink);
-  transition: border-color 0.2s;
 }
 
-.form__field textarea {
+.contact textarea {
   resize: vertical;
 }
 
-.form__field input:hover,
-.form__field textarea:hover {
-  border-color: var(--muted);
+.contact input:user-invalid,
+.contact textarea:user-invalid {
+  border-color: var(--error);
 }
 
-.form__field input:focus-visible,
-.form__field textarea:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-color: var(--accent);
+.contact__full {
+  grid-column: 1 / -1;
 }
 
-.form__field input:user-invalid,
-.form__field textarea:user-invalid {
-  border-color: var(--accent-text);
+/* The status sits beside the button and takes no room while empty. */
+.contact__send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 16px;
 }
 
-.form .btn {
-  justify-self: start;
-  cursor: pointer;
-}
-
-.form .btn:disabled {
+.contact button:disabled {
   opacity: 0.6;
   cursor: progress;
 }
 
-.form__trap {
+.contact__status {
+  font-weight: 500;
+}
+
+.contact__status[data-error] {
+  color: var(--error);
+}
+
+.contact__trap {
   position: absolute;
   left: -9999px;
 }
 
-.form__status {
-  min-height: 1.5em;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--muted);
+@media (max-width: 1000px) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+    padding-block: 48px;
+  }
 }
 
-.form__status[data-error] {
-  color: var(--accent-text);
+@media (max-width: 560px) {
+  .contact__form {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

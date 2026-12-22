@@ -16,10 +16,10 @@ describe("contact section", () => {
         page = await site.page(locale, "index.html");
       });
 
-      it("opens with the mono label, a title and a short sentence", () => {
+      it("opens with a title and a short sentence", () => {
         const [section] = page.find("section", { id: "contact" });
         assert.ok(section, "a contact section exists");
-        assert.match(section.text, /^\[ CONTACT \] \S/);
+        assert.match(section.text, locale === "fr" ? /^Écrivez-moi / : /^Get in touch /);
         assert.equal(page.find("h2", { class: /contact__title/ }).length, 1);
         assert.equal(page.find("p", { class: /contact__intro/ }).length, 1);
       });
@@ -34,6 +34,8 @@ describe("contact section", () => {
         for (const field of ["name", "email", "message", "_gotcha"]) {
           assert.match(form.html, new RegExp(`name="${field}"`));
         }
+        assert.match(form.html, /name="_gotcha" tabindex="-1"/, "the honeypot stays out of reach");
+        assert.match(form.html, /data-contact-status role="status" aria-live="polite"/);
         for (const key of ["sending", "sent", "invalid", "limited", "error"]) {
           assert.ok(form.attrs[`data-msg-${key}`], `status text ${key}`);
         }

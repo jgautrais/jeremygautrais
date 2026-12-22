@@ -131,7 +131,6 @@ export const fr: Messages = {
     },
   },
   contact: {
-    label: "CONTACT",
     title: "Écrivez-moi",
     introIndex: "Un recrutement, une question ? Envoyez-moi un message.",
     introIllustration: "Une idée d'illustration, une question ? Envoyez-moi un message.",
