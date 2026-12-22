@@ -105,6 +105,16 @@ describe("résumé and experience", () => {
     });
   }
 
+  it("prints neither the header nor the footer of the site", async () => {
+    const css = await site.read("assets/css/print.css");
+    const hidden = css.match(/([^{}]+)\{\s*display: none !important;/)[1];
+    for (const [tag, cls] of [["header", "top"], ["footer", "foot"]]) {
+      const page = await site.page("fr", "resume.html");
+      assert.ok(page.find(tag, { class: new RegExp(`\\b${cls}\\b`) }).length === 1, `${tag}.${cls}`);
+      assert.match(hidden, new RegExp(`\\.${cls}\\b`));
+    }
+  });
+
   it("tells the profile in each language", async () => {
     const fr = (await site.page("fr", "resume.html")).find("p", { class: /resume__profile/ })[0].text.replaceAll("&#39;", "'");
     assert.match(fr, /^Développeur fullstack basé à Lyon, diplômé en agronomie\./);
