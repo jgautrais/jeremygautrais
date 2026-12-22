@@ -70,7 +70,7 @@ html {
 body {
   background: var(--bg);
   color: var(--ink);
-  font: 400 1rem/1.5 var(--font-body); /* rem: print.css scales it */
+  font: 400 1rem/1.5 var(--font-body);
 }
 
 a {
@@ -136,9 +136,7 @@ h2 {
   clip-path: inset(50%);
 }
 
-/* .btn: the résumé's print button. */
 .button,
-.btn,
 button {
   display: inline-flex;
   align-items: center;

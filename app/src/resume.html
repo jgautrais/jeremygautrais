@@ -19,7 +19,6 @@
     <link rel="stylesheet" href="/assets/css/theme.css" />
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/chrome.css" />
-    <link rel="stylesheet" href="/assets/css/experience.css" />
     <link rel="stylesheet" href="/assets/css/resume.css" />
     <link rel="stylesheet" href="/assets/css/print.css" media="print" />
     <script type="module" src="/assets/js/resume.js"></script>
@@ -31,67 +30,63 @@
   <body>
     <!-- HEADER -->
 
-    <main class="container resume">
-      <header class="resume__head">
-        <p class="label">{{t:resume.title}}</p>
-        <h1 class="resume__name">Jérémy Gautrais</h1>
-        <p class="resume__job">{{t:person.jobTitle}}</p>
-        <ul class="resume__facts">
-          <li>{{t:resume.city}}</li>
-          <li>{{AGE}}</li>
-          <li><a href="https://www.linkedin.com/in/jgautrais/" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://github.com/jgautrais" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="https://jeremygautrais.fr/">jeremygautrais.fr</a></li>
+    <main class="cv wrap">
+      <div class="cv-head">
+        <div>
+          <h1>Jérémy Gautrais</h1>
+          <p class="job-title">{{t:person.jobTitle}}</p>
+          <ul class="facts">
+            <li>{{t:resume.city}}</li>
+            <!-- RESUME_AGE -->
+            <li><a href="https://www.linkedin.com/in/jgautrais/" target="_blank" rel="noopener"><span class="on-screen">LinkedIn</span><span class="on-paper">linkedin.com/in/jgautrais</span></a></li>
+            <li><a href="https://github.com/jgautrais" target="_blank" rel="noopener"><span class="on-screen">GitHub</span><span class="on-paper">github.com/jgautrais</span></a></li>
+            <li><a href="https://jeremygautrais.fr/">jeremygautrais.fr</a></li>
+          </ul>
+        </div>
+        <button id="print-button" type="button" hidden>{{t:resume.print}}</button>
+      </div>
+
+      <div class="cols">
+        <div class="main-col">
+          <section>
+            <h2>{{t:resume.profile}}</h2>
+            <p class="profile">{{PROFILE}}</p>
+          </section>
+          <section id="experience">
+            <h2>{{t:resume.experience.title}}</h2>
+            <p class="total">{{YEARS}}</p>
+            <ol class="jobs"><!-- RESUME_EXPERIENCES -->
+            </ol>
+          </section>
+        </div>
+
+        <div class="side">
+          <section>
+            <h2>{{t:resume.skills}}</h2>
+            <dl><!-- RESUME_SKILLS -->
+            </dl>
+          </section>
+          <section>
+            <h2>{{t:resume.education}}</h2>
+            <ol class="schools"><!-- RESUME_EDUCATION -->
+            </ol>
+          </section>
+          <section>
+            <h2>{{t:resume.languages}}</h2>
+            <dl><!-- RESUME_LANGUAGES -->
+            </dl>
+          </section>
+          <section>
+            <h2>{{t:resume.hobbies}}</h2>
+            <p><!-- RESUME_HOBBIES --></p>
+          </section>
+        </div>
+      </div>
+
+      <section class="projects">
+        <h2>{{t:resume.projects}}</h2>
+        <ul><!-- RESUME_PROJECTS -->
         </ul>
-        <button class="btn resume__print" id="print-button" type="button" hidden>{{t:resume.print}}</button>
-      </header>
-
-      <section class="resume__section">
-        <p class="label">{{t:resume.profile.label}}</p>
-        <h2>{{t:resume.profile.title}}</h2>
-        <p class="resume__profile">{{PROFILE}}</p>
-      </section>
-
-      <section class="resume__section" id="experience">
-        <p class="label">{{t:resume.experience.label}}</p>
-        <h2>{{t:resume.experience.title}}</h2>
-        <p class="resume__years">{{YEARS}}</p>
-        <ol class="exps"><!-- RESUME_EXPERIENCES -->
-        </ol>
-      </section>
-
-      <section class="resume__section">
-        <p class="label">{{t:resume.skills.label}}</p>
-        <h2>{{t:resume.skills.title}}</h2>
-        <dl class="rows"><!-- RESUME_SKILLS -->
-        </dl>
-      </section>
-
-      <section class="resume__section">
-        <p class="label">{{t:resume.projects.label}}</p>
-        <h2>{{t:resume.projects.title}}</h2>
-        <ul class="rprojects"><!-- RESUME_PROJECTS -->
-        </ul>
-      </section>
-
-      <section class="resume__section">
-        <p class="label">{{t:resume.education.label}}</p>
-        <h2>{{t:resume.education.title}}</h2>
-        <ol class="exps"><!-- RESUME_EDUCATION -->
-        </ol>
-      </section>
-
-      <section class="resume__section">
-        <p class="label">{{t:resume.languages.label}}</p>
-        <h2>{{t:resume.languages.title}}</h2>
-        <dl class="rows"><!-- RESUME_LANGUAGES -->
-        </dl>
-      </section>
-
-      <section class="resume__section">
-        <p class="label">{{t:resume.hobbies.label}}</p>
-        <h2>{{t:resume.hobbies.title}}</h2>
-        <ul class="hobbies"><!-- RESUME_HOBBIES --></ul>
       </section>
     </main>
 

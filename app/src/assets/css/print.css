@@ -1,123 +1,44 @@
-/* Résumé printed or saved as PDF: A4, light colours whatever the theme, no
-   menu, footer or buttons, two pages at most. Loaded with media="print". */
+/* Résumé printed or saved as PDF: one A4 page, black on white, without menu,
+   footer or button. Loaded with media="print"; the light colours come from
+   theme.css. */
 
-@page {
-  size: A4;
-  margin: 14mm 15mm;
-}
+@page { size: A4; margin: 12mm 14mm; }
 
-:root,
-:root[data-theme="dark"] {
-  color-scheme: light;
+body { padding: 0; font-size: 9pt; line-height: 1.4; color: #000; }
+.top, .foot, .cv button { display: none !important; }
+.wrap { max-width: none; padding: 0; }
+/* Underlined on paper too: the links stay active in a saved PDF. */
+a { text-decoration: underline; text-decoration-thickness: .5pt; text-underline-offset: 2pt; }
+.on-screen { display: none; }
+.on-paper { display: inline; }
+.place, .tech { color: #000; }
 
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --ink: #16150f;
-  --muted: #55534a;
-  --line: #d6d3c8;
-  --accent: #ff4d2e;
-  --accent-text: #c93418;
-}
+.cv-head { padding: 0 0 8pt; border-color: #000; }
+.cv h1 { font-size: 22pt; }
+.job-title { font-size: 12pt; margin-top: 2pt; }
+.facts { column-gap: 12pt; margin-top: 4pt; }
+.facts li, .facts a, .projects a { min-height: 0; }
 
-.top,
-.foot,
-.resume__print,
-.theme-toggle {
-  display: none !important;
-}
+.cv h2 { font-size: 12pt; margin-bottom: 6pt; break-after: avoid; }
+.cv h3, .job.minor h3 { font-size: 9.5pt; break-after: avoid; }
+.cols { grid-template-columns: minmax(0, 1fr) 42mm; gap: 8mm; padding-block: 10pt; }
+.main-col, .side { gap: 12pt; }
+.profile { font-size: 9.5pt; line-height: 1.4; }
+.total { margin: -2pt 0 8pt; }
+.jobs { gap: 9pt; }
+.job { grid-template-columns: 20mm minmax(0, 1fr); gap: 3mm; break-inside: avoid; }
+.when { line-height: 1.4; }
+.place { margin-top: 0; }
+.bullets { margin-top: 2pt; padding-left: 9pt; }
+.bullets li + li { margin-top: 0; }
+.tech, .job.minor { font-size: 8.5pt; }
+.tech { margin-top: 2pt; }
+.job.minor .bullets { margin-top: 0; }
+.job.minor + .job.minor { margin-top: -3pt; }
+.side dl { gap: 5pt; }
+.schools { gap: 8pt; }
+.side section, .schools li { break-inside: avoid; }
 
-html {
-  font-size: 9.5pt;
-}
-
-body {
-  background: #ffffff;
-  color: var(--ink);
-  line-height: 1.4;
-}
-
-.container,
-.resume {
-  max-width: none;
-  padding: 0;
-}
-
-h2 {
-  margin-bottom: 0;
-}
-
-.resume__name {
-  font-size: 22pt;
-}
-
-.resume__section {
-  margin-top: 1rem;
-}
-
-.resume__section h2 {
-  font-size: 13pt;
-}
-
-.resume__facts {
-  margin-top: 0.5rem;
-  font-size: 8pt;
-}
-
-.resume__facts a[target="_blank"]::after,
-.rproject__link::after {
-  content: none;
-}
-
-.exps,
-.rows,
-.rprojects,
-.hobbies {
-  margin-top: 0.5rem;
-  max-width: none;
-}
-
-.exp {
-  grid-template-columns: 7.5rem minmax(0, 1fr);
-  gap: 0.6rem;
-  padding-block: 0.5rem;
-  break-inside: avoid;
-}
-
-.exp__title {
-  font-size: 10pt;
-}
-
-.exp__place,
-.exp__bullets,
-.rows > div {
-  font-size: 9pt;
-}
-
-.exp__bullets {
-  margin-top: 0.25rem;
-}
-
-.exp__tech {
-  margin-top: 0.3rem;
-  font-size: 7.5pt;
-}
-
-.rows > div {
-  grid-template-columns: 7.5rem minmax(0, 1fr);
-  padding-block: 0.2rem;
-  break-inside: avoid;
-}
-
-.rproject {
-  padding-block: 0.4rem;
-  break-inside: avoid;
-}
-
-.resume__section h2,
-.resume__section .label {
-  break-after: avoid;
-}
-
-a {
-  text-decoration: none;
-}
+.projects { padding: 8pt 0 0; border-color: #000; }
+.projects li { grid-template-columns: 22mm minmax(0, 1fr) 54mm; gap: 0 3mm; align-items: start; padding-block: 3pt; break-inside: avoid; }
+.projects a { font-size: 8pt; line-height: 1.6; }

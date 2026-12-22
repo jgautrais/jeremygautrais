@@ -7,6 +7,7 @@ const esc = escapeHtml;
 const YEAR_MS = 365.25 * 24 * 3600 * 1000;
 const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key]);
 const mainLink = (project) => project.link ?? project.repo; // the site, else the code
+const bare = (url) => url.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "");
 
 // Years since an ISO date, rounded down, or up with roundUp. Same formula as
 // assets/js/resume.js.
@@ -20,18 +21,6 @@ export function ageFrom(birthMonth, now = new Date()) {
   return now.getFullYear() - year - (now.getMonth() + 1 < month ? 1 : 0);
 }
 
-const period = (experience, present) => `${experience.start} – ${experience.end ?? present}`;
-
-// One dated entry (experience or education): date column, title, company or
-// school, then the rest of the body.
-const entry = (when, title, company, body) => `
-          <li class="exp">
-            <span class="exp__when">${esc(when)}</span>
-            <div>
-              <h3 class="exp__title">${esc(title)} <span class="exp__company">· ${esc(company)}</span></h3>${body}
-            </div>
-          </li>`;
-
 // Home page: the main experiences, one line each. `labels`: i18n index.experience.
 export function homeExperienceHtml(experiences, labels) {
   return experiences
@@ -44,28 +33,41 @@ export function homeExperienceHtml(experiences, labels) {
     .join("");
 }
 
-function resumeExperience(experience, labels) {
-  const bullets = experience.bullets.length
+function resumeExperience(experience, labels, tech) {
+  const { start, end, role, company, place, bullets, main } = experience;
+  const when = end ? fill(labels.range, { start, end }) : fill(labels.since, { start });
+  const list = bullets.length
     ? `
-              <ul class="exp__bullets">${experience.bullets.map((b) => `
-                <li>${esc(b)}</li>`).join("")}
-              </ul>`
+                <ul class="bullets">${bullets.map((b) => `
+                  <li>${esc(b)}</li>`).join("")}
+                </ul>`
     : "";
-  const tech = experience.tech.length
+  const stack = experience.tech.length
     ? `
-              <p class="exp__tech"><span class="label">${esc(labels.tech)}</span> ${esc(experience.tech.join(" · "))}</p>`
+                <p class="tech"><span class="sr">${esc(tech)}: </span>${esc(experience.tech.join(", "))}</p>`
     : "";
-  return entry(period(experience, labels.present), experience.role, experience.company, `
-              <p class="exp__place">${esc(experience.place)}</p>${bullets}${tech}`);
+  return `
+              <li class="job${main ? "" : " minor"}">
+                <p class="when">${esc(when)}</p>
+                <div>
+                  <h3>${esc(role)}, ${esc(company)}</h3>
+                  <p class="place">${esc(place)}</p>${list}${stack}
+                </div>
+              </li>`;
 }
+
+// A label on screen; on paper, where a label says nothing, the address.
+const link = ({ url, label }) =>
+  `<a href="${esc(url)}" target="_blank" rel="noopener"><span class="on-screen">${esc(label)}</span><span class="on-paper">${esc(bare(url))}</span></a>`;
 
 // Marker -> HTML for resume.html.
 export function resumeBlocks(data, common, messages, now = new Date()) {
-  const labels = { ...messages.resume.experience, present: messages.resume.present };
   const dl = (rows) => rows.map(([term, text]) => `
-          <div><dt>${esc(term)}</dt><dd>${esc(text)}</dd></div>`).join("");
+              <div><dt>${esc(term)}</dt><dd>${esc(text)}</dd></div>`).join("");
   return {
-    "{{AGE}}": common.birthMonth ? fill(messages.resume.age, { age: ageFrom(common.birthMonth, now) }) : "",
+    "<!-- RESUME_AGE -->": common.birthMonth
+      ? `<li>${esc(fill(messages.resume.age, { age: ageFrom(common.birthMonth, now) }))}</li>`
+      : "",
     "{{YEARS}}": fill(messages.resume.years, {
       since: common.careerStart,
       years: yearsSince(common.careerStart, now),
@@ -73,21 +75,27 @@ export function resumeBlocks(data, common, messages, now = new Date()) {
       devYears: yearsSince(common.developerStart, now, true),
     }),
     "{{PROFILE}}": esc(data.profile),
-    "<!-- RESUME_EXPERIENCES -->": data.experiences.map((e) => resumeExperience(e, labels)).join("\n"),
-    "<!-- RESUME_SKILLS -->": dl(data.skills.map((s) => [s.label, s.items.join(" · ")])),
+    "<!-- RESUME_EXPERIENCES -->": data.experiences
+      .map((e) => resumeExperience(e, messages.index.experience, messages.resume.experience.tech))
+      .join(""),
+    "<!-- RESUME_SKILLS -->": dl(data.skills.map((s) => [s.label, s.items.join(", ")])),
     "<!-- RESUME_PROJECTS -->": data.projects
       .map((p) => `
-          <li class="rproject">
-            <h3 class="rproject__name">${esc(p.name)}</h3>
+          <li>
+            <h3>${esc(p.name)}</h3>
             <p>${esc(p.pitch)}</p>
-            <a class="rproject__link" href="${esc(mainLink(p).url)}" target="_blank" rel="noopener">${esc(mainLink(p).label)}</a>
+            ${link(mainLink(p))}
           </li>`)
-      .join("\n"),
+      .join(""),
     "<!-- RESUME_EDUCATION -->": data.education
-      .map((e) => entry(String(e.year), e.school, e.place, `
-              <p class="exp__place">${esc(e.lines.join(" · "))}</p>`))
-      .join("\n"),
+      .map((s) => `
+              <li>
+                <h3>${esc(s.school)}</h3>
+                <p class="place">${esc(s.place)}, ${esc(String(s.year))}</p>${s.lines.map((l) => `
+                <p>${esc(l)}</p>`).join("")}
+              </li>`)
+      .join(""),
     "<!-- RESUME_LANGUAGES -->": dl(data.languages.map((l) => [l.name, l.level])),
-    "<!-- RESUME_HOBBIES -->": data.hobbies.map((h) => `<li>${esc(h.name)}</li>`).join(""),
+    "<!-- RESUME_HOBBIES -->": esc(data.hobbies.map((h) => h.name).join(", ")),
   };
 }

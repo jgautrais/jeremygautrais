@@ -6,8 +6,8 @@ import { before, describe, it } from "node:test";
 import { APP, buildSite } from "./helpers.mjs";
 
 const cardNames = (html) => [...html.matchAll(/<h3>([^<]*)<\/h3>/g)].map((m) => m[1]);
-const expTitles = (html) =>
-  [...html.matchAll(/<h3 class="exp__title">([^<]*)<span class="exp__company">· ([^<]*)</g)].map((m) => `${m[1].trim()}, ${m[2]}`);
+const expTitles = (html) => [...html.matchAll(/<h3>([^<]*)<\/h3>/g)].map((m) => m[1]);
+const bare = (url) => url.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "");
 const homeJobs = (html) =>
   [...html.matchAll(/<li>\s*<span class="years">([^<]*)<\/span>\s*<span>([^<]*)<\/span>/g)].map((m) => ({ years: m[1], title: m[2] }));
 
@@ -36,8 +36,8 @@ describe("résumé and experience", () => {
       });
 
       it("has the résumé sections and no photo", () => {
-        const labels = resume.find("p", { class: "label" }).length;
-        assert.equal(labels, 8);
+        const titles = resume.find("h2").map((h) => h.text);
+        assert.equal(titles.length, 7);
         assert.equal(resume.find("img").length, 0);
         assert.equal(resume.find("h1")[0].text, "Jérémy Gautrais");
       });
@@ -46,7 +46,8 @@ describe("résumé and experience", () => {
         const [section] = home.find("section", { id: "projects" });
         const names = cardNames(section.html);
         assert.equal(names.length, 5);
-        const rnames = [...resume.html.matchAll(/<h3 class="rproject__name">([^<]*)</g)].map((m) => m[1]);
+        const [list] = resume.find("section", { class: "projects" });
+        const rnames = cardNames(list.html);
         assert.deepEqual(rnames, names);
         assert.equal(names[0], "Trois Francs");
         for (const url of ["troisfrancs-demo.jeremygautrais.fr", "matchpoint.jeremygautrais.fr", "lesmots.jeremygautrais.fr", "aest.jeremygautrais.fr", "github.com/jgautrais/toutcourt"]) {
@@ -73,6 +74,13 @@ describe("résumé and experience", () => {
         assert.match(section.html, new RegExp(`href="${prefix}/resume\\.html"`));
         assert.match(section.text, locale === "fr" ? /CV complet/ : /Full résumé/);
         assert.ok(home.find("a", { href: `${prefix}/resume.html` }).length >= 3, "menu, hero and section");
+      });
+
+      it("shows on paper the address of each link, in place of its label", () => {
+        const links = [...resume.html.matchAll(/<a href="([^"]+)"[^>]*><span class="on-screen">[^<]*<\/span><span class="on-paper">([^<]*)<\/span><\/a>/g)];
+        assert.equal(links.length, 7, "LinkedIn, GitHub and the five projects");
+        for (const [, url, address] of links) assert.equal(address, bare(url));
+        assert.equal(resume.find("a", { href: "https://jeremygautrais.fr/" })[0].text, "jeremygautrais.fr");
       });
 
       it("states the years of experience, and as a developer rounded up", () => {
@@ -105,6 +113,26 @@ describe("résumé and experience", () => {
     });
   }
 
+  it("names the French page, and so the saved PDF, « CV Jérémy Gautrais »", async () => {
+    assert.equal((await site.page("fr", "resume.html")).title, "CV Jérémy Gautrais");
+  });
+
+  it("prints on one A4 sheet with underlined links, from a single stylesheet", async () => {
+    const css = await site.read("assets/css/print.css");
+    assert.match(css, /@page\s*\{\s*size: A4;/);
+    assert.match(css, /\ba\s*\{\s*text-decoration: underline;/);
+    assert.match(css, /\.on-screen\s*\{\s*display: none;/);
+    assert.doesNotMatch(await site.read("assets/css/resume.css"), /@page|@media print/);
+  });
+
+  it("asks for printing from one place only", async () => {
+    const page = await site.page("fr", "resume.html");
+    const scripts = [...page.html.matchAll(/src="\/(assets\/js\/[^"?]+)/g)].map((m) => m[1]);
+    const code = (await Promise.all(scripts.map((s) => site.read(s)))).join("");
+    assert.equal(code.match(/window\.print\(/g).length, 1);
+    assert.equal(code.match(/getElementById\("print-button"\)/g).length, 1);
+  });
+
   it("prints neither the header nor the footer of the site", async () => {
     const css = await site.read("assets/css/print.css");
     const hidden = css.match(/([^{}]+)\{\s*display: none !important;/)[1];
@@ -116,9 +144,9 @@ describe("résumé and experience", () => {
   });
 
   it("tells the profile in each language", async () => {
-    const fr = (await site.page("fr", "resume.html")).find("p", { class: /resume__profile/ })[0].text.replaceAll("&#39;", "'");
+    const fr = (await site.page("fr", "resume.html")).find("p", { class: "profile" })[0].text.replaceAll("&#39;", "'");
     assert.match(fr, /^Développeur fullstack basé à Lyon, diplômé en agronomie\./);
-    const en = (await site.page("en", "resume.html")).find("p", { class: /resume__profile/ })[0].text;
+    const en = (await site.page("en", "resume.html")).find("p", { class: "profile" })[0].text;
     assert.match(en, /^Fullstack developer based in Lyon, with a degree in agronomy\./);
   });
 
