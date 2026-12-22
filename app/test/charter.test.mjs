@@ -9,6 +9,8 @@ const PREFIX = { en: "", fr: "/fr" };
 const PAGES = [
   ["en", "index.html"],
   ["fr", "index.html"],
+  ["en", "resume.html"],
+  ["fr", "resume.html"],
   ["en", "illustration.html"],
   ["fr", "illustration.html"],
   ["en", "legal.html"],
@@ -50,7 +52,7 @@ describe("site charter", () => {
       it("marks the current page in the menu", async () => {
         const [header] = (await site.page(locale, name)).find("header");
         const current = [...header.html.matchAll(/<a\s[^>]*aria-current="page"[^>]*>/g)].map(([a]) => a.match(/href="([^"]*)"/)[1]);
-        assert.deepEqual(current, name === "illustration.html" ? [`${PREFIX[locale]}/${name}`] : []);
+        assert.deepEqual(current, ["resume.html", "illustration.html"].includes(name) ? [`${PREFIX[locale]}/${name}`] : []);
       });
 
       it("has the home, legal notice, LinkedIn and GitHub links in its footer", async () => {

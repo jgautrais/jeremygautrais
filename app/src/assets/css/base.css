@@ -152,19 +152,6 @@ button {
   cursor: pointer;
 }
 
-/* Résumé, illustration and legal pages. */
-.container {
-  width: 100%;
-  max-width: var(--maxw);
-  margin-inline: auto;
-  padding-inline: var(--gap);
-}
-
-.label {
-  font-size: 0.78rem;
-  color: var(--muted);
-}
-
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;

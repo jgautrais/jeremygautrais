@@ -1,4 +1,4 @@
-/* Theme tokens: the one place for colours. Light is the default; dark applies
+/* Theme tokens: the one place for colours and the font. Light is the default; dark applies
    when <html data-theme="dark"> (set before first paint by the inline script in
    <head>, from localStorage or the system setting). */
 
@@ -25,17 +25,7 @@
   --aest-tech: #474a51;
   --game-pad: 0px;
 
-  /* Names still read by the résumé, illustration and legal stylesheets. */
-  --surface: var(--field-bg);
-  --accent: var(--ink);
-  --accent-text: var(--ink);
-  --accent-ink: var(--bg);
   --font-body: "Hanken Grotesk", system-ui, sans-serif;
-  --font-display: var(--font-body);
-  --font-mono: var(--font-body);
-  --maxw: 1080px;
-  --gap: clamp(1rem, 3vw, 2rem);
-  --radius: 4px;
 }
 
 :root[data-theme="dark"] {
