@@ -94,9 +94,16 @@ describe("site charter", () => {
     }
   });
 
-  it("self-hosts JetBrains Mono and no longer ships Bricolage Grotesque", async () => {
+  it("self-hosts Hanken Grotesk in three weights, and no other font", async () => {
     const fonts = await readdir(path.join(site.dir, "assets/fonts"));
-    assert.ok(fonts.some((f) => f.startsWith("jetbrains-mono")));
-    assert.ok(!fonts.some((f) => f.startsWith("bricolage")));
+    assert.deepEqual(fonts.sort(), [400, 500, 600].map((w) => `hanken-grotesk-${w}.woff2`));
+  });
+
+  it("preloads a font that exists", async () => {
+    for (const [locale, name] of PAGES.filter(([, n]) => n !== "404.html")) {
+      const page = await site.page(locale, name);
+      const [preload] = page.find("link", { rel: "preload", as: "font" });
+      await readFile(path.join(site.dir, preload.attrs.href));
+    }
   });
 });

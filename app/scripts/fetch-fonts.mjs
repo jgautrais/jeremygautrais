@@ -11,12 +11,11 @@ const OUT = path.join(ROOT, "src/assets/fonts");
 const CDN = "https://cdn.jsdelivr.net/fontsource/fonts";
 
 // family@version/subset-weight-style.woff2
-const FONTS = [
-  { family: "inter", weight: 400, file: "inter-400.woff2" },
-  { family: "inter", weight: 600, file: "inter-600.woff2" },
-  { family: "jetbrains-mono", weight: 400, file: "jetbrains-mono-400.woff2" },
-  { family: "jetbrains-mono", weight: 600, file: "jetbrains-mono-600.woff2" },
-];
+const FONTS = [400, 500, 600].map((weight) => ({
+  family: "hanken-grotesk",
+  weight,
+  file: `hanken-grotesk-${weight}.woff2`,
+}));
 
 async function download({ family, weight, file }) {
   const url = `${CDN}/${family}@latest/latin-${weight}-normal.woff2`;

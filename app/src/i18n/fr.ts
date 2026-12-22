@@ -127,7 +127,7 @@ export const fr: Messages = {
     },
     ip: {
       title: "Propriété intellectuelle",
-      body: '<p>Les textes, illustrations, photo et CV de ce site sont © Jérémy Gautrais, tous droits réservés. Toute reproduction sans autorisation préalable est interdite.</p><p>Polices : Inter (Rasmus Andersson) et JetBrains Mono (JetBrains), sous licence SIL Open Font License 1.1.</p>',
+      body: '<p>Les textes, illustrations, photo et CV de ce site sont © Jérémy Gautrais, tous droits réservés. Toute reproduction sans autorisation préalable est interdite.</p><p>Police : Hanken Grotesk (Hanken Design Co.), sous licence SIL Open Font License 1.1.</p>',
     },
   },
   contact: {

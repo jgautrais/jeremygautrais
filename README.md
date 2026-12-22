@@ -9,8 +9,8 @@ optimizes the images and assembles the pages into a static site.
 
 - `app/src/` holds the hand-written pages (`index.html`, `illustration.html`,
   `resume.html`, `legal.html`, `404.html`), shared partials (header, footer,
-  contact form) and assets (CSS, JS, self-hosted fonts: Inter and JetBrains
-  Mono).
+  contact form) and assets (CSS, JS, the self-hosted
+  Hanken Grotesk font).
 - `app/scripts/build.mjs` produces `app/dist/`:
   1. resizes each illustration in `app/public/images/illustration/` into
      responsive `avif` / `webp` / `jpg` variants (thumbnail + full) plus a tiny
