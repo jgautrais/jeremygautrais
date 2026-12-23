@@ -14,7 +14,7 @@ const POSTERS = [
   ["grass", "Wimbledon 2008"],
 ];
 // Height of the Trois Francs desktop captures, per language.
-const BUDGETS_HEIGHT = { en: 1203, fr: 1198 };
+const BUDGETS_HEIGHT = { en: 1382, fr: 1382 };
 // The nine letters shown for Les Mots.
 const LETTERS = [..."ALÉATOIRE"];
 // Cells of the Aest grid blackened at build time (35 %). home.js draws new ones.
@@ -39,7 +39,7 @@ function troisfrancs(project, { lang, labels }) {
   const shot = (theme, suffix) => {
     const file = `${IMG}troisfrancs-${lang}`;
     return `<picture class="shot shot--${theme}">
-          <source media="(max-width: 700px)" srcset="${file}-mobile${suffix}.webp" width="776" height="1640" />
+          <source media="(max-width: 700px)" srcset="${file}-mobile${suffix}.webp" width="776" height="1680" />
           <img src="${file}-desktop${suffix}.webp" alt="${esc(labels.budgets)}" width="2100" height="${BUDGETS_HEIGHT[lang]}" loading="lazy" />
         </picture>`;
   };
